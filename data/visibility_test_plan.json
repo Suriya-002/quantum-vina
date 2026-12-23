@@ -1,0 +1,962 @@
+{
+ "created_utc": "2026-12-22T22:28:52+00:00",
+ "purpose": "Out-of-sample hardware test of the depth-one visibility law. Every prediction below was written before any of these circuits ran.",
+ "rule": {
+  "angles": "scripts/size_test.py grid rule: 32x32 grid, gamma in [-pi, pi] outer loop, beta in [-pi/2, pi/2] inner loop, first minimum of the expected energy",
+  "energy": "E(x) = -sum_i w_i x_i + P sum_(i,j) nonedge x_i x_j; qaoa_circuit of scripts/corrected_penalty_arm.py; bit k of an index = node k",
+  "prediction": "shows: the most probable infeasible string has at least 1.5x the probability of the most probable feasible string or the empty string; hides: the reverse; close cases were not selected",
+  "selection": "generators matched to the two docking graphs (edge density 0.3455, non-edge share between protein groups 0.5870, weights resampled from both graphs); seed 20261225; a graph is kept if its ground state is infeasible at all three penalties, every prediction is shows or hides with the noiseless mode holding at least 0.05 of the probability, and the graph shows the error at one penalty and hides it at another. Two more graphs (grouped-7, grouped-8) were drawn with seed 20261226; grouped-8 uses a 1.3x margin and a 0.04 minimum mode probability, because no 8- or 9-node graph met the 1.5x and 0.05 rule in 400 tries (a random 8-node graph was also sought under the relaxed rule and none qualified in 1,500 tries); each graph records its own rule under selection_rule",
+  "analysis": "Primary outcome, fixed before any job runs: for each new graph, penalty and device, pool the three runs (12,288 shots) and take the most frequent string. A cell passes if its class agrees with the prediction: infeasible where the plan says shows, a feasible clique or the empty string where it says hides. Report the passing cells out of 30 (5 graphs x 3 penalties x 2 devices) with each run's class beside it. Secondary: the selection margin rule applied to the pooled frequencies (shows if the most frequent infeasible string has at least the graph's ratio times the frequency of the most frequent feasible string or the empty string, hides if the reverse, close otherwise), and the noise-model predictions written at the dry run. The margin rule chose graphs whose noiseless predictions are robust; it is not the pass rule, because device noise compresses margins toward 1 without changing the class of the most frequent string, as a calibration-based noise model of these circuits showed before submission. Swap-device cases: report the class of the most frequent string on the second device beside the original device's runs of the same circuit and beside the noiseless class."
+ },
+ "hardware": {
+  "backends": [
+   "ibm_fez",
+   "ibm_marrakesh"
+  ],
+  "shots": 4096,
+  "runs_new_graphs": 3,
+  "runs_swap": 2,
+  "total_jobs": 114,
+  "planned_cells_new_graphs": 30
+ },
+ "new_graphs": [
+  {
+   "id": "grouped-6",
+   "family": "grouped",
+   "n": 6,
+   "weights": [
+    0.258359,
+    0.258359,
+    0.935085,
+    0.258359,
+    0.981762,
+    0.92272
+   ],
+   "nonedges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "penalties": [
+    {
+     "gamma": 1.3174420805376554,
+     "beta": -0.3546959447601379,
+     "gs_infeasible": true,
+     "ground_state": "010100",
+     "ideal_mode": "010100",
+     "ideal_mode_cls": "infeasible",
+     "p_mode": 0.07070782099921227,
+     "top_infeasible": "010100",
+     "p_top_infeasible": 0.07070782099921227,
+     "p_top_feasible_or_empty": 0.03610963706356751,
+     "ratio_infeasible_to_feasible": 1.958142666311988,
+     "prediction": "shows",
+     "pf": 0.5,
+     "P": 0.490881
+    },
+    {
+     "gamma": 0.7093918895202758,
+     "beta": -0.4560376432630344,
+     "gs_infeasible": true,
+     "ground_state": "010100",
+     "ideal_mode": "010000",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.07399628004388624,
+     "top_infeasible": "010100",
+     "p_top_infeasible": 0.04755584124420695,
+     "p_top_feasible_or_empty": 0.07399628004388624,
+     "ratio_infeasible_to_feasible": 0.6426788105564522,
+     "prediction": "hides",
+     "pf": 0.75,
+     "P": 0.7363215000000001
+    },
+    {
+     "gamma": 0.7093918895202758,
+     "beta": -0.4560376432630344,
+     "gs_infeasible": true,
+     "ground_state": "010100",
+     "ideal_mode": "010000",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.09399274027370363,
+     "top_infeasible": "010100",
+     "p_top_infeasible": 0.033981319784768815,
+     "p_top_feasible_or_empty": 0.09399274027370363,
+     "ratio_infeasible_to_feasible": 0.361531323438559,
+     "prediction": "hides",
+     "pf": 0.9,
+     "P": 0.8835858000000001
+    }
+   ],
+   "selection_rule": {
+    "seed": 20261225,
+    "ratio": 1.5,
+    "min_mode": 0.05
+   }
+  },
+  {
+   "id": "random-6",
+   "family": "random",
+   "n": 6,
+   "weights": [
+    1.0,
+    0.486863,
+    0.258359,
+    0.955926,
+    0.258359,
+    0.952887
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "penalties": [
+    {
+     "gamma": -1.5201254775434483,
+     "beta": 0.45603764326303464,
+     "gs_infeasible": true,
+     "ground_state": "101001",
+     "ideal_mode": "101001",
+     "ideal_mode_cls": "infeasible",
+     "p_mode": 0.14275155559462954,
+     "top_infeasible": "101001",
+     "p_top_infeasible": 0.14275155559462954,
+     "p_top_feasible_or_empty": 0.09116331284713527,
+     "ratio_infeasible_to_feasible": 1.5658881970864598,
+     "prediction": "shows",
+     "pf": 0.5,
+     "P": 0.5
+    },
+    {
+     "gamma": -0.9120752865260688,
+     "beta": 0.45603764326303464,
+     "gs_infeasible": true,
+     "ground_state": "101001",
+     "ideal_mode": "001001",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.09749173311785624,
+     "top_infeasible": "101001",
+     "p_top_infeasible": 0.061233140344480685,
+     "p_top_feasible_or_empty": 0.09749173311785624,
+     "ratio_infeasible_to_feasible": 0.6280854631074914,
+     "prediction": "hides",
+     "pf": 0.75,
+     "P": 0.75
+    },
+    {
+     "gamma": 0.7093918895202758,
+     "beta": -0.4560376432630344,
+     "gs_infeasible": true,
+     "ground_state": "101001",
+     "ideal_mode": "001001",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.0901658186056732,
+     "top_infeasible": "101001",
+     "p_top_infeasible": 0.04396188156264597,
+     "p_top_feasible_or_empty": 0.0901658186056732,
+     "ratio_infeasible_to_feasible": 0.48756704305992854,
+     "prediction": "hides",
+     "pf": 0.9,
+     "P": 0.9
+    }
+   ],
+   "selection_rule": {
+    "seed": 20261225,
+    "ratio": 1.5,
+    "min_mode": 0.05
+   }
+  },
+  {
+   "id": "random-7",
+   "family": "random",
+   "n": 7,
+   "weights": [
+    0.974164,
+    0.610511,
+    0.92272,
+    0.981762,
+    0.610511,
+    0.486863,
+    0.486863
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "penalties": [
+    {
+     "gamma": -1.5201254775434483,
+     "beta": 0.45603764326303464,
+     "gs_infeasible": true,
+     "ground_state": "0011101",
+     "ideal_mode": "0011101",
+     "ideal_mode_cls": "infeasible",
+     "p_mode": 0.10178281710702128,
+     "top_infeasible": "0011101",
+     "p_top_infeasible": 0.10178281710702128,
+     "p_top_feasible_or_empty": 0.06362417567433588,
+     "ratio_infeasible_to_feasible": 1.5997506612581145,
+     "prediction": "shows",
+     "pf": 0.5,
+     "P": 0.490881
+    },
+    {
+     "gamma": -0.9120752865260688,
+     "beta": 0.45603764326303464,
+     "gs_infeasible": true,
+     "ground_state": "0011101",
+     "ideal_mode": "0011001",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.06058299246500551,
+     "top_infeasible": "0011101",
+     "p_top_infeasible": 0.03934985562471975,
+     "p_top_feasible_or_empty": 0.06058299246500551,
+     "ratio_infeasible_to_feasible": 0.6495198408604422,
+     "prediction": "hides",
+     "pf": 0.75,
+     "P": 0.7363215000000001
+    },
+    {
+     "gamma": -0.7093918895202758,
+     "beta": 0.45603764326303464,
+     "gs_infeasible": true,
+     "ground_state": "0011101",
+     "ideal_mode": "0011001",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.05317298361357132,
+     "top_infeasible": "0011101",
+     "p_top_infeasible": 0.026780327118676294,
+     "p_top_feasible_or_empty": 0.05317298361357132,
+     "ratio_infeasible_to_feasible": 0.5036453721179032,
+     "prediction": "hides",
+     "pf": 0.9,
+     "P": 0.8835858000000001
+    }
+   ],
+   "selection_rule": {
+    "seed": 20261225,
+    "ratio": 1.5,
+    "min_mode": 0.05
+   }
+  },
+  {
+   "id": "grouped-7",
+   "family": "grouped",
+   "n": 7,
+   "weights": [
+    0.638331,
+    0.571429,
+    0.927357,
+    0.981762,
+    1.0,
+    0.486863,
+    0.258359
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "selection_rule": {
+    "seed": 20261226,
+    "ratio": 1.5,
+    "min_mode": 0.05
+   },
+   "penalties": [
+    {
+     "gamma": -1.3174420805376552,
+     "beta": 0.3546959447601379,
+     "gs_infeasible": true,
+     "ground_state": "0011100",
+     "ideal_mode": "0011100",
+     "ideal_mode_cls": "infeasible",
+     "p_mode": 0.06839967209834288,
+     "top_infeasible": "0011100",
+     "p_top_infeasible": 0.06839967209834288,
+     "p_top_feasible_or_empty": 0.04081306771379919,
+     "ratio_infeasible_to_feasible": 1.675925774019101,
+     "prediction": "shows",
+     "pf": 0.5,
+     "P": 0.5
+    },
+    {
+     "gamma": 0.7093918895202758,
+     "beta": -0.4560376432630344,
+     "gs_infeasible": true,
+     "ground_state": "0011100",
+     "ideal_mode": "0010100",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.05435705665676427,
+     "top_infeasible": "0011100",
+     "p_top_infeasible": 0.0352077312683329,
+     "p_top_feasible_or_empty": 0.05435705665676427,
+     "ratio_infeasible_to_feasible": 0.6477122462802003,
+     "prediction": "hides",
+     "pf": 0.75,
+     "P": 0.75
+    },
+    {
+     "gamma": 0.7093918895202758,
+     "beta": -0.4560376432630344,
+     "gs_infeasible": true,
+     "ground_state": "0011100",
+     "ideal_mode": "0010100",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.06055876859311947,
+     "top_infeasible": "0011100",
+     "p_top_infeasible": 0.02299630806599687,
+     "p_top_feasible_or_empty": 0.06055876859311947,
+     "ratio_infeasible_to_feasible": 0.3797353975359673,
+     "prediction": "hides",
+     "pf": 0.9,
+     "P": 0.9
+    }
+   ]
+  },
+  {
+   "id": "grouped-8",
+   "family": "grouped",
+   "n": 8,
+   "weights": [
+    0.530396,
+    0.258359,
+    0.258359,
+    0.92272,
+    0.92272,
+    0.258359,
+    0.92272,
+    0.935085
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "selection_rule": {
+    "seed": 20261226,
+    "ratio": 1.3,
+    "min_mode": 0.04
+   },
+   "penalties": [
+    {
+     "gamma": -1.5201254775434483,
+     "beta": 0.5573793417659312,
+     "gs_infeasible": true,
+     "ground_state": "11011000",
+     "ideal_mode": "11011000",
+     "ideal_mode_cls": "infeasible",
+     "p_mode": 0.1153376650333647,
+     "top_infeasible": "11011000",
+     "p_top_infeasible": 0.1153376650333647,
+     "p_top_feasible_or_empty": 0.0777802756720794,
+     "ratio_infeasible_to_feasible": 1.4828652127645672,
+     "prediction": "shows",
+     "pf": 0.5,
+     "P": 0.4675425
+    },
+    {
+     "gamma": -0.7093918895202758,
+     "beta": 0.5573793417659312,
+     "gs_infeasible": true,
+     "ground_state": "11011000",
+     "ideal_mode": "11010000",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.04613442135409346,
+     "top_infeasible": "11011000",
+     "p_top_infeasible": 0.03254769458328769,
+     "p_top_feasible_or_empty": 0.04613442135409346,
+     "ratio_infeasible_to_feasible": 0.7054969722818419,
+     "prediction": "hides",
+     "pf": 0.75,
+     "P": 0.7013137500000001
+    },
+    {
+     "gamma": -0.7093918895202758,
+     "beta": 0.45603764326303464,
+     "gs_infeasible": true,
+     "ground_state": "11011000",
+     "ideal_mode": "11010000",
+     "ideal_mode_cls": "clique",
+     "p_mode": 0.04460690693517817,
+     "top_infeasible": "11011000",
+     "p_top_infeasible": 0.02504834196906255,
+     "p_top_feasible_or_empty": 0.04460690693517817,
+     "ratio_infeasible_to_feasible": 0.5615350556688963,
+     "prediction": "hides",
+     "pf": 0.9,
+     "P": 0.8415765000000001
+    }
+   ]
+  }
+ ],
+ "swap_device": [
+  {
+   "target": "2BM2",
+   "union": "P38+P75+P79",
+   "nodes": [
+    0,
+    1,
+    5,
+    6,
+    7
+   ],
+   "n": 5,
+   "pf": 0.5,
+   "P": 0.5,
+   "gamma": -1.9254922715550344,
+   "beta": 0.5573793417659312,
+   "original_backend": "ibm_marrakesh",
+   "run_on": "ibm_fez",
+   "ideal_mode": "11010",
+   "ideal_mode_cls": "infeasible",
+   "prediction": "shows",
+   "p_mode": 0.2567856378787043,
+   "ratio_infeasible_to_feasible": 3.4695426341355438
+  },
+  {
+   "target": "2BM2",
+   "union": "P38+P75+P79",
+   "nodes": [
+    0,
+    1,
+    5,
+    6,
+    7
+   ],
+   "n": 5,
+   "pf": 1.1,
+   "P": 1.1,
+   "gamma": 0.7093918895202758,
+   "beta": -0.4560376432630344,
+   "original_backend": "ibm_marrakesh",
+   "run_on": "ibm_fez",
+   "ideal_mode": "01010",
+   "ideal_mode_cls": "clique",
+   "prediction": "hides",
+   "p_mode": 0.12392730404595957,
+   "ratio_infeasible_to_feasible": 0.5166697713944253
+  },
+  {
+   "target": "2BM2",
+   "union": "P38+P75+P76+P79",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "n": 8,
+   "pf": 0.5,
+   "P": 0.5,
+   "gamma": 1.7228088745492416,
+   "beta": -0.4560376432630344,
+   "original_backend": "ibm_marrakesh",
+   "run_on": "ibm_fez",
+   "ideal_mode": "11000110",
+   "ideal_mode_cls": "infeasible",
+   "prediction": "shows",
+   "p_mode": 0.05933230920059756,
+   "ratio_infeasible_to_feasible": 1.913394432015131
+  },
+  {
+   "target": "2BM2",
+   "union": "P38+P75+P76+P79",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "n": 8,
+   "pf": 1.1,
+   "P": 1.1,
+   "gamma": -0.5067084925144827,
+   "beta": 0.45603764326303464,
+   "original_backend": "ibm_marrakesh",
+   "run_on": "ibm_fez",
+   "ideal_mode": "01000010",
+   "ideal_mode_cls": "clique",
+   "prediction": "hides",
+   "p_mode": 0.02775352355184886,
+   "ratio_infeasible_to_feasible": 0.5096171748964993
+  },
+  {
+   "target": "2BM2",
+   "union": "P75+P76+P79+P85",
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "n": 10,
+   "pf": 0.5,
+   "P": 0.5,
+   "gamma": 0.9120752865260693,
+   "beta": -0.4560376432630344,
+   "original_backend": "ibm_marrakesh",
+   "run_on": "ibm_fez",
+   "ideal_mode": "0000100001",
+   "ideal_mode_cls": "clique",
+   "prediction": "close",
+   "p_mode": 0.011650714246367929,
+   "ratio_infeasible_to_feasible": 0.9947026976204175
+  },
+  {
+   "target": "2BM2",
+   "union": "P75+P76+P79+P85",
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "n": 10,
+   "pf": 1.1,
+   "P": 1.1,
+   "gamma": -0.3040250955086896,
+   "beta": 0.5573793417659312,
+   "original_backend": "ibm_marrakesh",
+   "run_on": "ibm_fez",
+   "ideal_mode": "0000000000",
+   "ideal_mode_cls": "empty",
+   "prediction": "hides",
+   "p_mode": 0.04853037044006864,
+   "ratio_infeasible_to_feasible": 0.2168404527575198
+  },
+  {
+   "target": "1HSG",
+   "union": "P136+P147+P51",
+   "nodes": [
+    0,
+    4,
+    5,
+    6,
+    7
+   ],
+   "n": 5,
+   "pf": 0.5,
+   "P": 0.5,
+   "gamma": 1.9254922715550347,
+   "beta": -0.4560376432630344,
+   "original_backend": "ibm_fez",
+   "run_on": "ibm_marrakesh",
+   "ideal_mode": "11011",
+   "ideal_mode_cls": "infeasible",
+   "prediction": "close",
+   "p_mode": 0.1640201600077532,
+   "ratio_infeasible_to_feasible": 1.1873628442257267
+  },
+  {
+   "target": "1HSG",
+   "union": "P136+P147+P51",
+   "nodes": [
+    0,
+    4,
+    5,
+    6,
+    7
+   ],
+   "n": 5,
+   "pf": 1.1,
+   "P": 1.1,
+   "gamma": 0.7093918895202758,
+   "beta": -0.4560376432630344,
+   "original_backend": "ibm_fez",
+   "run_on": "ibm_marrakesh",
+   "ideal_mode": "01011",
+   "ideal_mode_cls": "clique",
+   "prediction": "hides",
+   "p_mode": 0.10648259176061682,
+   "ratio_infeasible_to_feasible": 0.3450672815058715
+  },
+  {
+   "target": "1HSG",
+   "union": "P136+P139+P147+P52",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    9,
+    10
+   ],
+   "n": 8,
+   "pf": 0.5,
+   "P": 0.5,
+   "gamma": -1.114758683531862,
+   "beta": 0.3546959447601379,
+   "original_backend": "ibm_fez",
+   "run_on": "ibm_marrakesh",
+   "ideal_mode": "11000100",
+   "ideal_mode_cls": "infeasible",
+   "prediction": "close",
+   "p_mode": 0.023511536980440464,
+   "ratio_infeasible_to_feasible": 1.3581172278102893
+  },
+  {
+   "target": "1HSG",
+   "union": "P136+P139+P147+P52",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    8,
+    9,
+    10
+   ],
+   "n": 8,
+   "pf": 1.1,
+   "P": 1.1,
+   "gamma": 0.5067084925144827,
+   "beta": -0.4560376432630344,
+   "original_backend": "ibm_fez",
+   "run_on": "ibm_marrakesh",
+   "ideal_mode": "00000000",
+   "ideal_mode_cls": "empty",
+   "prediction": "hides",
+   "p_mode": 0.04680161198531481,
+   "ratio_infeasible_to_feasible": 0.2881193155115539
+  },
+  {
+   "target": "1HSG",
+   "union": "P136+P139+P51+P52",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "n": 10,
+   "pf": 0.5,
+   "P": 0.5,
+   "gamma": 0.9120752865260693,
+   "beta": -0.3546959447601379,
+   "original_backend": "ibm_fez",
+   "run_on": "ibm_marrakesh",
+   "ideal_mode": "0011001000",
+   "ideal_mode_cls": "clique",
+   "prediction": "close",
+   "p_mode": 0.011342288224957522,
+   "ratio_infeasible_to_feasible": 0.7531240427292312
+  },
+  {
+   "target": "1HSG",
+   "union": "P136+P139+P51+P52",
+   "nodes": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "n": 10,
+   "pf": 1.1,
+   "P": 1.1,
+   "gamma": -0.3040250955086896,
+   "beta": 0.5573793417659312,
+   "original_backend": "ibm_fez",
+   "run_on": "ibm_marrakesh",
+   "ideal_mode": "0000000000",
+   "ideal_mode_cls": "empty",
+   "prediction": "hides",
+   "p_mode": 0.05504090985062511,
+   "ratio_infeasible_to_feasible": 0.15362696966731534
+  }
+ ],
+ "sha256_of_predictions": "bbf452a3125bbc0f5e87f5148adc03f2be55fb38e1476288265989661a423da8",
+ "rule_text_revised_utc": "2026-12-22T22:36:07+00:00"
+}
