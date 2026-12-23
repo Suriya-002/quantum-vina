@@ -5,6 +5,12 @@ Every prediction in visibility_test_plan.json was written, and hashed, before an
 covers the graphs, angles and predictions; this script stops if the file no longer matches it.
 
 Run from the data folder inside qpyenv:
+  python ..\\scripts\\visibility_test.py --devices
+        lists the devices this account can use and checks that every device the plan needs is among them. If one
+        is not, it proposes a substitute by a fixed rule (same processor family as the device it is paired with,
+        same revision first, then fewest queued jobs, then name) and, only after you type AMEND, records the
+        substitution in the plan's "amendments". The hashed part (graphs, angles, predictions) never changes, and
+        no amendment is accepted once a job has been submitted. Exit code 0: go on; 2: stop.
   python ..\\scripts\\visibility_test.py --dry-run [--noise]
         rebuilds every circuit with qiskit, checks that every noiseless prediction and every grid-rule angle
         reproduces, transpiles each circuit for its device(s) and prints its size; --noise adds a prediction from an
@@ -31,6 +37,11 @@ NOISE = "visibility_test_noise_predictions.json"
 OUT = "analysis_visibility_test.json"
 GRID = 32
 TARGET_JOB = {"2BM2": "d95ti2otcv6s73dj4f7g", "1HSG": "d96imekqp3as739qlehg"}
+SUB_RULE = ("A planned device that this account cannot use is replaced by an operational device with native CZ gates, "
+            "at least as many qubits as the largest circuit, not already used by the plan, and the same processor "
+            "family as the plan's other device; the same processor revision is preferred, then the fewest queued "
+            "jobs, then the name. Graphs, angles and predictions are unchanged, and the substitution is recorded "
+            "before any job is submitted.")
 
 
 def plan_hash(plan):
@@ -43,6 +54,144 @@ def load_plan():
     if plan_hash(plan) != plan["sha256_of_predictions"]:
         sys.exit(f"{PLAN} differs from the version whose predictions were hashed; stopping")
     return plan
+
+
+def device_map(plan):
+    """Planned device -> device that runs it, from the plan's device_substitution amendments (empty if none)."""
+    m = {}
+    for a in plan.get("amendments", []):
+        if a.get("kind") == "device_substitution":
+            old, new = a["replace"], a["with"]
+            m = {k: (new if v == old else v) for k, v in m.items()}
+            if old not in m:
+                m[old] = new
+    return m
+
+
+def planned_devices(plan):
+    return list(dict.fromkeys(list(plan["hardware"]["backends"]) + [s["run_on"] for s in plan["swap_device"]]))
+
+
+def jobs_on(plan, name):
+    """Jobs the plan sends to a planned device name."""
+    hw = plan["hardware"]
+    n = sum(len(g["penalties"]) for g in plan["new_graphs"]) * hw["runs_new_graphs"] if name in hw["backends"] else 0
+    return n + sum(hw["runs_swap"] for s in plan["swap_device"] if s["run_on"] == name)
+
+
+def describe(be):
+    """What the substitution rule needs to know about one device."""
+    try:
+        st = be.status()
+        ok, queued, msg = bool(st.operational), int(st.pending_jobs), str(st.status_msg)
+    except Exception as err:
+        ok, queued, msg = False, None, f"status unavailable ({type(err).__name__})"
+    cfg = be.configuration()
+    pt = getattr(cfg, "processor_type", None) or {}
+    if not isinstance(pt, dict):
+        pt = {k: getattr(pt, k, None) for k in ("family", "revision")}
+    fam, rev = pt.get("family"), pt.get("revision")
+    ops = set(getattr(cfg, "basis_gates", None) or be.target.operation_names)
+    return dict(name=be.name, num_qubits=int(be.num_qubits), family=str(fam) if fam else None,
+                revision=str(rev) if rev is not None else None, cz="cz" in ops, operational=ok, status=msg,
+                pending_jobs=queued)
+
+
+def check_devices(plan, service=None, ask=input):
+    """--devices; returns the exit code: 0 go on, 2 stop."""
+    if service is None:
+        from qiskit_ibm_runtime import QiskitRuntimeService
+        service = QiskitRuntimeService()
+    dm = device_map(plan)
+    needed = list(dict.fromkeys(dm.get(b, b) for b in planned_devices(plan)))
+    visible = {}
+    for be in service.backends():
+        try:
+            if getattr(be.configuration(), "simulator", False):
+                continue
+            d = describe(be)
+        except Exception as err:  # one unreadable device must not hide the others
+            d = dict(name=be.name, num_qubits=0, family=None, revision=None, cz=False, operational=False,
+                     status=f"could not read ({type(err).__name__})", pending_jobs=None)
+        visible[d["name"]] = d
+    print("devices this account can use (simulators left out):")
+    print(f'  {"name":16s} {"qubits":>6s}  {"processor":10s} {"CZ":3s}  {"status":22s} {"queued":>6s}')
+    for name in sorted(visible):
+        d = visible[name]
+        proc = f'{d["family"] or "?"} r{d["revision"] or "?"}'
+        print(f'  {name:16s} {d["num_qubits"]:6d}  {proc:10s} {"yes" if d["cz"] else "no":3s}  {d["status"][:22]:22s} '
+              f'{"?" if d["pending_jobs"] is None else d["pending_jobs"]:>6}{"   <- in the plan" if name in needed else ""}')
+    try:
+        u = service.usage()
+        lim = u.get("usage_limit_seconds") or u.get("usage_allocation_seconds")
+        if lim is not None:
+            print(f'QPU time this period, as IBM reports it: {u.get("usage_consumed_seconds", "?")} s used of {lim} s, '
+                  f'{u.get("usage_remaining_seconds", "?")} s left')
+        if u.get("usage_limit_reached"):
+            print("IBM says this instance has reached its usage limit: jobs will not run until the period resets")
+    except Exception as err:
+        print(f"QPU time left: not reported ({type(err).__name__})")
+    for b in needed:
+        if b in visible and not visible[b]["operational"]:
+            print(f'note: {b} is available to this account but not operational now ({visible[b]["status"]}); '
+                  f'its jobs wait in its queue until it is back')
+    missing = [b for b in needed if b not in visible]
+    if not missing:
+        print("every device the plan needs is available: " + ", ".join(needed))
+        return 0
+    if os.path.exists(JOBS) and json.load(open(JOBS)).get("jobs"):
+        print(f'{", ".join(missing)} not available, but jobs were already submitted, so the plan can no longer be '
+              f'amended; send this output to Claude')
+        return 2
+    max_n = max([g["n"] for g in plan["new_graphs"]] + [s["n"] for s in plan["swap_device"]])
+    refs = [visible[b] for b in needed if b in visible]
+    known = [r for r in refs if r["family"]]
+
+    def tier(d):
+        if not known:
+            return 1
+        if any(d["family"] == r["family"] and d["revision"] == r["revision"] for r in known):
+            return 0
+        return 1 if any(d["family"] == r["family"] for r in known) else 2
+
+    taken, proposals = set(needed), []
+    for b in missing:
+        cands = [d for d in visible.values() if d["name"] not in taken and d["cz"] and d["operational"]
+                 and d["num_qubits"] >= max_n and tier(d) <= 1]
+        cands.sort(key=lambda d: (tier(d), 10 ** 9 if d["pending_jobs"] is None else d["pending_jobs"], d["name"]))
+        planned_as = [k for k in planned_devices(plan) if dm.get(k, k) == b]
+        nj = sum(jobs_on(plan, k) for k in planned_as)
+        print(f"\n{b} is not available to this account; the plan sends {nj} of its "
+              f'{plan["hardware"]["total_jobs"]} jobs there.')
+        if not cands:
+            print("No device meets the substitution rule, so nothing was changed: send this output to Claude.")
+            return 2
+        pick = cands[0]
+        taken.add(pick["name"])
+        proposals.append((b, pick, cands))
+        print(f'Rule: {SUB_RULE}\nProposed substitute: {pick["name"]} ({pick["family"]} r{pick["revision"]}, '
+              f'{pick["num_qubits"]} qubits, {pick["pending_jobs"]} jobs queued)')
+    if ask("\nType AMEND to record this in the plan before any job runs (anything else stops): ").strip() != "AMEND":
+        print("stopped; the plan is unchanged and nothing was submitted")
+        return 2
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    for b, pick, cands in proposals:
+        plan.setdefault("amendments", []).append({
+            "utc": now, "kind": "device_substitution", "replace": b, "with": pick["name"],
+            "reason": f"{b} was not among the devices available to this account at {now}; no job of this plan had "
+                      f"been submitted",
+            "rule": SUB_RULE, "substitute": pick, "candidates_in_rule_order": cands,
+            "devices_available": sorted(visible), "jobs_submitted_before": 0,
+            "predictions_sha256_unchanged": plan["sha256_of_predictions"]})
+    txt = json.dumps(plan, indent=1)
+    if plan_hash(json.loads(txt)) != plan["sha256_of_predictions"]:
+        sys.exit("internal error: the amendment would change the hashed predictions; nothing written")
+    with open(PLAN, "w", newline="\n") as f:
+        f.write(txt)
+    for b, pick, _ in proposals:
+        print(f'amended {PLAN}: {b} -> {pick["name"]} ({now}); predictions hash unchanged '
+              f'({plan["sha256_of_predictions"][:16]})')
+    return 0
 
 
 def masks(n, ne):
@@ -95,6 +244,10 @@ def circuits(plan):
     """One entry per logical circuit: the circuit, its masks, its prediction and where it runs."""
     out = []
     hw = plan["hardware"]
+    dm = device_map(plan)
+    runs_on = [dm.get(b, b) for b in hw["backends"]]
+    if len(set(runs_on)) < len(runs_on):
+        sys.exit(f"the amendments send two planned devices to one machine ({runs_on}); stopping")
     for g in plan["new_graphs"]:
         w = np.array(g["weights"], float)
         ne = [tuple(e) for e in g["nonedges"]]
@@ -102,7 +255,7 @@ def circuits(plan):
         for p in g["penalties"]:
             out.append(dict(key=f'{g["id"]}|P{p["pf"]}', kind="new", case=g["id"], n=g["n"], w=w, ne=ne, P=p["P"],
                             pf=p["pf"], gamma=p["gamma"], beta=p["beta"], ratio=ratio, prediction=p["prediction"],
-                            ideal_mode=p["ideal_mode"], backends=list(hw["backends"]), runs=hw["runs_new_graphs"]))
+                            ideal_mode=p["ideal_mode"], backends=list(runs_on), runs=hw["runs_new_graphs"]))
     ext = json.load(open("extracted_hamiltonians.json"))
     for s in plan["swap_device"]:
         inst = load(ext, TARGET_JOB[s["target"]])
@@ -112,7 +265,7 @@ def circuits(plan):
         ne = [(idx[i], idx[j]) for i, j in inst["nonedges"] if i in idx and j in idx]
         out.append(dict(key=f'{s["target"]} {s["union"]}|P{s["pf"]}', kind="swap", case=f'{s["target"]} {s["union"]}',
                         n=s["n"], w=w, ne=ne, P=s["P"], pf=s["pf"], gamma=s["gamma"], beta=s["beta"], ratio=1.5,
-                        prediction=s["prediction"], ideal_mode=s["ideal_mode"], backends=[s["run_on"]],
+                        prediction=s["prediction"], ideal_mode=s["ideal_mode"], backends=[dm.get(s["run_on"], s["run_on"])],
                         runs=hw["runs_swap"]))
     for c in out:
         c["qc"] = qaoa_circuit(c["n"], c["w"], c["P"], c["ne"], [c["gamma"]], [c["beta"]])
@@ -148,6 +301,8 @@ def dry_run(plan, noise, service=None):
     cs = circuits(plan)
     print(f'{len(cs)} logical circuits, {sum(len(c["backends"]) * c["runs"] for c in cs)} jobs planned '
           f'(plan says {plan["hardware"]["total_jobs"]})')
+    for old, new in device_map(plan).items():
+        print(f"device substitution recorded in the plan: {old} -> {new}")
     bad = 0
     for c in cs:
         pr = np.abs(Statevector(c["qc"].remove_final_measurements(inplace=False)).data) ** 2
@@ -201,7 +356,7 @@ def dry_run(plan, noise, service=None):
                 msg += f'  noise model: mode {h["mode_cls"]} ({h["p_mode"]:.3f}) {tag}; margin {h["verdict"]}'
             print(msg)
     if noise:
-        json.dump(dict(plan_sha256=plan["sha256_of_predictions"],
+        json.dump(dict(plan_sha256=plan["sha256_of_predictions"], device_map=device_map(plan),
                        written_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                        note="Noise-model predictions written before submission, from the calibration named per entry.",
                        predictions=preds), open(NOISE, "w"), indent=1)
@@ -211,9 +366,16 @@ def dry_run(plan, noise, service=None):
 
 def submit(plan, service=None, sampler_cls=None):
     cs = circuits(plan)
-    rec = json.load(open(JOBS)) if os.path.exists(JOBS) else dict(plan_sha256=plan["sha256_of_predictions"], jobs=[])
+    dm = device_map(plan)
+    rec = json.load(open(JOBS)) if os.path.exists(JOBS) else dict(plan_sha256=plan["sha256_of_predictions"],
+                                                                  device_map=dm, jobs=[])
     if rec.get("plan_sha256") != plan["sha256_of_predictions"]:
         sys.exit(f"{JOBS} belongs to a different plan; stopping")
+    if rec.get("device_map", {}) != dm:
+        if rec["jobs"]:
+            sys.exit(f"the plan's devices changed after jobs were submitted ({rec.get('device_map', {})} -> {dm}); "
+                     f"stopping")
+        rec["device_map"] = dm
     have = {(j["key"], j["backend"], j["run"]) for j in rec["jobs"]}
     if service is None:
         from qiskit_ibm_runtime import QiskitRuntimeService
@@ -304,7 +466,7 @@ def pull(plan, service=None):
           f'(class of the most frequent string, pooled over {plan["hardware"]["runs_new_graphs"]} runs)')
     print(f'secondary, margin rule: {sum(s["pooled_margin_verdict"] == s["prediction"] for s in full)} of {len(full)}; '
           f'{pending} job(s) not finished yet')
-    json.dump(dict(plan_sha256=plan["sha256_of_predictions"],
+    json.dump(dict(plan_sha256=plan["sha256_of_predictions"], device_map=device_map(plan),
                    pulled_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                    pending=pending, cells=summary, jobs=rows), open(OUT, "w"), indent=1)
     print(f"wrote {OUT}")
@@ -312,7 +474,9 @@ def pull(plan, service=None):
 
 if __name__ == "__main__":
     plan = load_plan()
-    if "--dry-run" in sys.argv:
+    if "--devices" in sys.argv:
+        sys.exit(check_devices(plan))
+    elif "--dry-run" in sys.argv:
         dry_run(plan, "--noise" in sys.argv)
     elif "--submit" in sys.argv:
         submit(plan)
