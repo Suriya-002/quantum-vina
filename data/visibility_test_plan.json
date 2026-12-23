@@ -958,5 +958,43 @@
   }
  ],
  "sha256_of_predictions": "bbf452a3125bbc0f5e87f5148adc03f2be55fb38e1476288265989661a423da8",
- "rule_text_revised_utc": "2026-12-22T22:36:07+00:00"
+ "rule_text_revised_utc": "2026-12-22T22:36:07+00:00",
+ "amendments": [
+  {
+   "utc": "2026-12-23T03:08:26+00:00",
+   "kind": "device_substitution",
+   "replace": "ibm_marrakesh",
+   "with": "ibm_kingston",
+   "reason": "ibm_marrakesh was not among the devices available to this account at 2026-12-23T03:08:26+00:00; no job of this plan had been submitted",
+   "rule": "A planned device that this account cannot use is replaced by an operational device with native CZ gates, at least as many qubits as the largest circuit, not already used by the plan, and the same processor family as the plan's other device; the same processor revision is preferred, then the fewest queued jobs, then the name. Graphs, angles and predictions are unchanged, and the substitution is recorded before any job is submitted.",
+   "substitute": {
+    "name": "ibm_kingston",
+    "num_qubits": 156,
+    "family": "Heron",
+    "revision": "2",
+    "cz": true,
+    "operational": true,
+    "status": "active",
+    "pending_jobs": 3
+   },
+   "candidates_in_rule_order": [
+    {
+     "name": "ibm_kingston",
+     "num_qubits": 156,
+     "family": "Heron",
+     "revision": "2",
+     "cz": true,
+     "operational": true,
+     "status": "active",
+     "pending_jobs": 3
+    }
+   ],
+   "devices_available": [
+    "ibm_fez",
+    "ibm_kingston"
+   ],
+   "jobs_submitted_before": 0,
+   "predictions_sha256_unchanged": "bbf452a3125bbc0f5e87f5148adc03f2be55fb38e1476288265989661a423da8"
+  }
+ ]
 }
