@@ -1,0 +1,2582 @@
+[
+ {
+  "case": "sweep P76 P=0.5 p=1",
+  "cz": 9,
+  "layout_used": true,
+  "reading": {
+   "depth": 1,
+   "w_relative": [
+    1.0,
+    0.5444627042240965,
+    0.5522634083876942
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5132607979350277,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -2.040450843058472
+   ],
+   "betas": [
+    0.41550165236209624
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.1035872582858232e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 1,
+   "smaller_depths_checked": [],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 2.220446049250313e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 1,
+   "depth_read": 1,
+   "w_error": 9.992007221626409e-16,
+   "P_over_wmax_true": 0.513260797935028,
+   "P_error": 3.3306690738754696e-16,
+   "nonedges_exact": true,
+   "gamma_error": 2.220446049250313e-15,
+   "beta_error_mod_pi": 6.661338147750939e-16
+  }
+ },
+ {
+  "case": "sweep P76 P=0.5 p=2",
+  "cz": 18,
+  "layout_used": true,
+  "reading": {
+   "depth": 2,
+   "w_relative": [
+    1.0,
+    0.5444627042240966,
+    0.5522634083876928
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5132607979350279,
+   "P_spread": 3.3306690738754696e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    1.6587428453529727,
+    2.8733406790297433
+   ],
+   "betas": [
+    -0.6890075763697308,
+    -0.4351428442508274
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 3.0624416969621446e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 2,
+   "smaller_depths_checked": [
+    1
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 1.3322676295501878e-15,
+    "betas": 2.220446049250313e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 2,
+   "depth_read": 2,
+   "w_error": 3.3306690738754696e-16,
+   "P_over_wmax_true": 0.513260797935028,
+   "P_error": 1.1102230246251565e-16,
+   "nonedges_exact": true,
+   "gamma_error": 3.9968028886505635e-15,
+   "beta_error_mod_pi": 9.992007221626409e-16
+  }
+ },
+ {
+  "case": "sweep P76 P=0.5 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    1.0,
+    0.5444627042240973,
+    0.5522634083876932
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5132607979350282,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    1.4078054625125689,
+    -3.5223640988147977,
+    2.0106834954833563
+   ],
+   "betas": [
+    -1.4538827066486675,
+    -0.5475392127292393,
+    0.9733510671872039
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.1427883425932148e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 1.1102230246251565e-16,
+    "gammas": 8.881784197001252e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 4.440892098500626e-16,
+   "P_over_wmax_true": 0.513260797935028,
+   "P_error": 2.220446049250313e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.3322676295501878e-15,
+   "beta_error_mod_pi": 4.440892098500626e-16
+  }
+ },
+ {
+  "case": "sweep P76 P=1.1 p=1",
+  "cz": 9,
+  "layout_used": true,
+  "reading": {
+   "depth": 1,
+   "w_relative": [
+    1.0,
+    0.5444627042240967,
+    0.5522634083876921
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1291737554570624,
+   "P_spread": 6.661338147750939e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    0.9678573776342793
+   ],
+   "betas": [
+    -0.35868488816404076
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 7.951339748227654e-16,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 1,
+   "smaller_depths_checked": [],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 3.3306690738754696e-16,
+    "betas": 0.0,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 1,
+   "depth_read": 1,
+   "w_error": 1.1102230246251565e-15,
+   "P_over_wmax_true": 1.1291737554570618,
+   "P_error": 6.661338147750939e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.5543122344752192e-15,
+   "beta_error_mod_pi": 2.7755575615628914e-16
+  }
+ },
+ {
+  "case": "sweep P76 P=1.1 p=2",
+  "cz": 18,
+  "layout_used": true,
+  "reading": {
+   "depth": 2,
+   "w_relative": [
+    1.0,
+    0.5444627042240976,
+    0.5522634083876932
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.129173755457062,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.8092544462693732,
+    0.9071075434773235
+   ],
+   "betas": [
+    0.9973426926511801,
+    -0.6412972213105085
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.4071437595073806e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 2,
+   "smaller_depths_checked": [
+    1
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 6.661338147750939e-16,
+    "betas": 3.3306690738754696e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 2,
+   "depth_read": 2,
+   "w_error": 7.771561172376096e-16,
+   "P_over_wmax_true": 1.1291737554570618,
+   "P_error": 2.220446049250313e-16,
+   "nonedges_exact": true,
+   "gamma_error": 4.440892098500626e-16,
+   "beta_error_mod_pi": 3.3306690738754696e-16
+  }
+ },
+ {
+  "case": "sweep P76 P=1.1 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    1.0,
+    0.5444627042240979,
+    0.5522634083876938
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1291737554570613,
+   "P_spread": 6.661338147750939e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -2.5320576131710597,
+    1.558788840095556,
+    -2.446344751701198
+   ],
+   "betas": [
+    0.43819687801032625,
+    0.43389478236134416,
+    0.7326849873705923
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 2.1878401462799852e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 4.440892098500626e-16,
+    "gammas": 8.881784197001252e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 1.1102230246251565e-15,
+   "P_over_wmax_true": 1.1291737554570618,
+   "P_error": 4.440892098500626e-16,
+   "nonedges_exact": true,
+   "gamma_error": 3.1086244689504383e-15,
+   "beta_error_mod_pi": 4.996003610813204e-16
+  }
+ },
+ {
+  "case": "sweep P79 P=0.5 p=1",
+  "cz": 9,
+  "layout_used": true,
+  "reading": {
+   "depth": 1,
+   "w_relative": [
+    0.60990754605797,
+    0.970588286540741,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5092883790736625,
+   "P_spread": 1.3322676295501878e-15,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    1.8307176780692722
+   ],
+   "betas": [
+    -0.4539934618381758
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 4.283478031503211e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 1,
+   "smaller_depths_checked": [],
+   "spread_over_exact_fits": {
+    "w_relative": 4.440892098500626e-16,
+    "P_over_wmax": 6.661338147750939e-16,
+    "gammas": 8.881784197001252e-16,
+    "betas": 0.0,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 1,
+   "depth_read": 1,
+   "w_error": 4.440892098500626e-16,
+   "P_over_wmax_true": 0.5092883790736629,
+   "P_error": 3.3306690738754696e-16,
+   "nonedges_exact": true,
+   "gamma_error": 8.881784197001252e-16,
+   "beta_error_mod_pi": 1.1102230246251565e-15
+  }
+ },
+ {
+  "case": "sweep P79 P=0.5 p=2",
+  "cz": 18,
+  "layout_used": true,
+  "reading": {
+   "depth": 2,
+   "w_relative": [
+    0.6099075460579692,
+    0.9705882865407411,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5092883790736629,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    1.4638105330219418,
+    3.4428722001942016
+   ],
+   "betas": [
+    -0.5728640421862047,
+    -0.3803367997108986
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.9905383381204033e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 2,
+   "smaller_depths_checked": [
+    1
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 1.1102230246251565e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 2,
+   "depth_read": 2,
+   "w_error": 4.440892098500626e-16,
+   "P_over_wmax_true": 0.5092883790736629,
+   "P_error": 0.0,
+   "nonedges_exact": true,
+   "gamma_error": 6.661338147750939e-16,
+   "beta_error_mod_pi": 6.661338147750939e-16
+  }
+ },
+ {
+  "case": "sweep P79 P=0.5 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.6099075460579699,
+    0.9705882865407413,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.509288379073663,
+   "P_spread": 5.551115123125783e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.5891687132716423,
+    -2.3820863212882877,
+    -3.857630853995695
+   ],
+   "betas": [
+    0.56670333633563,
+    0.4564581615962702,
+    0.3640970728076196
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.441922356298702e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 1.1102230246251565e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 8.881784197001252e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 3.3306690738754696e-16,
+   "P_over_wmax_true": 0.5092883790736629,
+   "P_error": 1.1102230246251565e-16,
+   "nonedges_exact": true,
+   "gamma_error": 3.3306690738754696e-15,
+   "beta_error_mod_pi": 5.551115123125783e-16
+  }
+ },
+ {
+  "case": "sweep P79 P=1.1 p=1",
+  "cz": 9,
+  "layout_used": true,
+  "reading": {
+   "depth": 1,
+   "w_relative": [
+    0.6099075460579698,
+    0.9705882865407413,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1204344339620589,
+   "P_spread": 4.440892098500626e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    1.0404314740476595
+   ],
+   "betas": [
+    -0.33369607078948693
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.0816378641454218e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 1,
+   "smaller_depths_checked": [],
+   "spread_over_exact_fits": {
+    "w_relative": 4.440892098500626e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 2.220446049250313e-16,
+    "betas": 0.0,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 1,
+   "depth_read": 1,
+   "w_error": 2.220446049250313e-16,
+   "P_over_wmax_true": 1.1204344339620584,
+   "P_error": 4.440892098500626e-16,
+   "nonedges_exact": true,
+   "gamma_error": 0.0,
+   "beta_error_mod_pi": 5.551115123125783e-16
+  }
+ },
+ {
+  "case": "sweep P79 P=1.1 p=2",
+  "cz": 18,
+  "layout_used": true,
+  "reading": {
+   "depth": 2,
+   "w_relative": [
+    0.6099075460579696,
+    0.9705882865407418,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1204344339620589,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    2.3689400740842785,
+    -1.0451516944513115
+   ],
+   "betas": [
+    -1.0802467136041756,
+    0.7932742313711718
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.3427128979082832e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 2,
+   "smaller_depths_checked": [
+    1
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 2,
+   "depth_read": 2,
+   "w_error": 3.3306690738754696e-16,
+   "P_over_wmax_true": 1.1204344339620584,
+   "P_error": 4.440892098500626e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.7763568394002505e-15,
+   "beta_error_mod_pi": 2.220446049250313e-16
+  }
+ },
+ {
+  "case": "sweep P79 P=1.1 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.6099075460579699,
+    0.9705882865407411,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.120434433962058,
+   "P_spread": 4.440892098500626e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.6394947421697066,
+    2.653221866741993,
+    -1.11187554253019
+   ],
+   "betas": [
+    1.4236896275593889,
+    0.4905087030431128,
+    -0.9275905805014814
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.2260438151927367e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 4.440892098500626e-16,
+    "gammas": 8.881784197001252e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 3.3306690738754696e-16,
+   "P_over_wmax_true": 1.1204344339620584,
+   "P_error": 4.440892098500626e-16,
+   "nonedges_exact": true,
+   "gamma_error": 3.1086244689504383e-15,
+   "beta_error_mod_pi": 2.220446049250313e-16
+  }
+ },
+ {
+  "case": "sweep P85 P=0.5 p=1",
+  "cz": 9,
+  "layout_used": true,
+  "reading": {
+   "depth": 1,
+   "w_relative": [
+    0.5714292752807056,
+    0.9802432192944867,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5,
+   "P_spread": 5.551115123125783e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    1.8591666086365004
+   ],
+   "betas": [
+    -0.4699073806127183
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 8.015910165472104e-16,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 1,
+   "smaller_depths_checked": [],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 1.6653345369377348e-16,
+    "gammas": 2.220446049250313e-16,
+    "betas": 0.0,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 1,
+   "depth_read": 1,
+   "w_error": 1.1102230246251565e-16,
+   "P_over_wmax_true": 0.5,
+   "P_error": 0.0,
+   "nonedges_exact": true,
+   "gamma_error": 2.4424906541753444e-15,
+   "beta_error_mod_pi": 7.216449660063518e-16
+  }
+ },
+ {
+  "case": "sweep P85 P=0.5 p=2",
+  "cz": 18,
+  "layout_used": true,
+  "reading": {
+   "depth": 2,
+   "w_relative": [
+    0.5714292752807061,
+    0.980243219294488,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5000000000000003,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.5467444087067928,
+    -3.430360611337987
+   ],
+   "betas": [
+    0.6204165484375697,
+    0.432667992203267
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.675237022812683e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 2,
+   "smaller_depths_checked": [
+    1
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 1.1102230246251565e-16,
+    "P_over_wmax": 1.1102230246251565e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 2,
+   "depth_read": 2,
+   "w_error": 1.3322676295501878e-15,
+   "P_over_wmax_true": 0.5,
+   "P_error": 3.3306690738754696e-16,
+   "nonedges_exact": true,
+   "gamma_error": 2.220446049250313e-15,
+   "beta_error_mod_pi": 3.3306690738754696e-16
+  }
+ },
+ {
+  "case": "sweep P85 P=0.5 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.5714292752807059,
+    0.9802432192944869,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5000000000000001,
+   "P_spread": 0.0,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.495752639210399,
+    -2.3210669801553814,
+    -3.654068332412982
+   ],
+   "betas": [
+    0.5900964182014041,
+    0.4631545877305414,
+    0.3476710177212443
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.2210570697319854e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 1.1102230246251565e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 2.220446049250313e-15,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 2.220446049250313e-16,
+   "P_over_wmax_true": 0.5,
+   "P_error": 1.1102230246251565e-16,
+   "nonedges_exact": true,
+   "gamma_error": 4.440892098500626e-15,
+   "beta_error_mod_pi": 3.3306690738754696e-16
+  }
+ },
+ {
+  "case": "sweep P85 P=1.1 p=1",
+  "cz": 9,
+  "layout_used": true,
+  "reading": {
+   "depth": 1,
+   "w_relative": [
+    0.5714292752807069,
+    0.9802432192944883,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1000000000000025,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    1.059049528596313
+   ],
+   "betas": [
+    -0.33681061097111265
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 5.422353372162106e-16,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 1,
+   "smaller_depths_checked": [],
+   "spread_over_exact_fits": {
+    "w_relative": 4.440892098500626e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 2.220446049250313e-16,
+    "betas": 0.0,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 1,
+   "depth_read": 1,
+   "w_error": 1.6653345369377348e-15,
+   "P_over_wmax_true": 1.1,
+   "P_error": 2.4424906541753444e-15,
+   "nonedges_exact": true,
+   "gamma_error": 1.7763568394002505e-15,
+   "beta_error_mod_pi": 0.0
+  }
+ },
+ {
+  "case": "sweep P85 P=1.1 p=2",
+  "cz": 18,
+  "layout_used": true,
+  "reading": {
+   "depth": 2,
+   "w_relative": [
+    0.5714292752807056,
+    0.980243219294486,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.0999999999999994,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -2.4226424332895036,
+    1.0619364630773547
+   ],
+   "betas": [
+    1.1002088865310231,
+    -0.8034080149873302
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.8805896253746337e-15,
+   "input_order": [
+    1,
+    2,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 2,
+   "smaller_depths_checked": [
+    1
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 1.1102230246251565e-16,
+    "P_over_wmax": 4.440892098500626e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 0.0,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 2,
+   "depth_read": 2,
+   "w_error": 6.661338147750939e-16,
+   "P_over_wmax_true": 1.1,
+   "P_error": 6.661338147750939e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.7763568394002505e-15,
+   "beta_error_mod_pi": 2.220446049250313e-16
+  }
+ },
+ {
+  "case": "sweep P85 P=1.1 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.5714292752807056,
+    0.9802432192944864,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.0999999999999999,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    2.69998085281435,
+    -3.6239926177659707,
+    2.126396709652792
+   ],
+   "betas": [
+    -0.7252539884661027,
+    1.5285777266076161,
+    0.7259365322762497
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.1972773736007784e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 1.3322676295501878e-15,
+    "betas": 1.1102230246251565e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 2.220446049250313e-16,
+   "P_over_wmax_true": 1.1,
+   "P_error": 2.220446049250313e-16,
+   "nonedges_exact": true,
+   "gamma_error": 2.220446049250313e-15,
+   "beta_error_mod_pi": 4.440892098500626e-16
+  }
+ },
+ {
+  "case": "corrected 2bm2 P76 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    1.0,
+    0.5444627042240963,
+    0.5522634083876925
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1291737554570624,
+   "P_spread": 0.0,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    1.2058508370276158,
+    1.6793066827388892,
+    2.116071715333041
+   ],
+   "betas": [
+    -0.49782320424643145,
+    -0.5160166511691768,
+    -0.405209114518166
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.5809677810674421e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 8.881784197001252e-16,
+    "betas": 8.881784197001252e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 6.661338147750939e-16,
+   "P_over_wmax_true": 1.1291737554570618,
+   "P_error": 6.661338147750939e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.3322676295501878e-15,
+   "beta_error_mod_pi": 3.3306690738754696e-16
+  }
+ },
+ {
+  "case": "corrected 2bm2 P79 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.6099075460579696,
+    0.9705882865407413,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1204344339620584,
+   "P_spread": 4.440892098500626e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.2968036067027047,
+    2.5228392778334725,
+    -0.9908374784602555
+   ],
+   "betas": [
+    1.4454819373628078,
+    0.4397320942857741,
+    -0.8805270611763597
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.4642240790563754e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 8.881784197001252e-16,
+    "betas": 3.3306690738754696e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 2.220446049250313e-16,
+   "P_over_wmax_true": 1.1204344339620584,
+   "P_error": 0.0,
+   "nonedges_exact": true,
+   "gamma_error": 8.881784197001252e-16,
+   "beta_error_mod_pi": 2.7755575615628914e-16
+  }
+ },
+ {
+  "case": "corrected 2bm2 P85 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.5714292752807061,
+    0.9802432192944871,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1000000000000003,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    2.600747809096432,
+    -3.522815955255637,
+    2.0246845622270313
+   ],
+   "betas": [
+    -0.7454003323321824,
+    1.5255464254441824,
+    0.7303398342836775
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.1333398323714366e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 1.3322676295501878e-15,
+    "betas": 1.1102230246251565e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 4.440892098500626e-16,
+   "P_over_wmax_true": 1.1,
+   "P_error": 2.220446049250313e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.7763568394002505e-15,
+   "beta_error_mod_pi": 4.440892098500626e-16
+  }
+ },
+ {
+  "case": "corrected 1hsg P139 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.8643800062291073,
+    0.6748372541451505,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1629084398403728,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.2276178820805543,
+    2.249332977998213,
+    -0.9290650769328386
+   ],
+   "betas": [
+    1.3851084735925445,
+    0.4430083374390872,
+    -0.9064782766572654
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.447852757530898e-15,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 3.3306690738754696e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 8.881784197001252e-16,
+    "betas": 1.1102230246251565e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 2.220446049250313e-16,
+   "P_over_wmax_true": 1.1629084398403724,
+   "P_error": 4.440892098500626e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.1102230246251565e-15,
+   "beta_error_mod_pi": 3.3306690738754696e-16
+  }
+ },
+ {
+  "case": "corrected 1hsg P51 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.6616422831431226,
+    1.0,
+    0.9999999905337412
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.192127162230922,
+   "P_spread": 6.661338147750939e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -2.0056465085713358,
+    0.8179136598670392,
+    0.3368253288482983
+   ],
+   "betas": [
+    1.2281869387221271,
+    1.1527477848687937,
+    1.1063891792904705
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 2.017946135376944e-15,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 4.440892098500626e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 0.0,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 3.3306690738754696e-16,
+   "P_over_wmax_true": 1.1921271622309229,
+   "P_error": 8.881784197001252e-16,
+   "nonedges_exact": true,
+   "gamma_error": 2.220446049250313e-15,
+   "beta_error_mod_pi": 1.0106430996148606e-15
+  }
+ },
+ {
+  "case": "corrected 1hsg P52 p=3",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.486862851456344,
+    0.9350851610570824,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 1.1000000000000003,
+   "P_spread": 8.881784197001252e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    2.5434414133489676,
+    -3.157307671361089,
+    1.649580227129105
+   ],
+   "betas": [
+    -0.7534809405023318,
+    1.5706386423951328,
+    0.7063350500415893
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.5561455694806586e-15,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 3.885780586188048e-16,
+   "P_over_wmax_true": 1.1,
+   "P_error": 2.220446049250313e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.3322676295501878e-15,
+   "beta_error_mod_pi": 6.661338147750939e-16
+  }
+ },
+ {
+  "case": "July-like 2bm2 P76 P=0.5xglobal max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    1.0,
+    0.5444627042240954,
+    0.552263408387692
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5132607979350272,
+   "P_spread": 4.440892098500626e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    0.36559036003126577,
+    1.1608537099492027,
+    0.8056889149366421
+   ],
+   "betas": [
+    -0.8243784300282258,
+    -0.5995011452663244,
+    1.1206603361887884
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 3.484637744540369e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 3.3306690738754696e-16,
+    "P_over_wmax": 2.220446049250313e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 1.4432899320127035e-15,
+   "P_over_wmax_true": 0.513260797935028,
+   "P_error": 7.771561172376096e-16,
+   "nonedges_exact": true,
+   "gamma_error": 4.6629367034256575e-15,
+   "beta_error_mod_pi": 2.6645352591003757e-15
+  }
+ },
+ {
+  "case": "July-like 2bm2 P76 P=0.5xgroup max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    1.0,
+    0.5444627042240958,
+    0.5522634083876927
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5000000000000001,
+   "P_spread": 2.7755575615628914e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    0.3655903600312612,
+    1.1608537099491976,
+    0.805688914936648
+   ],
+   "betas": [
+    -0.8243784300282241,
+    -0.5995011452663237,
+    1.1206603361887848
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.019330695729702e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 1.1102230246251565e-16,
+    "gammas": 6.661338147750939e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 9.992007221626409e-16,
+   "P_over_wmax_true": 0.5,
+   "P_error": 1.1102230246251565e-16,
+   "nonedges_exact": true,
+   "gamma_error": 2.3314683517128287e-15,
+   "beta_error_mod_pi": 8.881784197001252e-16
+  }
+ },
+ {
+  "case": "July-like 2bm2 P79 P=0.5xglobal max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.6099075460579694,
+    0.9705882865407415,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5092883790736634,
+   "P_spread": 1.3322676295501878e-15,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.4571352374099464,
+    0.9461096058201014,
+    0.8749544687011492
+   ],
+   "betas": [
+    -0.09619514146884223,
+    -0.5909027195420583,
+    -0.6647231636976774
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.5277999634374558e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 3.3306690738754696e-16,
+    "P_over_wmax": 3.3306690738754696e-16,
+    "gammas": 2.6645352591003757e-15,
+    "betas": 5.551115123125783e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 2.220446049250313e-16,
+   "P_over_wmax_true": 0.5092883790736629,
+   "P_error": 5.551115123125783e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.8207657603852567e-14,
+   "beta_error_mod_pi": 4.440892098500626e-15
+  }
+ },
+ {
+  "case": "July-like 2bm2 P79 P=0.5xgroup max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.6099075460579697,
+    0.9705882865407417,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5000000000000007,
+   "P_spread": 3.3306690738754696e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.4571352374099653,
+    0.9461096058201169,
+    0.8749544687011542
+   ],
+   "betas": [
+    -0.09619514146883823,
+    -0.5909027195420604,
+    -0.6647231636976798
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.2589659362975277e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 5.551115123125783e-16,
+    "P_over_wmax": 5.551115123125783e-16,
+    "gammas": 7.438494264988549e-15,
+    "betas": 1.2212453270876722e-15,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 2.220446049250313e-16,
+   "P_over_wmax_true": 0.5,
+   "P_error": 6.661338147750939e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.1102230246251565e-15,
+   "beta_error_mod_pi": 9.992007221626409e-16
+  }
+ },
+ {
+  "case": "July-like 2bm2 P85 P=0.5xglobal max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.5714292752806504,
+    0.9802432192944829,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.49999999999993383,
+   "P_spread": 2.7755575615628914e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -0.7353912370376577,
+    -0.16477108235202975,
+    0.01364477687374433
+   ],
+   "betas": [
+    0.16049205622350904,
+    1.4865008503035395,
+    0.8779857576408654
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.076383336180819e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-15,
+    "P_over_wmax": 2.275957200481571e-15,
+    "gammas": 4.565792188770956e-15,
+    "betas": 1.4654943925052066e-14,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 5.540012892879531e-14,
+   "P_over_wmax_true": 0.5,
+   "P_error": 6.616929226765933e-14,
+   "nonedges_exact": true,
+   "gamma_error": 1.1556901269305087e-13,
+   "beta_error_mod_pi": 3.9390712913700554e-13
+  }
+ },
+ {
+  "case": "July-like 2bm2 P85 P=0.5xgroup max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.5714292752806504,
+    0.9802432192944829,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.49999999999993383,
+   "P_spread": 2.7755575615628914e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -0.7353912370376577,
+    -0.16477108235202975,
+    0.01364477687374433
+   ],
+   "betas": [
+    0.16049205622350904,
+    1.4865008503035395,
+    0.8779857576408654
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.076383336180819e-15,
+   "input_order": [
+    2,
+    1,
+    0
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-15,
+    "P_over_wmax": 2.275957200481571e-15,
+    "gammas": 4.565792188770956e-15,
+    "betas": 1.4654943925052066e-14,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 5.540012892879531e-14,
+   "P_over_wmax_true": 0.5,
+   "P_error": 6.616929226765933e-14,
+   "nonedges_exact": true,
+   "gamma_error": 1.1556901269305087e-13,
+   "beta_error_mod_pi": 3.9390712913700554e-13
+  }
+ },
+ {
+  "case": "July-like 1hsg P139 P=0.5xglobal max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.8643800062291062,
+    0.6748372541451645,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5285947453819879,
+   "P_spread": 2.55351295663786e-15,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    0.3467095459477292,
+    1.3875284004058908,
+    -0.807872110680944
+   ],
+   "betas": [
+    -1.0193638984264677,
+    0.33761881281909045,
+    -1.3681739761158487
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 4.312233881697527e-15,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.220446049250313e-16,
+    "P_over_wmax": 7.771561172376096e-16,
+    "gammas": 5.551115123125783e-16,
+    "betas": 1.1102230246251565e-15,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 1.4210854715202004e-14,
+   "P_over_wmax_true": 0.5285947453819874,
+   "P_error": 5.551115123125783e-16,
+   "nonedges_exact": true,
+   "gamma_error": 1.5543122344752192e-15,
+   "beta_error_mod_pi": 1.9984014443252818e-15
+  }
+ },
+ {
+  "case": "July-like 1hsg P139 P=0.5xgroup max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.8643800062291076,
+    0.6748372541451491,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.499999999999999,
+   "P_spread": 5.551115123125783e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    0.346709545947731,
+    1.3875284004058872,
+    -0.8078721106809432
+   ],
+   "betas": [
+    -1.0193638984264668,
+    0.33761881281909356,
+    -1.368173976115851
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 1.0113229576962326e-15,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 1.1102230246251565e-16,
+    "P_over_wmax": 2.7755575615628914e-16,
+    "gammas": 4.440892098500626e-16,
+    "betas": 4.440892098500626e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 1.2212453270876722e-15,
+   "P_over_wmax_true": 0.5,
+   "P_error": 9.992007221626409e-16,
+   "nonedges_exact": true,
+   "gamma_error": 2.4424906541753444e-15,
+   "beta_error_mod_pi": 1.1102230246251565e-15
+  }
+ },
+ {
+  "case": "July-like 1hsg P51 P=0.5xglobal max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.6616422831429511,
+    1.0,
+    0.9999999905337603
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5418759828319966,
+   "P_spread": 1.2212453270876722e-15,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.2853117759515142,
+    0.04121465264102041,
+    -0.09354716506784289
+   ],
+   "betas": [
+    1.251503319577362,
+    0.3876787634743559,
+    0.0423529397984046
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 2.0009233773366845e-14,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 2.9976021664879227e-15,
+    "P_over_wmax": 3.552713678800501e-15,
+    "gammas": 1.3211653993039363e-14,
+    "betas": 2.930988785010413e-14,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 1.7175150190951172e-13,
+   "P_over_wmax_true": 0.5418759828322377,
+   "P_error": 2.41140440948584e-13,
+   "nonedges_exact": true,
+   "gamma_error": 4.439781875476001e-13,
+   "beta_error_mod_pi": 1.3247181129827368e-12
+  }
+ },
+ {
+  "case": "July-like 1hsg P51 P=0.5xgroup max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.6616422831431273,
+    1.0,
+    0.9999999905337411
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5000000000000078,
+   "P_spread": 2.220446049250313e-16,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -1.285311775951569,
+    0.041214652641236596,
+    -0.09354716506738639
+   ],
+   "betas": [
+    1.2515033195786018,
+    0.3876787634729686,
+    0.04235293979856003
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 3.1007494453172935e-15,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 4.440892098500626e-16,
+    "P_over_wmax": 7.771561172376096e-16,
+    "gammas": 2.2343238370581275e-15,
+    "betas": 1.554312234475219e-14,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 4.440892098500626e-15,
+   "P_over_wmax_true": 0.5,
+   "P_error": 7.771561172376096e-15,
+   "nonedges_exact": true,
+   "gamma_error": 1.251776460264864e-14,
+   "beta_error_mod_pi": 6.261657858885883e-14
+  }
+ },
+ {
+  "case": "July-like 1hsg P52 P=0.5xglobal max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.4868628514563464,
+    0.9350851610570224,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5000000000000049,
+   "P_spread": 5.6066262743570405e-15,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -0.00937969381951141,
+    -0.7574552339180197,
+    -1.4646179233724361
+   ],
+   "betas": [
+    -0.9227935680440169,
+    0.5760963626455,
+    -0.8981798280390335
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 5.440564128019526e-14,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 3.3306690738754696e-16,
+    "P_over_wmax": 3.3306690738754696e-16,
+    "gammas": 7.771561172376096e-16,
+    "betas": 8.881784197001252e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 5.984102102729594e-14,
+   "P_over_wmax_true": 0.5,
+   "P_error": 4.884981308350689e-15,
+   "nonedges_exact": true,
+   "gamma_error": 4.6407322429331543e-14,
+   "beta_error_mod_pi": 5.1181281435219717e-14
+  }
+ },
+ {
+  "case": "July-like 1hsg P52 P=0.5xgroup max",
+  "cz": 30,
+  "layout_used": true,
+  "reading": {
+   "depth": 3,
+   "w_relative": [
+    0.4868628514563464,
+    0.9350851610570224,
+    1.0
+   ],
+   "nonedges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "P_over_wmax": 0.5000000000000049,
+   "P_spread": 5.6066262743570405e-15,
+   "edge_coefficient_max": 0.0,
+   "gammas": [
+    -0.00937969381951141,
+    -0.7574552339180197,
+    -1.4646179233724361
+   ],
+   "betas": [
+    -0.9227935680440169,
+    0.5760963626455,
+    -0.8981798280390335
+   ],
+   "final_z_rotations_fitted": false,
+   "residual": 5.440564128019526e-14,
+   "input_order": [
+    0,
+    1,
+    2
+   ],
+   "n_exact_fits": 6,
+   "layers_removed_by_descent": 0,
+   "depth_hint": 3,
+   "smaller_depths_checked": [
+    2
+   ],
+   "spread_over_exact_fits": {
+    "w_relative": 3.3306690738754696e-16,
+    "P_over_wmax": 3.3306690738754696e-16,
+    "gammas": 7.771561172376096e-16,
+    "betas": 8.881784197001252e-16,
+    "nonedge_sets": 1,
+    "input_orders": 1
+   },
+   "unique": true,
+   "assumptions": "H first; Rx(2 beta) mixer on every qubit; pairwise diagonal cost, same up to a factor in every layer; beta mod pi; final Z rotations only if needed; input order from the stored layout"
+  },
+  "against_truth": {
+   "depth_true": 3,
+   "depth_read": 3,
+   "w_error": 5.984102102729594e-14,
+   "P_over_wmax_true": 0.5,
+   "P_error": 4.884981308350689e-15,
+   "nonedges_exact": true,
+   "gamma_error": 4.6407322429331543e-14,
+   "beta_error_mod_pi": 5.1181281435219717e-14
+  }
+ }
+]

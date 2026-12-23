@@ -1,0 +1,65 @@
+logical,verdict,n,depth,pf,wrong,top,top_p,runs,inf_runs,ties,shots_needed,p_show,experiment,calibrations,all_runs_agree,noiseless_shows,hw_majority_shows
+July 1hsg monolithic p=1,cannot tell,11,1.0,0.5,False,clique,0.00785,5,4,0,16384.0,0.10800000000000001,July originals,1,False,False,True
+July 1hsg subproblem P139 p=3,hides,3,3.0,0.5,True,clique,0.323261,5,0,0,,0.0,July originals,1,True,False,False
+July 1hsg subproblem P51 p=3,shows,3,3.0,0.5,True,infeasible,0.384934,5,5,0,,1.0,July originals,1,True,True,True
+July 1hsg subproblem P52 p=3,shows,3,3.0,0.5,True,infeasible,0.303337,5,5,0,,1.0,July originals,1,True,True,True
+July 2bm2 monolithic p=1,cannot tell,11,1.0,0.5,True,clique,0.006967,5,2,0,,0.6255,July originals,1,False,False,False
+July 2bm2 subproblem P76 p=3,shows,3,3.0,0.5,True,infeasible,0.467292,5,5,0,,1.0,July originals,1,True,True,True
+July 2bm2 subproblem P79 p=3,shows,3,3.0,0.5,True,infeasible,0.315293,5,5,0,,1.0,July originals,1,True,True,True
+July 2bm2 subproblem P85 p=3,shows,3,3.0,0.5,True,infeasible,0.25179,5,5,0,,1.0,July originals,1,True,True,True
+corrected 1hsg monolithic_p1,hides,11,1.0,1.1,False,empty,0.092561,5,0,0,,0.0,Corrected arm,1,True,False,False
+corrected 1hsg sub_p3_P139,hides,3,3.0,1.1,False,clique,0.561924,5,0,0,,0.0,1HSG corrected p=3,1,True,False,False
+corrected 1hsg sub_p3_P51,hides,3,3.0,1.1,False,clique,0.394206,5,0,0,,0.0,1HSG corrected p=3,1,True,False,False
+corrected 1hsg sub_p3_P52,hides,3,3.0,1.1,False,clique,0.465042,5,0,0,,0.0,1HSG corrected p=3,1,True,False,False
+corrected 2bm2 monolithic_p1,hides,11,1.0,1.1,False,empty,0.058208,5,1,0,,0.0,Corrected arm,1,False,False,False
+corrected 2bm2 sub_p3_P76,hides,3,3.0,1.1,False,clique,0.741942,5,0,0,,0.0,Corrected arm,1,True,False,False
+corrected 2bm2 sub_p3_P79,hides,3,3.0,1.1,False,clique,0.474532,5,0,0,,0.0,Corrected arm,1,True,False,False
+corrected 2bm2 sub_p3_P85,hides,3,3.0,1.1,False,clique,0.451489,5,0,0,,0.0,Corrected arm,1,True,False,False
+size 1hsg P136+P139+P147+P51+P52 P=0.5,cannot tell,11,1.0,0.5,False,clique,0.006803,5,0,0,8192.0,0.078,Size chain 1HSG,1,True,False,False
+size 1hsg P136+P139+P147+P51+P52 P=1.1,hides,11,1.0,1.1,False,empty,0.06401,5,0,0,,0.0,Size chain 1HSG,1,True,False,False
+size 1hsg P136+P139+P147+P52 P=0.5,shows,8,1.0,0.5,True,infeasible,0.023512,5,5,0,,0.9835,Size chain 1HSG,1,True,True,True
+size 1hsg P136+P139+P147+P52 P=1.1,hides,8,1.0,1.1,False,empty,0.046802,5,0,0,,0.0,Size chain 1HSG,1,True,False,False
+size 1hsg P136+P139+P51+P52 P=0.5,cannot tell,10,1.0,0.5,False,clique,0.011342,5,3,1,16384.0,0.21149999999999997,Size chain 1HSG,1,False,False,True
+size 1hsg P136+P139+P51+P52 P=1.1,hides,10,1.0,1.1,False,empty,0.055041,5,0,0,,0.0,Size chain 1HSG,1,True,False,False
+size 1hsg P136+P147+P51 P=0.5,shows,5,1.0,0.5,False,infeasible,0.16402,5,5,0,,0.9985000000000002,Size chain 1HSG,1,True,True,True
+size 1hsg P136+P147+P51 P=1.1,hides,5,1.0,1.1,False,clique,0.106483,5,0,0,,0.0,Size chain 1HSG,1,True,False,False
+size 1hsg P136+P51+P52 P=0.5,shows,7,1.0,0.5,True,infeasible,0.053333,5,5,0,,1.0,Size chain 1HSG,1,True,True,True
+size 1hsg P136+P51+P52 P=1.1,hides,7,1.0,1.1,False,clique,0.044686,5,0,0,,0.0,Size chain 1HSG,1,True,False,False
+size 1hsg P139+P51+P52 P=0.5,cannot tell,9,1.0,0.5,False,clique,0.018428,5,3,0,8192.0,0.10729999999999999,Size chain 1HSG,2,False,False,True
+size 1hsg P139+P51+P52 P=1.1,hides,9,1.0,1.1,False,empty,0.071573,5,0,0,,0.0,Size chain 1HSG,1,True,False,False
+size 1hsg P51+P52 P=0.5,shows,6,1.0,0.5,True,infeasible,0.087986,5,5,0,,1.0,Size chain 1HSG,1,True,True,True
+size 1hsg P51+P52 P=1.1,hides,6,1.0,1.1,False,clique,0.059413,5,0,0,,0.0,Size chain 1HSG,1,True,False,False
+size 1hsg P52 P=0.5,shows,3,1.0,0.5,True,infeasible,0.38594,5,5,0,,1.0,Size chain 1HSG,1,True,True,True
+size 1hsg P52 P=1.1,hides,3,1.0,1.1,False,clique,0.252052,5,0,0,,0.0,Size chain 1HSG,1,True,False,False
+size 2bm2 P38+P75+P76+P79 P=0.5,shows,8,1.0,0.5,True,infeasible,0.059332,5,5,0,,1.0,Size chain 2BM2,1,True,True,True
+size 2bm2 P38+P75+P76+P79 P=1.1,hides,8,1.0,1.1,False,clique,0.027754,5,0,0,,0.0,Size chain 2BM2,1,True,False,False
+size 2bm2 P38+P75+P76+P79+P85 P=0.5,cannot tell,11,1.0,0.5,True,clique,0.00869,5,3,2,32768.0,0.1935,Size chain 2BM2,1,False,False,True
+size 2bm2 P38+P75+P76+P79+P85 P=1.1,hides,11,1.0,1.1,False,empty,0.038802,5,0,0,,0.0,Size chain 2BM2,1,True,False,False
+size 2bm2 P38+P75+P79 P=0.5,shows,5,1.0,0.5,True,infeasible,0.256786,5,5,0,,1.0,Size chain 2BM2,1,True,True,True
+size 2bm2 P38+P75+P79 P=1.1,hides,5,1.0,1.1,False,clique,0.123927,5,0,0,,0.0,Size chain 2BM2,1,True,False,False
+size 2bm2 P75+P76+P79 P=0.5,shows,7,1.0,0.5,True,infeasible,0.104029,5,5,0,,1.0,Size chain 2BM2,1,True,True,True
+size 2bm2 P75+P76+P79 P=1.1,hides,7,1.0,1.1,False,clique,0.0506,5,0,0,,0.0,Size chain 2BM2,1,True,False,False
+size 2bm2 P75+P76+P79+P85 P=0.5,cannot tell,10,1.0,0.5,True,clique,0.011651,5,0,0,,0.389,Size chain 2BM2,1,True,False,False
+size 2bm2 P75+P76+P79+P85 P=1.1,hides,10,1.0,1.1,False,empty,0.04853,5,0,0,,0.0,Size chain 2BM2,1,True,False,False
+size 2bm2 P75+P79 P=0.5,shows,4,1.0,0.5,True,infeasible,0.315561,5,5,0,,1.0,Size chain 2BM2,1,True,True,True
+size 2bm2 P75+P79 P=1.1,hides,4,1.0,1.1,False,clique,0.201487,5,0,0,,0.0,Size chain 2BM2,1,True,False,False
+size 2bm2 P79 P=0.5,shows,3,1.0,0.5,True,infeasible,0.346838,5,5,0,,1.0,Size chain 2BM2,1,True,True,True
+size 2bm2 P79 P=1.1,hides,3,1.0,1.1,False,clique,0.238359,5,0,0,,0.0,Size chain 2BM2,1,True,False,False
+sweep P76 P=0.5 p=1,shows,3,1.0,0.5,True,infeasible,0.269093,5,5,0,,1.0,Depth sweep,1,True,True,True
+sweep P76 P=0.5 p=2,cannot tell,3,2.0,0.5,True,clique,0.306038,5,5,0,524288.0,0.4565,Depth sweep,1,False,False,True
+sweep P76 P=0.5 p=3,shows,3,3.0,0.5,True,infeasible,0.447536,5,5,0,,1.0,Depth sweep,1,True,True,True
+sweep P76 P=1.1 p=1,hides,3,1.0,1.1,False,clique,0.280905,5,0,0,,0.0,Depth sweep,1,True,False,False
+sweep P76 P=1.1 p=2,hides,3,2.0,1.1,False,clique,0.539867,5,0,0,,0.0,Depth sweep,1,True,False,False
+sweep P76 P=1.1 p=3,hides,3,3.0,1.1,False,clique,0.705388,5,0,0,,0.0,Depth sweep,1,True,False,False
+sweep P79 P=0.5 p=1,shows,3,1.0,0.5,True,infeasible,0.342923,5,5,0,,1.0,Depth sweep,1,True,True,True
+sweep P79 P=0.5 p=2,shows,3,2.0,0.5,True,infeasible,0.589992,5,5,0,,1.0,Depth sweep,1,True,True,True
+sweep P79 P=0.5 p=3,shows,3,3.0,0.5,True,infeasible,0.839771,5,5,0,,1.0,Depth sweep,1,True,True,True
+sweep P79 P=1.1 p=1,hides,3,1.0,1.1,False,clique,0.232348,5,0,0,,0.0,Depth sweep,1,True,False,False
+sweep P79 P=1.1 p=2,hides,3,2.0,1.1,False,clique,0.399684,5,0,0,,0.0,Depth sweep,1,True,False,False
+sweep P79 P=1.1 p=3,hides,3,3.0,1.1,False,clique,0.493396,5,0,0,,0.0,Depth sweep,1,True,False,False
+sweep P85 P=0.5 p=1,shows,3,1.0,0.5,True,infeasible,0.360948,5,5,0,,1.0,Depth sweep,1,True,True,True
+sweep P85 P=0.5 p=2,shows,3,2.0,0.5,True,infeasible,0.666293,5,5,0,,1.0,Depth sweep,1,True,True,True
+sweep P85 P=0.5 p=3,shows,3,3.0,0.5,True,infeasible,0.861391,5,5,0,,1.0,Depth sweep,1,True,True,True
+sweep P85 P=1.1 p=1,hides,3,1.0,1.1,False,clique,0.232729,5,0,0,,0.0,Depth sweep,1,True,False,False
+sweep P85 P=1.1 p=2,hides,3,2.0,1.1,False,clique,0.386877,5,0,0,,0.0,Depth sweep,1,True,False,False
+sweep P85 P=1.1 p=3,hides,3,3.0,1.1,False,clique,0.452878,5,0,0,,0.0,Depth sweep,1,True,False,False

@@ -1,0 +1,17 @@
+{
+ "circuits": 36,
+ "right_depth": 36,
+ "unique": 36,
+ "nonedges_exact": 36,
+ "max_w_error": 1.7175150190951172e-13,
+ "max_P_error": 2.41140440948584e-13,
+ "max_gamma_error": 4.439781875476001e-13,
+ "max_beta_error_mod_pi": 1.3247181129827368e-12,
+ "depth_2_or_3": 30,
+ "smaller_depth_ruled_out": 30,
+ "by_group": {
+  "sweep": 18,
+  "corrected": 6,
+  "July-like": 12
+ }
+}

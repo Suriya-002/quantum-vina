@@ -1,0 +1,83 @@
+{
+ "verdict": {
+  "table": {
+   "cannot tell": {
+    "clique": 17,
+    "empty": 0,
+    "infeasible": 20,
+    "tie": 3
+   },
+   "hides": {
+    "clique": 132,
+    "empty": 32,
+    "infeasible": 1,
+    "tie": 0
+   },
+   "shows": {
+    "clique": 0,
+    "empty": 0,
+    "infeasible": 115,
+    "tie": 0
+   }
+  },
+  "confident": 280,
+  "correct": 279
+ },
+ "verdict_no_noise": {
+  "table": {
+   "cannot tell": {
+    "clique": 10,
+    "empty": 0,
+    "infeasible": 17,
+    "tie": 3
+   },
+   "hides": {
+    "clique": 139,
+    "empty": 32,
+    "infeasible": 4,
+    "tie": 0
+   },
+   "shows": {
+    "clique": 0,
+    "empty": 0,
+    "infeasible": 115,
+    "tie": 0
+   }
+  },
+  "confident": 290,
+  "correct": 286
+ },
+ "brier": {
+  "noise": 0.0447,
+  "shots_only": 0.0488,
+  "jobs": 317
+ },
+ "penalty_wrong": {
+  "jobs": 135,
+  "shows": 110,
+  "hides": 5,
+  "cannot tell": 20,
+  "confident": 115,
+  "correct": 115
+ },
+ "penalty_sufficient": {
+  "jobs": 185,
+  "shows": 5,
+  "hides": 160,
+  "cannot tell": 20,
+  "confident": 165,
+  "correct": 164
+ },
+ "circuits": {
+  "total": 64,
+  "confident": 56,
+  "all_runs_agree": 55,
+  "cannot_tell": 8,
+  "with_two_calibrations": 1
+ },
+ "circuits_noiseless_vs_hw_majority": {
+  "agree": 59,
+  "total": 64
+ },
+ "note": "Recomputed 22 Dec 2026 after each 1HSG size-study job was matched to the calibration in force when it ran (37 jobs moved to the second 3 Oct calibration); circuits counted by logical circuit."
+}
