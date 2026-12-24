@@ -1,0 +1,7 @@
+{
+    "zenodo_doi":  null,
+    "recorded_utc":  "2026-12-24T02:47:30Z",
+    "plan_file_sha256":  "8ddc7355cd23eb851673ef8c8d62b7805f862eb29471064492efeb374fe0fca2",
+    "plan_git_commit":  "4301c68cbb383eb343420b2c80d0dfc0498946bc",
+    "note":  "Zenodo skipped; the public record is the GitHub commit of the plan, made before any job of the test was submitted."
+}
