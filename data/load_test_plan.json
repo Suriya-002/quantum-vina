@@ -1,0 +1,1132 @@
+{
+ "created_utc": "2026-12-24T16:27:39+00:00",
+ "purpose": "Second hardware test, part B: at 9 to 12 qubits on IBM Heron hardware, does the penalty load rather than the size decide whether the mode shows a too-small penalty?",
+ "hardware": {
+  "backends": [
+   "ibm_fez",
+   "ibm_kingston"
+  ],
+  "runs_per_device": 1,
+  "total_jobs": 20,
+  "shots": 16384,
+  "seconds_budgeted_per_job": 16
+ },
+ "design": {
+  "seed": 20261224,
+  "shots": 16384,
+  "sizes": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "devices": [
+   "ibm_fez",
+   "ibm_kingston"
+  ],
+  "runs_per_device": 1,
+  "alpha": 0.001,
+  "families": "path (two conflicts per inner node, native on heavy-hex at every length); reg3 (three conflicts per node, one node with two for odd n; needs swap gates); ring (12 nodes, native)",
+  "pool": "relative node weights of the two executed docking graphs (2BM2 job d95ti2otcv6s73dj4f7g, 1HSG job d96imekqp3as739qlehg), 22 values, drawn with replacement; near-threshold ring: uniform weights on [0, 1)",
+  "selection": "For each arm and size, draws k = 0, 1, 2, ... (seed [20261224, n, k, family code, 100 r, pool code]) are taken in order and the first with an infeasible ground state that meets the arm's rule is kept. low: the noiseless mode is infeasible, lies in L, leads the best feasible string by at least 2 and has probability at least 0.01. high: the noiseless mode is a clique or the empty string, leads the best infeasible string by at least 1.5 and has probability at least 0.005. near: the noiseless mode leads by less than 1.5. Rules use the noiseless distribution only, never hardware output.",
+  "angles": "grid rule of the paper (first minimum of the closed-form depth-one expected cost on a 32 x 32 grid)",
+  "depends_on": {
+   "file": "scripts/witness_test.py",
+   "version": "1.1",
+   "sha256_with_lf_line_ends": "13332dba2e5fd48b7d4a70833df9504f7a380f499820292c8d0b942c09cf3952"
+  }
+ },
+ "rule": {
+  "unit": "one job: one graph on one device, 16,384 shots, SamplerV2 defaults (no dynamical decoupling, no twirling), circuit transpiled at submission with optimization level 3 and seed_transpiler 2026",
+  "mode": "the run's most frequent string; with ties, all strings sharing the top count",
+  "shows": "the run shows the error when every top string is infeasible (some conflict has both nodes at 1)",
+  "hides": "the run hides the error when every top string is feasible (a clique of the complement, or the empty string)",
+  "tie": "a run whose top strings mix infeasible and feasible strings neither shows nor hides",
+  "arms": "low: path conflict graph, docking weights, r = 0.5 (load 1.1 to 1.3); high: random three-conflicts-per-node graph, docking weights, r = 0.9 (load 2.9 to 3.9); near: two 12-node graphs whose noiseless mode leads by less than 1.5 (secondary)",
+  "prediction": "every low-load run shows and every high-load run hides, or all but one in each arm",
+  "test_1": "Load decides the class at fixed size: one-sided Fisher exact test on the 16 low- and high-load runs, arm (low, high) against outcome (shows, does not show); the load effect is confirmed at p <= 0.001.",
+  "test_2": "The shown error comes from the circuit, not from noise: for the 8 low-load runs, the number whose top string lies in the graph's witness set L (cost below the best feasible cost) is compared with the number expected if every shot were a uniformly random string (per run |L| / 2^n); one-sided Poisson-binomial p-value; confirmed at p <= 0.001. A run with tied top strings counts only if all of them lie in L.",
+  "calibration": "Secondary: the pre-run check's per-run probabilities that the mode shows, from the calibration in force (F = (1 - e_cz)^n_cz (1 - e_ro)^n, frozen formula of visibility_check.py) and with F scaled by 0.67 (part A's median ratio), written to load_test_predictions.json and pushed before any job runs; for each arm, the observed number of runs showing against the central 95% interval of its Poisson-binomial distribution.",
+  "near": "Secondary, descriptive: the near-threshold runs' classes against the check's probabilities.",
+  "witness": "Secondary, descriptive: witness shots K per run (at these sizes uniform sampling also finds L).",
+  "exclusions": "A job that IBM reports as failed or cancelled is resubmitted once in its place in the order; no finished run is dropped or repeated. Every result is reported whatever it shows, with the number of runs that completed."
+ },
+ "graphs": [
+  {
+   "id": "low-path9-d0",
+   "arm": "low",
+   "n": 9,
+   "draw": 0,
+   "family": "path",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "weights": [
+    0.9273571307380887,
+    0.9741636259999217,
+    0.9528867400294212,
+    0.4868628514563436,
+    0.9273571307380887,
+    1.0,
+    0.2583590098476993,
+    0.8176206950415917,
+    0.6383314060920916
+   ],
+   "r": 0.5,
+   "P": 0.5,
+   "load": 1.1456494850923529,
+   "mean_conflicts_per_node": 1.7777777777777777,
+   "gamma": 1.9254922715550347,
+   "beta": -0.557379341765931,
+   "expected_cost_closed_form": -3.5574296608689355,
+   "best_feasible_cost": -3.704291417445389,
+   "best_feasible_string": "101010101",
+   "ground_state": "110110101",
+   "ground_state_cost": -4.263553102639282,
+   "L": [
+    171,
+    181,
+    183,
+    309,
+    311,
+    405,
+    407,
+    421,
+    423,
+    427,
+    429,
+    431,
+    435,
+    437,
+    438,
+    439,
+    443,
+    445,
+    447
+   ],
+   "L_size": 19,
+   "L_sha256": "1a9115db726e4ec2b015c353b9a3254fac2f2385d6ccc99cf8aa6606d7faa3bd",
+   "noiseless_mode": "110110111",
+   "noiseless_mode_index": 439,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_in_L": true,
+   "noiseless_mode_prob": 0.08685291113224804,
+   "noiseless_lead": 10.668696574656888,
+   "noiseless_pL": 0.4167194713838102,
+   "infeasible_fraction": 0.826171875,
+   "uniform_p_mode_in_L": 0.037109375,
+   "predicted_class": "shows"
+  },
+  {
+   "id": "low-path10-d0",
+   "arm": "low",
+   "n": 10,
+   "draw": 0,
+   "family": "path",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "weights": [
+    0.9741636259999217,
+    0.2583590098476993,
+    0.9559262365221263,
+    0.2982998943750439,
+    0.9528867400294212,
+    0.8176206950415917,
+    0.9741636259999217,
+    0.9350851610570823,
+    0.5987840790391894,
+    0.9528867400294212
+   ],
+   "r": 0.5,
+   "P": 0.48708181299996084,
+   "load": 1.1359514025293682,
+   "mean_conflicts_per_node": 1.8,
+   "gamma": -1.9254922715550344,
+   "beta": 0.5573793417659312,
+   "expected_cost_closed_form": -4.189731309749502,
+   "best_feasible_cost": -4.810026968580813,
+   "best_feasible_string": "1001010101",
+   "ground_state": "1011010101",
+   "ground_state_cost": -5.258030316637934,
+   "L": [
+    693,
+    725,
+    757,
+    853,
+    981
+   ],
+   "L_size": 5,
+   "L_sha256": "d11bcfa7f0078a234eaa3e3d2c8c31e65df5d81dc5ce6c5c491ebe81828b81ce",
+   "noiseless_mode": "1011110101",
+   "noiseless_mode_index": 757,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_in_L": true,
+   "noiseless_mode_prob": 0.06354361390417622,
+   "noiseless_lead": 12.286563489886374,
+   "noiseless_pL": 0.2007686817927831,
+   "infeasible_fraction": 0.859375,
+   "uniform_p_mode_in_L": 0.0048828125,
+   "predicted_class": "shows"
+  },
+  {
+   "id": "low-path11-d0",
+   "arm": "low",
+   "n": 11,
+   "draw": 0,
+   "family": "path",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.4868628514563436,
+    0.5379949244220308,
+    0.2982998943750439,
+    0.9528867400294212,
+    0.530395762168669,
+    0.6105108033067821,
+    1.0,
+    0.4868628514563436,
+    0.9802432192944867,
+    0.9802432192944867,
+    0.9459042193820457
+   ],
+   "r": 0.5,
+   "P": 0.5,
+   "load": 1.2803762076867435,
+   "mean_conflicts_per_node": 1.8181818181818181,
+   "gamma": 2.1281756685608277,
+   "beta": -0.557379341765931,
+   "expected_cost_closed_form": -3.7541447700067985,
+   "best_feasible_cost": -4.417029103127985,
+   "best_feasible_string": "10101001010",
+   "ground_state": "10101101010",
+   "ground_state_cost": -4.527539906434766,
+   "L": [
+    1370,
+    1371,
+    1385,
+    1386,
+    1387,
+    1882,
+    1897,
+    1898,
+    1899
+   ],
+   "L_size": 9,
+   "L_sha256": "3a84246a49ab2865fe3c1016b93e23ce41a3b0a1a5e7a49937eea779e042e71e",
+   "noiseless_mode": "11101101011",
+   "noiseless_mode_index": 1899,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_in_L": true,
+   "noiseless_mode_prob": 0.021868016971674276,
+   "noiseless_lead": 4.6950943818311455,
+   "noiseless_pL": 0.10883039273767946,
+   "infeasible_fraction": 0.88623046875,
+   "uniform_p_mode_in_L": 0.00439453125,
+   "predicted_class": "shows"
+  },
+  {
+   "id": "low-path12-d0",
+   "arm": "low",
+   "n": 12,
+   "draw": 0,
+   "family": "path",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   "weights": [
+    0.530395762168669,
+    0.9273571307380887,
+    0.6383314060920916,
+    1.0,
+    0.9227203476587159,
+    0.9559262365221263,
+    0.8176206950415917,
+    0.2583590098476993,
+    0.9817620439512926,
+    0.2583590098476993,
+    0.9227203563934254,
+    0.9559262365221263
+   ],
+   "r": 0.5,
+   "P": 0.5,
+   "load": 1.199632053029208,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "gamma": -1.9254922715550344,
+   "beta": 0.5573793417659312,
+   "expected_cost_closed_form": -4.600052286893089,
+   "best_feasible_cost": -4.846756491434487,
+   "best_feasible_string": "100101010101",
+   "ground_state": "110101101011",
+   "ground_state_cost": -5.591708461337319,
+   "L": [
+    1370,
+    1371,
+    1386,
+    1387,
+    1389,
+    1402,
+    1403,
+    2347,
+    2394,
+    2395,
+    2410,
+    2411,
+    2413,
+    2426,
+    2427,
+    2906,
+    2907,
+    2922,
+    2923,
+    2939,
+    3370,
+    3371,
+    3373,
+    3374,
+    3375,
+    3381,
+    3386,
+    3387,
+    3389,
+    3402,
+    3403,
+    3405,
+    3410,
+    3411,
+    3413,
+    3414,
+    3415,
+    3417,
+    3418,
+    3419,
+    3421,
+    3422,
+    3423,
+    3433,
+    3434,
+    3435,
+    3437,
+    3438,
+    3439,
+    3442,
+    3443,
+    3445,
+    3446,
+    3447,
+    3449,
+    3450,
+    3451,
+    3453,
+    3454,
+    3455,
+    3498,
+    3499,
+    3514,
+    3515,
+    3563,
+    3947
+   ],
+   "L_size": 66,
+   "L_sha256": "54f98ccc0ad676a38509e6a36e6411e47c4aaa091baf8169012efb56155ed1d5",
+   "noiseless_mode": "110101111011",
+   "noiseless_mode_index": 3451,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_in_L": true,
+   "noiseless_mode_prob": 0.02852110297748801,
+   "noiseless_lead": 39.693203260495714,
+   "noiseless_pL": 0.3802138640824759,
+   "infeasible_fraction": 0.907958984375,
+   "uniform_p_mode_in_L": 0.01611328125,
+   "predicted_class": "shows"
+  },
+  {
+   "id": "high-reg39-d2",
+   "arm": "high",
+   "n": 9,
+   "draw": 2,
+   "family": "reg3",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "weights": [
+    0.9227203563934254,
+    0.2982998943750439,
+    0.6105108033067821,
+    0.5379949244220308,
+    0.2982998943750439,
+    0.5379949244220308,
+    0.9227203476587159,
+    0.530395762168669,
+    0.9273571307380887
+   ],
+   "r": 0.9,
+   "P": 0.8346214176642798,
+   "load": 3.884535384676034,
+   "mean_conflicts_per_node": 2.888888888888889,
+   "gamma": -0.9120752865260688,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -1.4443170966049803,
+   "best_feasible_cost": -2.3880724115535448,
+   "best_feasible_string": "100001001",
+   "ground_state": "111000001",
+   "ground_state_cost": -2.468572179294619,
+   "L": [
+    449
+   ],
+   "L_size": 1,
+   "L_sha256": "4b946dc420b8828992f6d08ad9f93aaa8d2841d65aec8db7567df4c779d0e874",
+   "noiseless_mode": "100001001",
+   "noiseless_mode_index": 265,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_in_L": false,
+   "noiseless_mode_prob": 0.024031153174940447,
+   "noiseless_lead": 1.5889135880061505,
+   "noiseless_pL": 0.015124266893013332,
+   "infeasible_fraction": 0.904296875,
+   "uniform_p_mode_in_L": 0.001953125,
+   "predicted_class": "hides"
+  },
+  {
+   "id": "high-reg310-d0",
+   "arm": "high",
+   "n": 10,
+   "draw": 0,
+   "family": "reg3",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     9
+    ]
+   ],
+   "weights": [
+    0.9227203476587159,
+    0.9227203476587159,
+    0.9802432192944867,
+    0.9227203563934254,
+    0.9273571307380887,
+    0.9559262365221263,
+    0.9802432192944867,
+    1.0,
+    0.5987840790391894,
+    0.9273571307380887
+   ],
+   "r": 0.9,
+   "P": 0.9,
+   "load": 2.9546713793719657,
+   "mean_conflicts_per_node": 3.0,
+   "gamma": -1.114758683531862,
+   "beta": 0.3546959447601379,
+   "expected_cost_closed_form": -2.4778430488929057,
+   "best_feasible_cost": -3.786246942948127,
+   "best_feasible_string": "0001111000",
+   "ground_state": "0001111010",
+   "ground_state_cost": -3.808967290606843,
+   "L": [
+    122
+   ],
+   "L_size": 1,
+   "L_sha256": "38fc41bd815d669d946f6f9ac1658121c24412a63b732541da674ea79a30c937",
+   "noiseless_mode": "1010010010",
+   "noiseless_mode_index": 658,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_in_L": false,
+   "noiseless_mode_prob": 0.02065676341480953,
+   "noiseless_lead": 2.210986929816356,
+   "noiseless_pL": 0.009342779523588262,
+   "infeasible_fraction": 0.927734375,
+   "uniform_p_mode_in_L": 0.0009765625,
+   "predicted_class": "hides"
+  },
+  {
+   "id": "high-reg311-d2",
+   "arm": "high",
+   "n": 11,
+   "draw": 2,
+   "family": "reg3",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     9
+    ]
+   ],
+   "weights": [
+    0.9802432192944867,
+    0.9528867400294212,
+    0.6105108033067821,
+    0.9273571307380887,
+    1.0,
+    0.8176206950415917,
+    0.2982998943750439,
+    0.9227203563934254,
+    0.530395762168669,
+    1.0,
+    0.4868628514563436
+   ],
+   "r": 0.9,
+   "P": 0.9,
+   "load": 3.3775473622624443,
+   "mean_conflicts_per_node": 2.909090909090909,
+   "gamma": 0.9120752865260693,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -2.1836690215609504,
+   "best_feasible_cost": -3.8558503157173334,
+   "best_feasible_string": "00010010011",
+   "ground_state": "00010011011",
+   "ground_state_cost": -3.883207446455422,
+   "L": [
+    155
+   ],
+   "L_size": 1,
+   "L_sha256": "a7380f05d370b4ef1bfc5d9eba5aeb02d5cb09c9bff9e89dbb938adda0f66f77",
+   "noiseless_mode": "00010001011",
+   "noiseless_mode_index": 139,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_in_L": false,
+   "noiseless_mode_prob": 0.011139272062978291,
+   "noiseless_lead": 1.5854667750766729,
+   "noiseless_pL": 0.007025862817238537,
+   "infeasible_fraction": 0.943359375,
+   "uniform_p_mode_in_L": 0.00048828125,
+   "predicted_class": "hides"
+  },
+  {
+   "id": "high-reg312-d0",
+   "arm": "high",
+   "n": 12,
+   "draw": 0,
+   "family": "reg3",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     9,
+     11
+    ]
+   ],
+   "weights": [
+    0.9227203563934254,
+    0.6105108033067821,
+    1.0,
+    0.5379949244220308,
+    0.8176206950415917,
+    0.5714292752807058,
+    1.0,
+    0.9741636259999217,
+    0.8176206950415917,
+    1.0,
+    0.8176206950415917,
+    0.9559262365221263
+   ],
+   "r": 0.9,
+   "P": 0.9,
+   "load": 3.2317244240373446,
+   "mean_conflicts_per_node": 3.0,
+   "gamma": 1.1147586835318624,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -2.691456583356085,
+   "best_feasible_cost": -4.557961746476609,
+   "best_feasible_string": "011100000101",
+   "ground_state": "111100000101",
+   "ground_state_cost": -4.613887982998735,
+   "L": [
+    3845
+   ],
+   "L_size": 1,
+   "L_sha256": "fee479fb507a44d6c69a39ae40f91dfadd23dff3ca35bab1bf405596f77eaf78",
+   "noiseless_mode": "001011011000",
+   "noiseless_mode_index": 728,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_in_L": false,
+   "noiseless_mode_prob": 0.009386408689454244,
+   "noiseless_lead": 1.806683724139813,
+   "noiseless_pL": 0.005195380112212635,
+   "infeasible_fraction": 0.95361328125,
+   "uniform_p_mode_in_L": 0.000244140625,
+   "predicted_class": "hides"
+  },
+  {
+   "id": "near-path12-d0",
+   "arm": "near",
+   "n": 12,
+   "draw": 0,
+   "family": "path",
+   "pool": "docking",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   "weights": [
+    0.9802432192944867,
+    1.0,
+    0.5714292752807058,
+    0.9350851610570823,
+    0.9227203563934254,
+    0.9350851610570823,
+    0.8176206950415917,
+    0.4868628514563436,
+    0.5987840790391894,
+    0.9350851610570823,
+    0.9802432192944867,
+    0.9273571307380887
+   ],
+   "r": 0.9,
+   "P": 0.9,
+   "load": 1.9622385408512262,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "gamma": -1.5201254775434483,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.0003789658881,
+   "best_feasible_cost": -5.2194754653656785,
+   "best_feasible_string": "101010101010",
+   "ground_state": "101010101011",
+   "ground_state_cost": -5.299718684660165,
+   "L": [
+    2731
+   ],
+   "L_size": 1,
+   "L_sha256": "baefa05fa36907b33e21c0f234c83705f2ad0d7b10895d0c3146ceceb5e587e2",
+   "noiseless_mode": "101001010101",
+   "noiseless_mode_index": 2645,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_in_L": false,
+   "noiseless_mode_prob": 0.014872745112686799,
+   "noiseless_lead": 1.1725563867362134,
+   "noiseless_pL": 0.012684034031049694,
+   "infeasible_fraction": 0.907958984375,
+   "uniform_p_mode_in_L": 0.000244140625,
+   "predicted_class": "secondary"
+  },
+  {
+   "id": "near-ring12-d1",
+   "arm": "near",
+   "n": 12,
+   "draw": 1,
+   "family": "ring",
+   "pool": "uniform",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     0
+    ]
+   ],
+   "weights": [
+    0.46031727142220447,
+    0.366038916543747,
+    0.989815907717247,
+    0.8382981406830486,
+    0.32384720431403047,
+    0.9087652144685622,
+    0.08168291113796988,
+    0.8168616485962746,
+    0.6460668850397887,
+    0.043728721776608026,
+    0.9577135689296754,
+    0.227492932277374
+   ],
+   "r": 0.75,
+   "P": 0.7423619307879352,
+   "load": 2.6749253674329525,
+   "mean_conflicts_per_node": 2.0,
+   "gamma": 1.7228088745492416,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -2.632039607455823,
+   "best_feasible_cost": -4.133473611133963,
+   "best_feasible_string": "010010100101",
+   "ground_state": "010010101101",
+   "ground_state_cost": -4.229409821029077,
+   "L": [
+    1197
+   ],
+   "L_size": 1,
+   "L_sha256": "deb5df64e5a0100c86003eb6959943b8fd561d4e933feb99e8b1102ec0f9c872",
+   "noiseless_mode": "010010101010",
+   "noiseless_mode_index": 1194,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_in_L": false,
+   "noiseless_mode_prob": 0.015975723805720862,
+   "noiseless_lead": 1.1104444221909537,
+   "noiseless_pL": 0.014386783783559455,
+   "infeasible_fraction": 0.92138671875,
+   "uniform_p_mode_in_L": 0.000244140625,
+   "predicted_class": "secondary"
+  }
+ ],
+ "sha256_of_plan": "2977d994b29945265af675e2347f15d384288bc761964660e8091a9663e6c20f"
+}
