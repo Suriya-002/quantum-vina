@@ -1,0 +1,66 @@
+{
+ "note": "Exploratory analyses added after the runs; the registered outcomes are in analysis_witness_test.json and analysis_load_test.json.",
+ "part_a_witness_test": {
+  "runs": 20,
+  "median_K_over_predicted": 0.669308229144205,
+  "K_over_predicted_range": [
+   0.13414636736983282,
+   1.6221476527558223
+  ],
+  "spearman_ratio_depth": [
+   -0.7023805094214531,
+   0.0005546224765514329
+  ],
+  "spearman_ratio_n": [
+   -0.6254021262746652,
+   0.003188543186870715
+  ],
+  "K_over_uniform_range": [
+   24.0,
+   372.3636363636364
+  ],
+  "median_model_minus_noiseless_ones": -0.6094886483107933,
+  "median_hardware_minus_noiseless_ones": -0.16896107256086523,
+  "runs_hardware_ones_above_model": 19,
+  "depth_range": [
+   101,
+   161
+  ]
+ },
+ "part_b_load_test": {
+  "runs": 20,
+  "median_K_over_predicted": 0.9931145284369136,
+  "K_over_predicted_range": [
+   0.550259234800152,
+   1.3160629944944096
+  ],
+  "median_mode_over_predicted": 0.9335861320144552,
+  "spearman_K_ratio_depth": [
+   -0.1676754377546386,
+   0.47980807500125766
+  ],
+  "low_top_is_noiseless_mode": 7,
+  "high_top_is_noiseless_mode": 2,
+  "runs_interval_across_1": [
+   "near-path12-d0@ibm_kingston"
+  ],
+  "median_model_ones_shift": 0.2776043660334999,
+  "median_hardware_ones_shift": 0.1148456134283189,
+  "runs_hardware_shift_below_model": 19,
+  "depth_range": [
+   71,
+   123
+  ]
+ },
+ "pooled": {
+  "runs": 40,
+  "spearman_K_ratio_depth": [
+   -0.7029163135622244,
+   4.257410222542663e-07
+  ],
+  "spearman_K_ratio_cz": [
+   -0.21569845030316726,
+   0.18130880019579865
+  ]
+ }
+}
