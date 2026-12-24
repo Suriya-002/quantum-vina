@@ -33,13 +33,26 @@ Run from the data folder inside qpyenv:
 
 Bit convention as everywhere in this repository: node k <-> qubit k <-> classical bit k; strings are printed with node
 n-1 leftmost (get_counts order), and an integer index has node k as bit k.
+
+Version 1.1 (23 Dec 2026, after the first 6 jobs ran on the free plan): adds the choice of the IBM instance that pays for
+the jobs. Graph selection, angles, witness sets, predictions and scoring are unchanged.
+  python ..\\scripts\\witness_test.py --instances
+        lists the IBM instances of this account with their plan and the QPU time IBM reports for each
+  --instance NAME  (with --devices or --submit)
+        uses that instance instead of IBM's default choice; each job records the instance that ran it, and --pull
+        fetches every job from its own instance
+  --max-jobs all   (with --submit)
+        submits every remaining job when IBM reports no limit in seconds for the instance
+Each job submitted by version 1.1 also records the versions of Python, NumPy, Qiskit and qiskit-ibm-runtime used.
 """
 import csv
 import datetime
 import hashlib
+import importlib
 import json
 import math
 import os
+import platform
 import sys
 
 import numpy as np
@@ -448,27 +461,83 @@ def describe(be):
                 pending_jobs=queued)
 
 
+def service_for(instance=None):
+    """IBM's default choice of instance when none is named (as in version 1), else the named instance."""
+    from qiskit_ibm_runtime import QiskitRuntimeService
+    return QiskitRuntimeService(instance=instance) if instance else QiskitRuntimeService()
+
+
+def software_versions():
+    """Versions of the packages that build, send and score the circuits (None where a package is not importable)."""
+    out = {"python": platform.python_version()}
+    for mod in ("numpy", "qiskit", "qiskit_ibm_runtime"):
+        try:
+            out[mod] = str(importlib.import_module(mod).__version__)
+        except Exception:
+            out[mod] = None
+    return out
+
+
+def inst_name(inst):
+    """An instance's name from service.instances(): a dict in current qiskit-ibm-runtime, a plain string in old ones."""
+    if isinstance(inst, dict):
+        return inst.get("name")
+    return str(inst) if inst else None
+
+
 def quota(service):
     """(seconds left, text) as IBM reports them for this instance; (None, reason) if not reported."""
     try:
         u = service.usage()
     except Exception as err:
         return None, f"not reported ({type(err).__name__})"
+    used = u.get("usage_consumed_seconds")
     lim = u.get("usage_limit_seconds") or u.get("usage_allocation_seconds")
     left = u.get("usage_remaining_seconds")
-    if left is None and lim is not None and u.get("usage_consumed_seconds") is not None:
-        left = lim - u["usage_consumed_seconds"]
-    txt = f'{u.get("usage_consumed_seconds", "?")} s used of {lim} s, {left} s left'
+    if left is None and lim is not None and used is not None:
+        left = lim - used
+    if lim is not None:
+        txt = f'{"?" if used is None else used} s used of {lim} s, {left} s left'
+    else:
+        txt = f'{"?" if used is None else used} s used; IBM reports no limit in seconds for this instance'
+        ru = [(k, u[k]) for k in ("usage_consumed_ru", "usage_limit_ru", "usage_allocation_ru", "usage_remaining_ru")
+              if u.get(k) is not None]
+        if ru:
+            txt += " (" + ", ".join(f'{k.replace("usage_", "").replace("_ru", "")} {v} RU' for k, v in ru) + ")"
     if u.get("usage_limit_reached"):
         txt += " (IBM says the limit is reached)"
         left = 0
     return (None if left is None else float(left)), txt
 
 
-def check_devices(plan, service=None, ask=input):
+def list_instances(factory=None):
+    """The account's IBM instances with their plan and the QPU time IBM reports for each (no CRN printed)."""
+    factory = factory or service_for
+    try:
+        insts = factory(None).instances()
+    except Exception as err:
+        sys.exit(f"could not list the instances of this account ({type(err).__name__})")
+    sw = software_versions()
+    print("packages: " + ", ".join(f"{k} {v}" for k, v in sw.items()))
+    print("IBM instances on this account:")
+    print(f'  {"name":30s} {"plan":16s} QPU time as IBM reports it')
+    for inst in insts:
+        name = inst_name(inst)
+        plan_name = (inst.get("plan") if isinstance(inst, dict) else None) or "?"
+        if not name:
+            continue
+        try:
+            _, txt = quota(factory(name))
+        except Exception as err:
+            txt = f"not reported ({type(err).__name__})"
+        print(f"  {name:30s} {str(plan_name):16s} {txt}")
+    print("Pass the name in the first column with --instance NAME.")
+
+
+def check_devices(plan, service=None, ask=input, instance=None):
     if service is None:
-        from qiskit_ibm_runtime import QiskitRuntimeService
-        service = QiskitRuntimeService()
+        service = service_for(instance)
+    print(f"instance: {instance or 'IBM default choice'}")
     dm = device_map(plan)
     needed = list(dict.fromkeys(dm.get(b, b) for b in plan["hardware"]["backends"]))
     visible = {}
@@ -495,6 +564,9 @@ def check_devices(plan, service=None, ask=input):
     if left is not None:
         print(f"jobs left to submit: {remaining}; they need about {remaining * SEC_PER_JOB} s at {SEC_PER_JOB} s each; "
               f"{int(left // SEC_PER_JOB)} fit now")
+    else:
+        print(f"jobs left to submit: {remaining}; they need about {remaining * SEC_PER_JOB} s at {SEC_PER_JOB} s each "
+              f"(the December jobs took 4 s each)")
     for b in needed:
         if b in visible and not visible[b]["operational"]:
             print(f'note: {b} is available to this account but not operational now ({visible[b]["status"]}); its jobs '
@@ -680,7 +752,7 @@ def dry_run(plan, service=None):
     print(f"wrote {PRED}\ndry run complete: nothing submitted")
 
 
-def submit(plan, service=None, sampler_cls=None, max_jobs=None):
+def submit(plan, service=None, sampler_cls=None, max_jobs=None, instance=None):
     gs = graphs_by_id(plan)
     dm = device_map(plan)
     rec = json.load(open(JOBS)) if os.path.exists(JOBS) else dict(plan_sha256=plan["sha256_of_plan"], device_map=dm,
@@ -695,8 +767,7 @@ def submit(plan, service=None, sampler_cls=None, max_jobs=None):
     if not os.path.exists(PRED) or json.load(open(PRED)).get("plan_sha256") != plan["sha256_of_plan"]:
         sys.exit(f"{PRED} is missing or belongs to another plan: run --dry-run (and push its file) first")
     if service is None:
-        from qiskit_ibm_runtime import QiskitRuntimeService
-        service = QiskitRuntimeService()
+        service = service_for(instance)
     if sampler_cls is None:
         from qiskit_ibm_runtime import SamplerV2 as sampler_cls
     have = {j["key"] for j in rec["jobs"] if not j.get("superseded")}
@@ -712,13 +783,16 @@ def submit(plan, service=None, sampler_cls=None, max_jobs=None):
         print(f'every job of the plan is already submitted ({len(rec["jobs"])} recorded in {JOBS})')
         return
     left, txt = quota(service)
+    print(f"instance: {instance or 'IBM default choice'}")
     print(f"QPU time this period, as IBM reports it: {txt}")
+    every = max_jobs is not None and str(max_jobs).strip().lower() == "all"
     if left is None and max_jobs is None:
         sys.exit("IBM did not report the QPU time left, so nothing was submitted. Check it on your IBM Quantum "
                  "dashboard and rerun with --max-jobs N, where N is the seconds left divided by 5.")
     fit = len(todo) if left is None else int(left // SEC_PER_JOB)
-    if max_jobs is not None:
+    if max_jobs is not None and not every:
         fit = min(fit, int(max_jobs))
+    fit = min(fit, len(todo))
     if fit <= 0:
         sys.exit("no QPU time left for even one job; nothing submitted. Rerun --submit once the quota renews.")
     if fit < len(todo):
@@ -726,6 +800,7 @@ def submit(plan, service=None, sampler_cls=None, max_jobs=None):
               f"after the quota renews for the rest.")
     shots = plan["design"]["shots"]
     backends, meds = {}, {}
+    sw = software_versions()
     for j in todo[:fit]:
         g = gs[j["graph"]]
         be = backends.setdefault(j["device"], service.backend(j["device"]))
@@ -734,7 +809,8 @@ def submit(plan, service=None, sampler_cls=None, max_jobs=None):
         isa, st = transpiled(g, be)
         job = sampler_cls(mode=be).run([isa], shots=shots)
         rec["jobs"].append(dict(key=j["key"], graph=j["graph"], device=j["device"], n=g["n"], job_id=job.job_id(),
-                                submitted_utc=now_utc(), **st, **meds[j["device"]]))
+                                instance=instance or "default", submitted_utc=now_utc(), software=sw, **st,
+                                **meds[j["device"]]))
         with open(JOBS, "w", newline="\n") as fh:
             json.dump(rec, fh, indent=1)
         print(f'submitted {j["key"]}: {job.job_id()}  depth {st["depth"]}  cz {st["cz"]}')
@@ -780,21 +856,47 @@ def score(g, counts, shots):
                 mode_class=mode_cls, mode=format(tops[0], f"0{n}b") if len(tops) == 1 else None)
 
 
-def pull(plan, service=None):
+def pull(plan, service=None, service_factory=None):
     gs = graphs_by_id(plan)
     rec = json.load(open(JOBS))
     if rec.get("plan_sha256") != plan["sha256_of_plan"]:
         sys.exit(f"{JOBS} belongs to a different plan; stopping")
     pred = {p["key"]: p for p in json.load(open(PRED))["predictions"]}
-    if service is None:
-        from qiskit_ibm_runtime import QiskitRuntimeService
-        service = QiskitRuntimeService()
+    factory = service_factory or service_for
+    services = {}
+
+    def svc(name):
+        key = name or "default"
+        if key not in services:
+            services[key] = service if (key == "default" and service is not None) else \
+                factory(None if key == "default" else key)
+        return services[key]
+
+    def fetch(j):
+        """The job from the instance that ran it; a job recorded without one (version 1) is looked up with IBM's
+        default choice first, then in every instance of the account."""
+        name = j.get("instance")
+        if name and name != "default":
+            return svc(name).job(j["job_id"])
+        try:
+            return svc(None).job(j["job_id"])
+        except Exception:
+            for inst in svc(None).instances():
+                nm = inst_name(inst)
+                if not nm:
+                    continue
+                try:
+                    return svc(nm).job(j["job_id"])
+                except Exception:
+                    continue
+            raise
+
     shots = plan["design"]["shots"]
     rows, pending, failed = [], [], []
     for j in rec["jobs"]:
         if j.get("superseded"):
             continue
-        job = service.job(j["job_id"])
+        job = fetch(j)
         status = str(job.status()).upper()
         if "DONE" not in status:
             if "ERROR" in status or "CANCEL" in status or "FAIL" in status:
@@ -810,6 +912,7 @@ def pull(plan, service=None):
         s = score(g, counts, shots)
         p = pred.get(j["key"], {})
         rows.append(dict(key=j["key"], graph=j["graph"], device=j["device"], n=g["n"], job_id=j["job_id"],
+                         instance=j.get("instance", "default"),
                          running_utc=running, quantum_seconds=qs, cz=j["cz"], L_size=g["L_size"],
                          uniform_p_detect=g["uniform_p_detect"], uniform_kstar=g["uniform_kstar"],
                          predicted_F=p.get("F"), predicted_witness_shots=p.get("expected_witness_shots"),
@@ -900,16 +1003,24 @@ if __name__ == "__main__":
             json.dump(plan, fh, indent=1)
         print(f"wrote {PLAN}: {len(graphs)} graphs, sha256 {plan['sha256_of_plan']}")
         sys.exit(0)
+    def arg_value(flag):
+        if flag in sys.argv and sys.argv.index(flag) + 1 < len(sys.argv):
+            return sys.argv[sys.argv.index(flag) + 1]
+        return None
+
+    if "--instances" in sys.argv:
+        list_instances()
+        sys.exit(0)
+    INSTANCE = arg_value("--instance")
     plan = load_plan()
     if "--design" in sys.argv:
         sys.exit(design_check(plan, os.path.dirname(os.path.abspath(PLAN))))
     elif "--devices" in sys.argv:
-        sys.exit(check_devices(plan))
+        sys.exit(check_devices(plan, instance=INSTANCE))
     elif "--dry-run" in sys.argv:
         dry_run(plan)
     elif "--submit" in sys.argv:
-        mj = sys.argv[sys.argv.index("--max-jobs") + 1] if "--max-jobs" in sys.argv else None
-        submit(plan, max_jobs=mj)
+        submit(plan, max_jobs=arg_value("--max-jobs"), instance=INSTANCE)
     elif "--pull" in sys.argv:
         pull(plan)
     else:
