@@ -1,0 +1,2912 @@
+{
+ "created_utc": "2026-12-25T04:19:07+00:00",
+ "purpose": "Fourth hardware test: on IBM Heron hardware, does the penalty load predict whether the mode shows a too-small penalty, on graphs drawn without regard to their class?",
+ "hardware": {
+  "backends": [
+   "ibm_fez",
+   "ibm_kingston"
+  ],
+  "runs_per_graph": 1,
+  "total_jobs": 30,
+  "shots": 16384,
+  "seconds_budgeted_per_job": 16
+ },
+ "design": {
+  "seed": 20261231,
+  "shots": 16384,
+  "nodes": 12,
+  "ratio": 0.9,
+  "exponent_max": 1.5,
+  "graphs": 30,
+  "devices": [
+   "ibm_fez",
+   "ibm_kingston"
+  ],
+  "runs_per_graph": 1,
+  "alpha": 0.001,
+  "family": "path of 12 nodes, two conflicts per inner node, native on heavy-hex; conflicts in two layers",
+  "selection": "Draws k = 0, 1, 2, ... (numpy default_rng([20261231, k])) give a weight exponent a uniform on [0, 1.5) and then 12 weights w_i = u_i^a with u_i uniform on [0, 1); the conflicts are those of a path of 12 nodes and the penalty is P = 0.9 max_i w_i. Draws are taken in order and the first 30 with an infeasible ground state (a too-small penalty) are kept. Nothing else enters the selection, and no circuit output of any kind. Graph i of the kept order (i = 0, 1, ...) runs on ibm_fez when i is even and on ibm_kingston when i is odd.",
+  "angles": "grid rule of the paper (first minimum of the closed-form depth-one expected cost on a 32 x 32 grid)",
+  "law": {
+   "source": "data/law_scale.csv",
+   "sha256_with_lf_line_ends": "5fd97ff9b59358ffe6ddb02da69b8e17e487b19da6c4bc7c93884e97b713927b",
+   "ratio": 0.9,
+   "cases": 8274,
+   "cases_showing": 2381,
+   "b0": 4.466996926503425,
+   "b1": -6.109965650452424,
+   "lambda50": 2.0773648056383536,
+   "model": "P(mode shows) = 1 / (1 + exp(-(b0 + b1 ln lambda)))"
+  },
+  "power": {
+   "draws": 3000,
+   "too_small": 447,
+   "share_showing_noiseless": 0.6174496644295302,
+   "graphs": 30,
+   "resamples": 2000,
+   "alpha": 0.001,
+   "fidelity": 0.8336385687205426,
+   "power_with_check_probabilities": 0.916,
+   "power_with_noiseless_classes": 0.9405,
+   "method": "draws k = 0 to 2999 of default_rng([20261232, k]), generated as the plan's; those with a too-small penalty form the pool; 2000 samples of 30 graphs without replacement; each run's class drawn with the pre-run check's probability (F = (1 - 0.0024)^22 (1 - 0.0107)^12, 400 Monte Carlo runs), or taken as the noiseless class; power = share of samples where the primary test passes at p <= 0.001"
+  },
+  "job_tags": [
+   "quantum-vina-load-sweep",
+   "plan-<first 32 hexadecimal digits of sha256_of_plan>"
+  ],
+  "depends_on": {
+   "file": "scripts/witness_test.py",
+   "version": "1.1",
+   "sha256_with_lf_line_ends": "13332dba2e5fd48b7d4a70833df9504f7a380f499820292c8d0b942c09cf3952"
+  }
+ },
+ "rule": {
+  "unit": "one job: one graph on its planned device, 16,384 shots, SamplerV2 defaults (no dynamical decoupling, no twirling) apart from the job tags ['quantum-vina-load-sweep', 'plan-' followed by the first 32 hexadecimal digits of the plan's SHA-256], circuit transpiled at submission with optimization level 3 and seed_transpiler 2026; the circuit is witness_test.qaoa_circuit with the plan's conflict order, which applies the cost layer as two layers of commuting RZZ gates, (0,1), (2,3), ... and then (1,2), (3,4), ...",
+  "mode": "the run's most frequent string; with ties, all strings sharing the top count",
+  "shows": "the run shows the error when every top string is infeasible (some conflict has both nodes at 1)",
+  "hides": "the run hides the error when every top string is feasible (an independent set of the path, or the empty string)",
+  "tie": "a run whose top strings mix infeasible and feasible strings neither shows nor hides; it is left out of the primary test and reported",
+  "primary": "Load predicts the class on hardware: the loads of the graphs whose run shows the error are compared with the loads of the graphs whose run hides it by a one-sided exact Mann-Whitney test, the graph as the unit, under the alternative that the graphs that show have the lower loads. The test passes at p <= 0.001. It cannot pass if no run shows or no run hides.",
+  "prediction": "The primary test passes, and the law's predicted probabilities (below) have a lower Brier score on the runs than the observed share of showing runs used as a constant prediction.",
+  "law": "The law's predicted probability that the mode shows, for each graph, comes from the paper's load law at r = 0.9: a logistic fit of the mode's class (infeasible or not) on log load among the cases of data/law_scale.csv with ratio 0.9 and a too-small penalty, by plain maximum likelihood; its coefficients and its half-way load are in the plan.",
+  "halfway": "Secondary, descriptive: a graph-level logistic fit of the runs' classes on log load gives the hardware half-way load with a 95% delta-method interval, set beside the law's; if the classes separate completely, the interval between the largest showing load and the smallest hiding load is reported instead.",
+  "calibration": "Secondary: the pre-run check's probability that each run shows, from the calibration in force (F = (1 - e_cz)^n_cz (1 - e_ro)^n with the transpiled CZ count, q = F p + (1 - F)/2^n, the most frequent of 16,384 samples by Monte Carlo), written to load_sweep_predictions.json and pushed before any job runs; reported are its Brier score, the agreement of its verdicts (shows at 0.95 or more, hides at 0.05 or less, otherwise cannot tell) with the runs, and the observed number of showing runs against the central 95% interval of its Poisson-binomial distribution.",
+  "noiseless": "Secondary, descriptive: the agreement of each run's class with the class of the graph's noiseless mode.",
+  "witness": "Secondary, descriptive: witness shots per run (cost below the best feasible cost); at 12 qubits uniform sampling also finds the witness set, so they show the circuit's mass on it, not detection.",
+  "order_and_quota": "Jobs run in plan order. If IBM reports less QPU time left than 16 s per remaining job, only the leading jobs that fit are submitted, and the rest later, with no change to graphs, angles, rules or the predictions file written before the first job. Every analysis counts complete runs only and states how many ran.",
+  "exclusions": "A job that IBM reports as failed or cancelled is resubmitted once, in its place in the order; no finished run is dropped or repeated. Every result is reported whatever it shows."
+ },
+ "graphs": [
+  {
+   "id": "path12-d10",
+   "order": 0,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 10,
+   "exponent_a": 0.4053217568118681,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.488485468019612,
+    0.5995494947448525,
+    0.7833317325203022,
+    0.7217511321563859,
+    0.941039688940875,
+    0.9777620361659171,
+    0.9307408392756504,
+    0.33876572835672264,
+    0.9553594778478818,
+    0.9122557096982953,
+    0.698362705417773,
+    0.7801112524153567
+   ],
+   "r": 0.9,
+   "P": 0.8799858325493254,
+   "load": 2.121025027384403,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.7779257569792755,
+   "p_law_shows": 0.46827192939864276,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.5018061211140186,
+   "best_feasible_cost": -4.8790684590196784,
+   "best_feasible_string": "100101010101",
+   "ground_state": "101101010101",
+   "ground_state_cost": -4.911338336168648,
+   "L": [
+    2901
+   ],
+   "L_size": 1,
+   "L_sha256": "98b8f14d3e21d17e7da2869e5989afe15836a14b467cbbd7587c657431d57cf8",
+   "noiseless_mode": "101001010101",
+   "noiseless_mode_index": 2645,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.01477723657100226,
+   "noiseless_lead": 1.332104237630398,
+   "noiseless_pL": 0.01109315333857703,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d20",
+   "order": 1,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 20,
+   "exponent_a": 0.1773102931452043,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9076427508408736,
+    0.6588076693511061,
+    0.9553360020332744,
+    0.9090479738709955,
+    0.9326428198360973,
+    0.6428048157194536,
+    0.9321053109689914,
+    0.7589809395666285,
+    0.9136846767552192,
+    0.9586945900505286,
+    0.9868134435873207,
+    0.9107725458632883
+   ],
+   "r": 0.9,
+   "P": 0.8881320992285886,
+   "load": 1.8666555442479842,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.8839338382940556,
+   "p_law_shows": 0.6577924301344428,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.211039667012298,
+   "best_feasible_cost": -5.628225004021776,
+   "best_feasible_string": "010101010101",
+   "ground_state": "110101010101",
+   "ground_state_cost": -5.650865450656476,
+   "L": [
+    3413
+   ],
+   "L_size": 1,
+   "L_sha256": "d2fceaffdf916d518a324229ef442d1251e0d147edc85016cbfadf69b3a9cf53",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.018638275037583713,
+   "noiseless_lead": 1.2327700860628004,
+   "noiseless_pL": 0.018638275037583713,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d27",
+   "order": 2,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 27,
+   "exponent_a": 0.06404174963467119,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.93983700935419,
+    0.9754369706466101,
+    0.9762243910742957,
+    0.9623781843168442,
+    0.9873075032074735,
+    0.9797127452387667,
+    0.8530015677620822,
+    0.9472868724669955,
+    0.808246152064027,
+    0.9787903317097824,
+    0.9917994266773708,
+    0.7375616908896376
+   ],
+   "r": 0.9,
+   "P": 0.8926194840096336,
+   "load": 1.7631858654419217,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9358060499120703,
+   "p_law_shows": 0.7314317828264499,
+   "gamma": -1.7228088745492414,
+   "beta": 0.3546959447601379,
+   "expected_cost_closed_form": -4.446361762569347,
+   "best_feasible_cost": -5.581166795268636,
+   "best_feasible_string": "101010101010",
+   "ground_state": "101010110101",
+   "ground_state_cost": -5.654101059931508,
+   "L": [
+    2731,
+    2733,
+    2741
+   ],
+   "L_size": 3,
+   "L_sha256": "0c380a776108ecedd0c3404f6484ce3ef3efc271f7b1ae86adacb5355f9fb56e",
+   "noiseless_mode": "010101010101",
+   "noiseless_mode_index": 1365,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.012446669343556078,
+   "noiseless_lead": 1.044014212100447,
+   "noiseless_pL": 0.03422833256915723,
+   "uniform_p_mode_in_L": 0.000732421875
+  },
+  {
+   "id": "path12-d37",
+   "order": 3,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 37,
+   "exponent_a": 0.2702577064278987,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.8968651808382908,
+    0.3746921540228679,
+    0.7156908054851285,
+    0.7464829608484004,
+    0.9835526645339031,
+    0.7231009880954071,
+    0.9946635201514011,
+    0.5587940867023443,
+    0.9896473172218432,
+    0.9900482034863359,
+    0.6304540056271056,
+    0.7561295166800128
+   ],
+   "r": 0.9,
+   "P": 0.895197168136261,
+   "load": 2.1040686172326066,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.784194957562827,
+   "p_law_shows": 0.48049965002528394,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.7307382080822666,
+   "best_feasible_cost": -5.336949891175072,
+   "best_feasible_string": "101001010101",
+   "ground_state": "101101010101",
+   "ground_state_cost": -5.431400040260654,
+   "L": [
+    2901
+   ],
+   "L_size": 1,
+   "L_sha256": "98b8f14d3e21d17e7da2869e5989afe15836a14b467cbbd7587c657431d57cf8",
+   "noiseless_mode": "010101010101",
+   "noiseless_mode_index": 1365,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.017979852243033247,
+   "noiseless_lead": 1.0848710480643977,
+   "noiseless_pL": 0.016573262117292643,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d38",
+   "order": 4,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 38,
+   "exponent_a": 0.009221770021968445,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9941966259443098,
+    0.9829936630252006,
+    0.9757270467061927,
+    0.9934445990904244,
+    0.9968557804258028,
+    0.9961221609933041,
+    0.9983672914041194,
+    0.9871418143989781,
+    0.9919935395677026,
+    0.9965920414626562,
+    0.9981290532186672,
+    0.9980608678818171
+   ],
+   "r": 0.9,
+   "P": 0.8985305622637074,
+   "load": 1.6598065200259386,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9940917691865764,
+   "p_law_shows": 0.797553129560797,
+   "gamma": 1.7228088745492416,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -4.8843711318063265,
+   "best_feasible_cost": -5.965558109771489,
+   "best_feasible_string": "101010101001",
+   "ground_state": "110101010101",
+   "ground_state_cost": -6.054799642884904,
+   "L": [
+    2731,
+    2733,
+    2741,
+    2773,
+    2901,
+    3413
+   ],
+   "L_size": 6,
+   "L_sha256": "44d1b7edf9ddbeb5de743d34fb2a3d9e3fad6657470e8b475f8f17689144e535",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.015256714298599742,
+   "noiseless_lead": 1.4645842896256014,
+   "noiseless_pL": 0.08031965904163575,
+   "uniform_p_mode_in_L": 0.00146484375
+  },
+  {
+   "id": "path12-d41",
+   "order": 5,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 41,
+   "exponent_a": 0.3898020136258013,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.7079384372370836,
+    0.6898728144776937,
+    0.9137014198184694,
+    0.9726919298026814,
+    0.7136257489698449,
+    0.4327762569040932,
+    0.9537528095053054,
+    0.392231893598824,
+    0.9070302518196487,
+    0.9054076626888194,
+    0.4609726738239964,
+    0.5672543788871547
+   ],
+   "r": 0.9,
+   "P": 0.8754227368224132,
+   "load": 2.234968949490891,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.7382652901624684,
+   "p_law_shows": 0.39012080089431705,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.297846139750197,
+   "best_feasible_cost": -4.763303046237507,
+   "best_feasible_string": "100101010101",
+   "ground_state": "101101010101",
+   "ground_state_cost": -4.793287972103913,
+   "L": [
+    2901
+   ],
+   "L_size": 1,
+   "L_sha256": "98b8f14d3e21d17e7da2869e5989afe15836a14b467cbbd7587c657431d57cf8",
+   "noiseless_mode": "010101010101",
+   "noiseless_mode_index": 1365,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.016705014972865372,
+   "noiseless_lead": 1.4876282930877605,
+   "noiseless_pL": 0.01122929366864353,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d43",
+   "order": 6,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 43,
+   "exponent_a": 0.6470330504607624,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.8771476534937164,
+    0.31845419574116546,
+    0.5631726917970763,
+    0.15890824012473206,
+    0.9749931080549655,
+    0.9898073952256238,
+    0.36567896885747386,
+    0.688253741568751,
+    0.6656531373904288,
+    0.5219276334801939,
+    0.8744337522240484,
+    0.9374504761056328
+   ],
+   "r": 0.9,
+   "P": 0.8908266557030614,
+   "load": 2.4695665723978437,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.6681334362239607,
+   "p_law_shows": 0.2579458263448075,
+   "gamma": -1.5201254775434483,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.12453775997707,
+   "best_feasible_cost": -4.5777595916709934,
+   "best_feasible_string": "101010100101",
+   "ground_state": "101010110101",
+   "ground_state_cost": -4.661926044022899,
+   "L": [
+    2741
+   ],
+   "L_size": 1,
+   "L_sha256": "328582fef48e6329d1956ee2ae38bd2f09af4162d41be2e1aa092398d0d4bfb8",
+   "noiseless_mode": "101010101001",
+   "noiseless_mode_index": 2729,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.012015558541951306,
+   "noiseless_lead": 1.2273940011644056,
+   "noiseless_pL": 0.0097894877525492,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d46",
+   "order": 7,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 46,
+   "exponent_a": 0.14380886740646293,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9603400079974687,
+    0.9790024053328081,
+    0.8506621741656705,
+    0.8261392919551109,
+    0.8930058680680962,
+    0.9635619815949664,
+    0.6735248661839304,
+    0.963885754228821,
+    0.9588100841356529,
+    0.8949889289847068,
+    0.9289938701825332,
+    0.6888488142284964
+   ],
+   "r": 0.9,
+   "P": 0.8811021647995273,
+   "load": 1.8318540783356851,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9007267661292612,
+   "p_law_shows": 0.6831876456835434,
+   "gamma": 1.7228088745492416,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -4.19584167277854,
+   "best_feasible_cost": -5.3222876612001295,
+   "best_feasible_string": "101010100101",
+   "ground_state": "101010101011",
+   "ground_state_cost": -5.395665019522851,
+   "L": [
+    2731,
+    2741
+   ],
+   "L_size": 2,
+   "L_sha256": "f239aa119b55f0d5de92e5c4a721e64a15852fd320ca46195fc26c3371bec9cb",
+   "noiseless_mode": "101010101011",
+   "noiseless_mode_index": 2731,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.015664966665038676,
+   "noiseless_lead": 1.118925810216868,
+   "noiseless_pL": 0.026501188332791033,
+   "uniform_p_mode_in_L": 0.00048828125
+  },
+  {
+   "id": "path12-d52",
+   "order": 8,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 52,
+   "exponent_a": 0.2966509239605006,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.5863531137746074,
+    0.8242130240309544,
+    0.9615796083416864,
+    0.5493840376727069,
+    0.7697302920001556,
+    0.3656724948212967,
+    0.9995573783170495,
+    0.9880843149723901,
+    0.7864867157499335,
+    0.7109732294571293,
+    0.9797030148441742,
+    0.9780006078719419
+   ],
+   "r": 0.9,
+   "P": 0.8996016404853445,
+   "load": 2.083345502895315,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.7919953736463413,
+   "p_law_shows": 0.49560880982452626,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.678335543974547,
+   "best_feasible_cost": -5.0834101230276065,
+   "best_feasible_string": "010101010101",
+   "ground_state": "110101010101",
+   "ground_state_cost": -5.161809090414204,
+   "L": [
+    2773,
+    3413
+   ],
+   "L_size": 2,
+   "L_sha256": "4e6bc717ccf2ea204c086e5c9b006ea071f7a000f3f3fbecbb1b715e6b6fbf32",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.014897370308715775,
+   "noiseless_lead": 1.1287588685525276,
+   "noiseless_pL": 0.026985594694251686,
+   "uniform_p_mode_in_L": 0.00048828125
+  },
+  {
+   "id": "path12-d62",
+   "order": 9,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 62,
+   "exponent_a": 0.01839920398275019,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9901068843613422,
+    0.9711262573122438,
+    0.9887421527272213,
+    0.975609407535279,
+    0.9966358049554268,
+    0.9775104981657577,
+    0.9924839190679611,
+    0.9774154004532972,
+    0.9993513586455999,
+    0.9959542203244564,
+    0.9987417866148167,
+    0.992911659896118
+   ],
+   "r": 0.9,
+   "P": 0.8994162227810399,
+   "load": 1.6688742704143287,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9886904179967717,
+   "p_law_shows": 0.7921249945798714,
+   "gamma": 1.7228088745492416,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -4.855765286099178,
+   "best_feasible_cost": -5.966061906372368,
+   "best_feasible_string": "010101010101",
+   "ground_state": "110101010101",
+   "ground_state_cost": -6.0595573434874455,
+   "L": [
+    2731,
+    2733,
+    2741,
+    2773,
+    2901,
+    3413
+   ],
+   "L_size": 6,
+   "L_sha256": "44d1b7edf9ddbeb5de743d34fb2a3d9e3fad6657470e8b475f8f17689144e535",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.015661593825052982,
+   "noiseless_lead": 1.4545300760083633,
+   "noiseless_pL": 0.08054236516270703,
+   "uniform_p_mode_in_L": 0.00146484375
+  },
+  {
+   "id": "path12-d65",
+   "order": 10,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 65,
+   "exponent_a": 0.863105006866033,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.15244314334610976,
+    0.2696897686368868,
+    0.4840468141949297,
+    0.3230755858040426,
+    0.946170000826156,
+    0.1972980702960122,
+    0.909628204789819,
+    0.8974185292494977,
+    0.34964702489804417,
+    0.8684236849033619,
+    0.7721353874407697,
+    0.7336616455496515
+   ],
+   "r": 0.9,
+   "P": 0.8515530007435405,
+   "load": 2.713665808729648,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.60803360336121,
+   "p_law_shows": 0.1634766407529518,
+   "gamma": -1.5201254775434483,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -2.563014996958326,
+   "best_feasible_cost": -4.094373493610028,
+   "best_feasible_string": "101001010101",
+   "ground_state": "101011010101",
+   "ground_state_cost": -4.140239022115985,
+   "L": [
+    2773
+   ],
+   "L_size": 1,
+   "L_sha256": "06f6e5f855a8fb640f96a0c3196bc17898f24fa8e916cfc32f3e3378c78ce62e",
+   "noiseless_mode": "101010010010",
+   "noiseless_mode_index": 2706,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.011024586906197757,
+   "noiseless_lead": 1.3715170925104994,
+   "noiseless_pL": 0.006878465046387271,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d66",
+   "order": 11,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 66,
+   "exponent_a": 0.03338612399227814,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9897884262280195,
+    0.8916881862010003,
+    0.9842065500807039,
+    0.9231872245516237,
+    0.9763974505177023,
+    0.9304208092503139,
+    0.9094609129774105,
+    0.9829154790133231,
+    0.9231836047812362,
+    0.9316098562341396,
+    0.9615891014439195,
+    0.9778446484019037
+   ],
+   "r": 0.9,
+   "P": 0.8908095836052176,
+   "load": 1.7217806755808365,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.958310209541281,
+   "p_law_shows": 0.7589793409733814,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.646592531489828,
+   "best_feasible_cost": -5.8427624104757925,
+   "best_feasible_string": "101010010101",
+   "ground_state": "101010110101",
+   "ground_state_cost": -5.882373636120889,
+   "L": [
+    2741,
+    2773
+   ],
+   "L_size": 2,
+   "L_sha256": "69d8dd2e3d4f341c0d8509ea2970b4c8f9caf13849ae3b8ffc5a21a5ca4afc97",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.01584621543846644,
+   "noiseless_lead": 1.3753948309624497,
+   "noiseless_pL": 0.025549403982776366,
+   "uniform_p_mode_in_L": 0.00048828125
+  },
+  {
+   "id": "path12-d68",
+   "order": 12,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 68,
+   "exponent_a": 0.023233194855485972,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9479613692338832,
+    0.9618361813445848,
+    0.9716421796311818,
+    0.9909028195040805,
+    0.9852627866257866,
+    0.9756077983015278,
+    0.9155667412443012,
+    0.9433471094174711,
+    0.9952237644710292,
+    0.9893945698463145,
+    0.9736333659618698,
+    0.9972016055038403
+   ],
+   "r": 0.9,
+   "P": 0.8974814449534563,
+   "load": 1.6951668325555114,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9733555236640508,
+   "p_law_shows": 0.7759592679201357,
+   "gamma": 1.7228088745492416,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -4.749570559688595,
+   "best_feasible_cost": -5.85829008391782,
+   "best_feasible_string": "101010101010",
+   "ground_state": "101010101101",
+   "ground_state_cost": -5.918576006484844,
+   "L": [
+    2731,
+    2733,
+    2741,
+    2901,
+    3413
+   ],
+   "L_size": 5,
+   "L_sha256": "29439e9a2167e5941283e985f7949045309a89f7348531d103d630fc4baaed00",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.015197746476647116,
+   "noiseless_lead": 1.3155205640124505,
+   "noiseless_pL": 0.0680148955558529,
+   "uniform_p_mode_in_L": 0.001220703125
+  },
+  {
+   "id": "path12-d69",
+   "order": 13,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 69,
+   "exponent_a": 0.015738152270212025,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9976350412852533,
+    0.9986081924325362,
+    0.9586490936388679,
+    0.9930028590884108,
+    0.9728936330046446,
+    0.9962262130350531,
+    0.9821864557971017,
+    0.9804350114711115,
+    0.9761292095138216,
+    0.9974993759694912,
+    0.9875341609120667,
+    0.9914156752125519
+   ],
+   "r": 0.9,
+   "P": 0.8987473731892826,
+   "load": 1.6710685481607224,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9873921700076805,
+   "p_law_shows": 0.790799936928548,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.844601852757945,
+   "best_feasible_cost": -5.957187327209154,
+   "best_feasible_string": "101010101010",
+   "ground_state": "101010101011",
+   "ground_state_cost": -6.056074995305125,
+   "L": [
+    2731,
+    2733,
+    2741,
+    2773,
+    2901,
+    3413
+   ],
+   "L_size": 6,
+   "L_sha256": "44d1b7edf9ddbeb5de743d34fb2a3d9e3fad6657470e8b475f8f17689144e535",
+   "noiseless_mode": "101010101011",
+   "noiseless_mode_index": 2731,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.01572789356064837,
+   "noiseless_lead": 1.4638123080144123,
+   "noiseless_pL": 0.07967597171063581,
+   "uniform_p_mode_in_L": 0.00146484375
+  },
+  {
+   "id": "path12-d70",
+   "order": 14,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 70,
+   "exponent_a": 0.06123242921919342,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9623611638534558,
+    0.9947146026603274,
+    0.9924721800429882,
+    0.9342592393190279,
+    0.8884177072844385,
+    0.9797968617372662,
+    0.9687761031899228,
+    0.9751567270923508,
+    0.8506105827623565,
+    0.9618179153580155,
+    0.95422972450464,
+    0.9219892164328989
+   ],
+   "r": 0.9,
+   "P": 0.8952431423942947,
+   "load": 1.7299989135099596,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9537578244210274,
+   "p_law_shows": 0.7536171373735161,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.607861927355206,
+   "best_feasible_cost": -5.793594064516976,
+   "best_feasible_string": "101010100101",
+   "ground_state": "101010101011",
+   "ground_state_cost": -5.834852584059049,
+   "L": [
+    2731,
+    2733
+   ],
+   "L_size": 2,
+   "L_sha256": "33c3d3d14a5de963af6ca36df0fd4af7b7a949173f06ad056084332bba437718",
+   "noiseless_mode": "101010101011",
+   "noiseless_mode_index": 2731,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.01620290038164549,
+   "noiseless_lead": 1.3771782716557566,
+   "noiseless_pL": 0.029212168676442312,
+   "uniform_p_mode_in_L": 0.00048828125
+  },
+  {
+   "id": "path12-d84",
+   "order": 15,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 84,
+   "exponent_a": 0.1292481269094361,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.82103882919291,
+    0.87313118779711,
+    0.9277555378213872,
+    0.826533549385922,
+    0.9944597661846264,
+    0.9612586249311221,
+    0.9651332650439968,
+    0.9833280364624073,
+    0.8791358429762111,
+    0.8736418177037782,
+    0.5987896431471516,
+    0.9045487696141049
+   ],
+   "r": 0.9,
+   "P": 0.8950137895661637,
+   "load": 1.8560428260674555,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.8889881078315338,
+   "p_law_shows": 0.6655906011264912,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.251072018182615,
+   "best_feasible_cost": -5.504772756979214,
+   "best_feasible_string": "101010010101",
+   "ground_state": "101011010101",
+   "ground_state_cost": -5.574892232457048,
+   "L": [
+    2741,
+    2773
+   ],
+   "L_size": 2,
+   "L_sha256": "69d8dd2e3d4f341c0d8509ea2970b4c8f9caf13849ae3b8ffc5a21a5ca4afc97",
+   "noiseless_mode": "101011010101",
+   "noiseless_mode_index": 2773,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.015029830925483444,
+   "noiseless_lead": 1.0037475976221373,
+   "noiseless_pL": 0.029753409523794273,
+   "uniform_p_mode_in_L": 0.00048828125
+  },
+  {
+   "id": "path12-d86",
+   "order": 16,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 86,
+   "exponent_a": 0.35863204919021885,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9858911204317022,
+    0.9993657499781102,
+    0.5361875534883314,
+    0.8689020028955478,
+    0.9514866660452983,
+    0.983296337635263,
+    0.5107928148717827,
+    0.9812618407545007,
+    0.7519772378935157,
+    0.7857156008359747,
+    0.8909410403306022,
+    0.5910539267167435
+   ],
+   "r": 0.9,
+   "P": 0.8994291749802992,
+   "load": 2.011558355853523,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.8202595739758638,
+   "p_law_shows": 0.5490127323973404,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.8449680588532065,
+   "best_feasible_cost": -5.20959545881614,
+   "best_feasible_string": "101010101010",
+   "ground_state": "101010101011",
+   "ground_state_cost": -5.296057404267543,
+   "L": [
+    2731
+   ],
+   "L_size": 1,
+   "L_sha256": "baefa05fa36907b33e21c0f234c83705f2ad0d7b10895d0c3146ceceb5e587e2",
+   "noiseless_mode": "101010101011",
+   "noiseless_mode_index": 2731,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.016546554212103142,
+   "noiseless_lead": 1.3346903129012349,
+   "noiseless_pL": 0.016546554212103142,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d88",
+   "order": 17,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 88,
+   "exponent_a": 0.5441266067463522,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.899828397813196,
+    0.9697160852207581,
+    0.4898488848345905,
+    0.5764122373327539,
+    0.6627377953891329,
+    0.9441908605645672,
+    0.8131483777771878,
+    0.7530953608501977,
+    0.7574919980198525,
+    0.7690619517395262,
+    0.20638732527542755,
+    0.6906935461139443
+   ],
+   "r": 0.9,
+   "P": 0.8727444766986824,
+   "load": 2.2502343526324147,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.7332569596894492,
+   "p_law_shows": 0.3802716902402978,
+   "gamma": -1.5201254775434483,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.281514820034523,
+   "best_feasible_cost": -4.703170041821748,
+   "best_feasible_string": "101010101010",
+   "ground_state": "101010101011",
+   "ground_state_cost": -4.730253962936261,
+   "L": [
+    2731
+   ],
+   "L_size": 1,
+   "L_sha256": "baefa05fa36907b33e21c0f234c83705f2ad0d7b10895d0c3146ceceb5e587e2",
+   "noiseless_mode": "101010100101",
+   "noiseless_mode_index": 2725,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.012909599890521534,
+   "noiseless_lead": 1.0410456372329755,
+   "noiseless_pL": 0.012400608992353422,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d89",
+   "order": 18,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 89,
+   "exponent_a": 0.14963294395691612,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9698716144847854,
+    0.9441544704338573,
+    0.5348542891364054,
+    0.6186079323379307,
+    0.9395562446336211,
+    0.9658017288066757,
+    0.6350348258862898,
+    0.8567687500520081,
+    0.8840002683956734,
+    0.9442834486378089,
+    0.9836466305679653,
+    0.8679133848943762
+   ],
+   "r": 0.9,
+   "P": 0.8852819675111688,
+   "load": 1.9198793035633535,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.8594290260526016,
+   "p_law_shows": 0.6181484097781552,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.031427780730627,
+   "best_feasible_cost": -5.223246859213585,
+   "best_feasible_string": "101010101001",
+   "ground_state": "101010101011",
+   "ground_state_cost": -5.282119362136274,
+   "L": [
+    2731
+   ],
+   "L_size": 1,
+   "L_sha256": "baefa05fa36907b33e21c0f234c83705f2ad0d7b10895d0c3146ceceb5e587e2",
+   "noiseless_mode": "101010101011",
+   "noiseless_mode_index": 2731,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.014323954453536614,
+   "noiseless_lead": 1.180105894140817,
+   "noiseless_pL": 0.014323954453536614,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d105",
+   "order": 19,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 105,
+   "exponent_a": 1.4891642927112017,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.3231573325750472,
+    0.5573534828746557,
+    0.06803775833571646,
+    0.14430565310245047,
+    0.6937285882825757,
+    0.8671035319986581,
+    0.028814431718068707,
+    0.829057837399291,
+    0.8207274076814701,
+    0.0002493256099892918,
+    0.0434343881425048,
+    0.13036079229956765
+   ],
+   "r": 0.9,
+   "P": 0.7803931787987923,
+   "load": 3.8098958385765034,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.4330827061709098,
+   "p_law_shows": 0.02399307511289461,
+   "gamma": -1.3174420805376552,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -1.6106705743417111,
+   "best_feasible_cost": -2.528430623284612,
+   "best_feasible_string": "101010101010",
+   "ground_state": "100110101010",
+   "ground_state_cost": -2.5685155265573005,
+   "L": [
+    2474
+   ],
+   "L_size": 1,
+   "L_sha256": "67287e3eb8506db53ed9d11cd2d2f19e6756911817b09222a9cade7701f1e3d8",
+   "noiseless_mode": "100101010010",
+   "noiseless_mode_index": 2386,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.005651940160868059,
+   "noiseless_lead": 1.508968820832662,
+   "noiseless_pL": 0.0035695092967144046,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d120",
+   "order": 20,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 120,
+   "exponent_a": 0.007236917563864298,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9969008672651254,
+    0.9934747928670967,
+    0.9979204232931815,
+    0.9868100261073157,
+    0.9930971553587787,
+    0.9954151090677698,
+    0.9880157130756078,
+    0.9998013852340905,
+    0.9950939521556843,
+    0.9934736544821996,
+    0.9896644677669956,
+    0.9999066150097154
+   ],
+   "r": 0.9,
+   "P": 0.8999159535087439,
+   "load": 1.6595857244244123,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9942240257412813,
+   "p_law_shows": 0.7976843393533108,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.893034924863158,
+   "best_feasible_cost": -5.983418054352082,
+   "best_feasible_string": "101010100101",
+   "ground_state": "101010110101",
+   "ground_state_cost": -6.076599256202117,
+   "L": [
+    2731,
+    2733,
+    2741,
+    2773,
+    2901,
+    3413
+   ],
+   "L_size": 6,
+   "L_sha256": "44d1b7edf9ddbeb5de743d34fb2a3d9e3fad6657470e8b475f8f17689144e535",
+   "noiseless_mode": "101010101011",
+   "noiseless_mode_index": 2731,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.015163590703379049,
+   "noiseless_lead": 1.4585333216293066,
+   "noiseless_pL": 0.08079566656696617,
+   "uniform_p_mode_in_L": 0.00146484375
+  },
+  {
+   "id": "path12-d122",
+   "order": 21,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 122,
+   "exponent_a": 0.44133574599697795,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.6758124677634015,
+    0.37512152495959056,
+    0.3951096352070226,
+    0.7497050983805933,
+    0.6830290704161839,
+    0.2710756105882712,
+    0.8887329919078973,
+    0.5506448353576877,
+    0.7615356894167797,
+    0.5830333275172841,
+    0.838214311841226,
+    0.8041554361998368
+   ],
+   "r": 0.9,
+   "P": 0.7998596927171077,
+   "load": 2.3226661018440917,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.7103905286644406,
+   "p_law_shows": 0.3358224076144793,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -2.924228313597533,
+   "best_feasible_cost": -4.242434166552512,
+   "best_feasible_string": "010101010101",
+   "ground_state": "110101010101",
+   "ground_state_cost": -4.246729910035241,
+   "L": [
+    3413
+   ],
+   "L_size": 1,
+   "L_sha256": "d2fceaffdf916d518a324229ef442d1251e0d147edc85016cbfadf69b3a9cf53",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.011743149393050028,
+   "noiseless_lead": 1.0453564739625398,
+   "noiseless_pL": 0.011743149393050028,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d135",
+   "order": 22,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 135,
+   "exponent_a": 0.8816630913801747,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.5651800195855203,
+    0.2304575126352601,
+    0.14255202076116294,
+    0.6506234164727545,
+    0.880656252583474,
+    0.38273952964417096,
+    0.6342022478063595,
+    0.03353514249247758,
+    0.9439883459792924,
+    0.9446752867403844,
+    0.6194658596026641,
+    0.5323583911316961
+   ],
+   "r": 0.9,
+   "P": 0.850207758066346,
+   "load": 2.8511178688697743,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.5787203742138113,
+   "p_law_shows": 0.12625529514860112,
+   "gamma": 1.5201254775434485,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -2.396318817699505,
+   "best_feasible_cost": -3.786044746318473,
+   "best_feasible_string": "010101010101",
+   "ground_state": "101101010101",
+   "ground_state_cost": -3.7934048065215435,
+   "L": [
+    2901
+   ],
+   "L_size": 1,
+   "L_sha256": "98b8f14d3e21d17e7da2869e5989afe15836a14b467cbbd7587c657431d57cf8",
+   "noiseless_mode": "010100101001",
+   "noiseless_mode_index": 1321,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.009421132373495874,
+   "noiseless_lead": 1.3036451699986291,
+   "noiseless_pL": 0.0061259727396606335,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d136",
+   "order": 23,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 136,
+   "exponent_a": 0.014734832884566118,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9674339190127929,
+    0.9625611685630246,
+    0.9629358538243837,
+    0.9717068225829798,
+    0.9852283901698614,
+    0.993008457718312,
+    0.9879655043170866,
+    0.9955527250027533,
+    0.9952856382620445,
+    0.9773127071278013,
+    0.9936256420371664,
+    0.9585511190140608
+   ],
+   "r": 0.9,
+   "P": 0.895997452502478,
+   "load": 1.6774455137479551,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.983638506572632,
+   "p_law_shows": 0.7869238902453065,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.795081856409409,
+   "best_feasible_cost": -5.892474947623336,
+   "best_feasible_string": "010101010101",
+   "ground_state": "110101010101",
+   "ground_state_cost": -5.955028614134919,
+   "L": [
+    2731,
+    2733,
+    2741,
+    2773,
+    2901,
+    3413
+   ],
+   "L_size": 6,
+   "L_sha256": "44d1b7edf9ddbeb5de743d34fb2a3d9e3fad6657470e8b475f8f17689144e535",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.014807910817378185,
+   "noiseless_lead": 1.3375962268186086,
+   "noiseless_pL": 0.07899345528214258,
+   "uniform_p_mode_in_L": 0.00146484375
+  },
+  {
+   "id": "path12-d152",
+   "order": 24,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 152,
+   "exponent_a": 0.43234659389620617,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.4927397148113958,
+    0.4203094323117254,
+    0.9634524663948028,
+    0.511635528568116,
+    0.7516376619149293,
+    0.3839714064292394,
+    0.9284591610574036,
+    0.9381277130200775,
+    0.6841172610239867,
+    0.9062333633899057,
+    0.6787684769921958,
+    0.9093489140396012
+   ],
+   "r": 0.9,
+   "P": 0.8671072197553225,
+   "load": 2.2262576306877846,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.74115411318781,
+   "p_law_shows": 0.3958127548614003,
+   "gamma": 1.7228088745492416,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -3.3296831795907083,
+   "best_feasible_cost": -4.961539833570712,
+   "best_feasible_string": "101010010101",
+   "ground_state": "101011010101",
+   "ground_state_cost": -5.022891774872794,
+   "L": [
+    2773
+   ],
+   "L_size": 1,
+   "L_sha256": "06f6e5f855a8fb640f96a0c3196bc17898f24fa8e916cfc32f3e3378c78ce62e",
+   "noiseless_mode": "101010010101",
+   "noiseless_mode_index": 2709,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.016751194911167087,
+   "noiseless_lead": 1.202279185237357,
+   "noiseless_pL": 0.013932866107018249,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d164",
+   "order": 25,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 164,
+   "exponent_a": 0.3440698184783878,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.8581931274549409,
+    0.8391698593554172,
+    0.7628489494648233,
+    0.4646512997065759,
+    0.9378431191620441,
+    0.9863798915688365,
+    0.7201747210386015,
+    0.9789185098525833,
+    0.9813747949188781,
+    0.9625363209958493,
+    0.897263713819553,
+    0.6776138357930199
+   ],
+   "r": 0.9,
+   "P": 0.8877419024119529,
+   "load": 1.940040097016584,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.850497885346488,
+   "p_law_shows": 0.6029734213311642,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.9396990503916562,
+   "best_feasible_cost": -5.2264906351300535,
+   "best_feasible_string": "101010100101",
+   "ground_state": "101010110101",
+   "ground_state_cost": -5.276591851880144,
+   "L": [
+    2741
+   ],
+   "L_size": 1,
+   "L_sha256": "328582fef48e6329d1956ee2ae38bd2f09af4162d41be2e1aa092398d0d4bfb8",
+   "noiseless_mode": "101010100101",
+   "noiseless_mode_index": 2725,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.01487597718727601,
+   "noiseless_lead": 1.2290710206130326,
+   "noiseless_pL": 0.012103431728344072,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d171",
+   "order": 26,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 171,
+   "exponent_a": 0.2588164604377002,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.7806644260453997,
+    0.4496816791233979,
+    0.8246210067750394,
+    0.8441843135628505,
+    0.6775924599139631,
+    0.6458781448129041,
+    0.849815732171047,
+    0.5764351015960612,
+    0.7455703600023533,
+    0.7826563784376884,
+    0.9889357608306103,
+    0.9906154795652027
+   ],
+   "r": 0.9,
+   "P": 0.8915539316086825,
+   "load": 2.1420699371469096,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.770282973205668,
+   "p_law_shows": 0.4532847396571464,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.558476954618783,
+   "best_feasible_cost": -4.90596548290834,
+   "best_feasible_string": "101001010101",
+   "ground_state": "110101010101",
+   "ground_state_cost": -4.966261293694933,
+   "L": [
+    3413
+   ],
+   "L_size": 1,
+   "L_sha256": "d2fceaffdf916d518a324229ef442d1251e0d147edc85016cbfadf69b3a9cf53",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.01621463173638388,
+   "noiseless_lead": 1.0081018281299565,
+   "noiseless_pL": 0.01621463173638388,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d176",
+   "order": 27,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 176,
+   "exponent_a": 0.4312790316791981,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.5556170554889662,
+    0.6295206451839258,
+    0.6452649060200797,
+    0.99978831536706,
+    0.963018181316325,
+    0.6884550386199383,
+    0.7945334303362259,
+    0.2479393622922436,
+    0.9842780084898036,
+    0.7071042733923444,
+    0.9713917114275548,
+    0.9183028452339034
+   ],
+   "r": 0.9,
+   "P": 0.8998094838303541,
+   "load": 2.174117943567994,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.7589284679248578,
+   "p_law_shows": 0.43090906238086474,
+   "gamma": -1.5201254775434483,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -3.496504816318512,
+   "best_feasible_cost": -4.914103293078956,
+   "best_feasible_string": "010101010101",
+   "ground_state": "110101010101",
+   "ground_state_cost": -4.932596654482505,
+   "L": [
+    3413
+   ],
+   "L_size": 1,
+   "L_sha256": "d2fceaffdf916d518a324229ef442d1251e0d147edc85016cbfadf69b3a9cf53",
+   "noiseless_mode": "110101010101",
+   "noiseless_mode_index": 3413,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.012101181835286882,
+   "noiseless_lead": 1.0663337590018576,
+   "noiseless_pL": 0.012101181835286882,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d180",
+   "order": 28,
+   "device": "ibm_fez",
+   "n": 12,
+   "draw": 180,
+   "exponent_a": 0.6037978312523783,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.5996135204120768,
+    0.3911336118656444,
+    0.8101551341719879,
+    0.8359859941410601,
+    0.7115223463111802,
+    0.6979036920142557,
+    0.34119256865832803,
+    0.8581231125415374,
+    0.15415826710401845,
+    0.2381415922563366,
+    0.09746053081170367,
+    0.6686157816543163
+   ],
+   "r": 0.9,
+   "P": 0.7723108012873837,
+   "load": 2.6531576055979933,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.6219004843581871,
+   "p_law_shows": 0.18320161986621622,
+   "gamma": 1.7228088745492416,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -2.4660486998525943,
+   "best_feasible_cost": -3.898383693019583,
+   "best_feasible_string": "101010101001",
+   "ground_state": "101010101101",
+   "ground_state_cost": -3.9362280259041875,
+   "L": [
+    2733
+   ],
+   "L_size": 1,
+   "L_sha256": "39463dff280530aff305f664283a0e7df434b0f72b4f2e7556c2072bdf80d772",
+   "noiseless_mode": "100010010101",
+   "noiseless_mode_index": 2197,
+   "noiseless_mode_class": "clique",
+   "noiseless_mode_prob": 0.014818886411425626,
+   "noiseless_lead": 1.338450666338007,
+   "noiseless_pL": 0.00795935248483014,
+   "uniform_p_mode_in_L": 0.000244140625
+  },
+  {
+   "id": "path12-d192",
+   "order": 29,
+   "device": "ibm_kingston",
+   "n": 12,
+   "draw": 192,
+   "exponent_a": 0.018179240591840173,
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "weights": [
+    0.9779430738777506,
+    0.9992212411671387,
+    0.9730062572818361,
+    0.9913863129739117,
+    0.9681884530516397,
+    0.98157016981704,
+    0.9193223671756667,
+    0.9491272362495,
+    0.984190520208391,
+    0.9935025342954332,
+    0.99782860556225,
+    0.9657760514118456
+   ],
+   "r": 0.9,
+   "P": 0.8992991170504249,
+   "load": 1.6908361978962878,
+   "mean_conflicts_per_node": 1.8333333333333333,
+   "mean_w_rel": 0.9758485192432623,
+   "p_law_shows": 0.7786646040505206,
+   "gamma": -1.7228088745492414,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -4.765700426908483,
+   "best_feasible_cost": -5.8805835459148685,
+   "best_feasible_string": "101010101010",
+   "ground_state": "101010101011",
+   "ground_state_cost": -5.959227502742195,
+   "L": [
+    2731,
+    2733,
+    2741,
+    2901,
+    3413
+   ],
+   "L_size": 5,
+   "L_sha256": "29439e9a2167e5941283e985f7949045309a89f7348531d103d630fc4baaed00",
+   "noiseless_mode": "101010101011",
+   "noiseless_mode_index": 2731,
+   "noiseless_mode_class": "infeasible",
+   "noiseless_mode_prob": 0.015441846783265097,
+   "noiseless_lead": 1.3982393407041473,
+   "noiseless_pL": 0.06722588976330093,
+   "uniform_p_mode_in_L": 0.001220703125
+  }
+ ],
+ "sha256_of_plan": "41b274e1134e53416c8c67e11592ea7622aaf74e4eaacf9ccbe1d1b31d93e941"
+}
