@@ -4,7 +4,8 @@ Part A is the witness test at 14 to 22 qubits (witness_test.py), part B the load
 (load_test.py). Their registered outcomes come from those scripts' --pull step. Everything computed here was added
 after the runs and is exploratory: how the observed counts compare with the pre-run noise model, how that comparison
 changes with circuit depth, what happens to the mean number of ones, and the class margins with resampling intervals
-shown in the paper's figures 5 and 6.
+shown in the paper's figures 5 and 6. Because the two runs of a graph share its circuit, the depth trends and the
+comparison of the load test's two arms are also given by graph (graph_level in the JSON), the two runs averaged.
 
     python scripts/second_test_exploratory.py          (from the repository root)
 
@@ -24,7 +25,7 @@ import os
 import sys
 
 import numpy as np
-from scipy.stats import spearmanr
+from scipy.stats import fisher_exact, spearmanr
 
 DATA = os.path.join("data")
 SEED = 20261224          # resampling seed for the class-margin intervals of part B
@@ -273,17 +274,44 @@ def figures(rows_a, rows_b, G_a, G_b):
     print("wrote paper/figures/fig_witness_hardware.png and paper/figures/fig_load_hardware.png")
 
 
+def by_graph(rows):
+    """Average a run table over the two runs of each graph."""
+    out = {}
+    for x in rows:
+        out.setdefault(x["graph"], []).append(x)
+    return {g: dict(n=v[0]["n"], arm=v[0].get("arm"), ratio=float(np.mean([x["K_ratio"] for x in v])),
+                    depth=float(np.mean([x["depth"] for x in v])), outcomes=[x.get("outcome") for x in v]) for g, v in sorted(out.items())}
+
+
+def graph_level(rows_a, rows_b):
+    ga, gb = by_graph(rows_a), by_graph(rows_b)
+    sd = spearmanr([v["ratio"] for v in ga.values()], [v["depth"] for v in ga.values()])
+    sn = spearmanr([v["ratio"] for v in ga.values()], [v["n"] for v in ga.values()])
+    sb = spearmanr([v["ratio"] for v in gb.values()], [v["depth"] for v in gb.values()])
+    shows = {g: all(o == "shows" for o in v["outcomes"]) for g, v in gb.items()}
+    low = [g for g, v in gb.items() if v["arm"] == "low"]; high = [g for g, v in gb.items() if v["arm"] == "high"]
+    a, c = sum(shows[g] for g in low), sum(shows[g] for g in high)
+    p = fisher_exact([[a, len(low) - a], [c, len(high) - c]], alternative="greater")[1]
+    return dict(part_a_graphs=len(ga), part_a_spearman_ratio_depth=[float(sd.statistic), float(sd.pvalue)],
+                part_a_spearman_ratio_n=[float(sn.statistic), float(sn.pvalue)],
+                part_b_graphs=len(gb), part_b_spearman_ratio_depth=[float(sb.statistic), float(sb.pvalue)],
+                part_b_low_graphs_showing=[a, len(low)], part_b_high_graphs_showing=[c, len(high)], part_b_fisher_p_by_graph=float(p),
+                part_b_graphs_whose_runs_agree=sum(len(set(v["outcomes"])) == 1 for v in gb.values()))
+
+
 def main():
     rows_a, sum_a, G_a, _ = part_a()
     rows_b, sum_b, G_b, _ = part_b()
     pooled = rows_a + rows_b
+    gl = graph_level(rows_a, rows_b)
     sd = spearmanr([x["K_ratio"] for x in pooled], [x["depth"] for x in pooled])
     sc = spearmanr([x["K_ratio"] for x in pooled], [x["cz"] for x in pooled])
     out = dict(note="Exploratory analyses added after the runs; the registered outcomes are in analysis_witness_test.json "
                     "and analysis_load_test.json.",
                part_a_witness_test=sum_a, part_b_load_test=sum_b,
                pooled=dict(runs=len(pooled), spearman_K_ratio_depth=[float(sd.statistic), float(sd.pvalue)],
-                           spearman_K_ratio_cz=[float(sc.statistic), float(sc.pvalue)]))
+                           spearman_K_ratio_cz=[float(sc.statistic), float(sc.pvalue)]),
+               graph_level=gl)
     with open(os.path.join(DATA, "exploratory_second_test.json"), "w", newline="\n") as fh:
         json.dump(out, fh, indent=1)
     cols = sorted({k for x in pooled for k in x})
@@ -303,6 +331,11 @@ def main():
           f"hardware smaller in {b['runs_hardware_shift_below_model']} of {b['runs']}; intervals across 1: {b['runs_interval_across_1']}")
     print(f"pooled ({len(pooled)} runs): ratio with depth rho = {sd.statistic:.2f} (p = {sd.pvalue:.1e}); "
           f"with CZ rho = {sc.statistic:.2f} (p = {sc.pvalue:.2f})")
+    print(f"by graph: part A ratio with depth r_s = {gl['part_a_spearman_ratio_depth'][0]:.2f} (p = {gl['part_a_spearman_ratio_depth'][1]:.2f}), "
+          f"with size r_s = {gl['part_a_spearman_ratio_n'][0]:.2f}; part B with depth r_s = {gl['part_b_spearman_ratio_depth'][0]:.2f} "
+          f"(p = {gl['part_b_spearman_ratio_depth'][1]:.2f}); low-load graphs showing {gl['part_b_low_graphs_showing'][0]} of "
+          f"{gl['part_b_low_graphs_showing'][1]}, high-load {gl['part_b_high_graphs_showing'][0]} of {gl['part_b_high_graphs_showing'][1]}, "
+          f"Fisher p = {gl['part_b_fisher_p_by_graph']:.4f}; graphs whose two runs agree: {gl['part_b_graphs_whose_runs_agree']} of {gl['part_b_graphs']}")
     print("wrote data/exploratory_second_test.json and data/exploratory_second_test_runs.csv")
     figures(rows_a, rows_b, G_a, G_b)
 

@@ -62,5 +62,31 @@
    -0.21569845030316726,
    0.18130880019579865
   ]
+ },
+ "graph_level": {
+  "part_a_graphs": 10,
+  "part_a_spearman_ratio_depth": [
+   -0.6768418509842056,
+   0.031586863601034444
+  ],
+  "part_a_spearman_ratio_n": [
+   -0.6893123494842632,
+   0.027446067312172348
+  ],
+  "part_b_graphs": 10,
+  "part_b_spearman_ratio_depth": [
+   -0.2606060606060606,
+   0.46708905438634024
+  ],
+  "part_b_low_graphs_showing": [
+   4,
+   4
+  ],
+  "part_b_high_graphs_showing": [
+   0,
+   4
+  ],
+  "part_b_fisher_p_by_graph": 0.014285714285714284,
+  "part_b_graphs_whose_runs_agree": 10
  }
 }

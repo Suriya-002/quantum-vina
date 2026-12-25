@@ -1,0 +1,108 @@
+source,experiment,circuit,backend,n,depth_p,penalty_factor,ground_state_infeasible,witness_strings,noiseless_mass_on_witness,min_predicted_detection,runs,runs_with_witness,runs_mode_infeasible,runs_lowest_cost_infeasible,noiseless_mode_class
+record,July originals,July 2bm2 monolithic p=1,ibm_marrakesh,11,1,0.5,True,3,0.017705,1.0,5,5,2,5,clique
+record,July originals,July 1hsg monolithic p=1,ibm_fez,11,1,0.5,False,0,0.0,0.0,5,0,4,0,clique
+record,July originals,July 2bm2 subproblem P76 p=3,ibm_marrakesh,3,3,0.5,True,2,0.105509,1.0,5,5,5,5,infeasible
+record,July originals,July 2bm2 subproblem P79 p=3,ibm_marrakesh,3,3,0.5,True,4,0.802273,1.0,5,5,5,5,infeasible
+record,July originals,July 2bm2 subproblem P85 p=3,ibm_marrakesh,3,3,0.5,True,4,0.797376,1.0,5,5,5,5,infeasible
+record,July originals,July 1hsg subproblem P139 p=3,ibm_fez,3,3,0.5,True,1,0.02108,1.0,5,5,0,5,clique
+record,July originals,July 1hsg subproblem P51 p=3,ibm_fez,3,3,0.5,True,4,0.912957,1.0,5,5,5,5,infeasible
+record,July originals,July 1hsg subproblem P52 p=3,ibm_fez,3,3,0.5,True,4,0.971114,1.0,5,5,5,5,infeasible
+record,Corrected arm,corrected 2bm2 monolithic_p1,ibm_marrakesh,11,1,1.1,False,0,0.0,0.0,5,0,1,0,empty
+record,Corrected arm,corrected 1hsg monolithic_p1,ibm_fez,11,1,1.1,False,0,0.0,0.0,5,0,0,0,empty
+record,Corrected arm,corrected 2bm2 sub_p3_P76,ibm_marrakesh,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P79,ibm_marrakesh,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P85,ibm_marrakesh,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P139,ibm_fez,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P51,ibm_fez,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P52,ibm_fez,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P76 P=0.5 p=1,ibm_marrakesh,3,1,0.5,True,2,0.534587,1.0,5,5,5,5,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=2,ibm_marrakesh,3,2,0.5,True,2,0.593173,1.0,5,5,5,5,clique
+record,Depth sweep,sweep P76 P=0.5 p=3,ibm_marrakesh,3,3,0.5,True,2,0.878639,1.0,5,5,5,5,infeasible
+record,Depth sweep,sweep P76 P=1.1 p=1,ibm_marrakesh,3,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P76 P=1.1 p=2,ibm_marrakesh,3,2,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P76 P=1.1 p=3,ibm_marrakesh,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P79 P=0.5 p=1,ibm_marrakesh,3,1,0.5,True,4,0.886684,1.0,5,5,5,5,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=2,ibm_marrakesh,3,2,0.5,True,4,0.973671,1.0,5,5,5,5,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=3,ibm_marrakesh,3,3,0.5,True,4,0.964905,1.0,5,5,5,5,infeasible
+record,Depth sweep,sweep P79 P=1.1 p=1,ibm_marrakesh,3,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P79 P=1.1 p=2,ibm_marrakesh,3,2,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P79 P=1.1 p=3,ibm_marrakesh,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P85 P=0.5 p=1,ibm_marrakesh,3,1,0.5,True,4,0.893469,1.0,5,5,5,5,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=2,ibm_marrakesh,3,2,0.5,True,4,0.963171,1.0,5,5,5,5,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=3,ibm_marrakesh,3,3,0.5,True,4,0.96834,1.0,5,5,5,5,infeasible
+record,Depth sweep,sweep P85 P=1.1 p=1,ibm_marrakesh,3,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P85 P=1.1 p=2,ibm_marrakesh,3,2,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Depth sweep,sweep P85 P=1.1 p=3,ibm_marrakesh,3,3,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 2BM2,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,3,1,0.5,True,4,0.893964,1.0,5,5,5,5,infeasible
+record,Size chain 2BM2,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,3,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 2BM2,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,4,1,0.5,True,4,0.850321,1.0,5,5,5,5,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,4,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,5,1,0.5,True,4,0.5722,1.0,5,5,5,5,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,5,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,7,1,0.5,True,2,0.169614,1.0,5,5,5,5,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,7,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,8,1,0.5,True,2,0.09619,1.0,5,5,5,5,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,8,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,10,1,0.5,True,3,0.027597,1.0,5,5,0,5,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,10,1,1.1,False,0,0.0,0.0,5,0,0,0,empty
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,11,1,0.5,True,3,0.017085,1.0,5,5,3,5,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,11,1,1.1,False,0,0.0,0.0,5,0,0,0,empty
+record,Size chain 1HSG,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,3,1,0.5,True,1,0.38594,1.0,5,5,5,5,infeasible
+record,Size chain 1HSG,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,3,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 1HSG,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,6,1,0.5,True,2,0.161743,1.0,5,5,5,5,infeasible
+record,Size chain 1HSG,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,6,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,5,1,0.5,False,0,0.0,0.0,5,0,5,0,infeasible
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,5,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,7,1,0.5,True,6,0.208476,1.0,5,5,5,5,infeasible
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,7,1,1.1,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,9,1,0.5,False,0,0.0,0.0,3,0,1,0,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,9,1,0.5,False,0,0.0,0.0,2,0,2,0,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,9,1,1.1,False,0,0.0,0.0,5,0,0,0,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,8,1,0.5,True,1,0.023512,1.0,5,5,5,5,infeasible
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,8,1,1.1,False,0,0.0,0.0,5,0,0,0,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,10,1,0.5,False,0,0.0,0.0,5,0,3,0,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,10,1,1.1,False,0,0.0,0.0,5,0,0,0,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,11,1,0.5,False,0,0.0,0.0,5,0,0,0,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,11,1,1.1,False,0,0.0,0.0,5,0,0,0,empty
+test,Visibility test (new),grouped-6|P0.5,ibm_fez,6,1,0.5,True,4,0.233945,1.0,3,3,3,3,infeasible
+test,Visibility test (new),grouped-6|P0.5,ibm_kingston,6,1,0.5,True,4,0.233945,1.0,3,3,3,3,infeasible
+test,Visibility test (new),grouped-6|P0.75,ibm_fez,6,1,0.75,True,3,0.13989,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-6|P0.75,ibm_kingston,6,1,0.75,True,3,0.13989,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-6|P0.9,ibm_fez,6,1,0.9,True,2,0.067604,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-6|P0.9,ibm_kingston,6,1,0.9,True,2,0.067604,1.0,3,3,0,3,clique
+test,Visibility test (new),random-6|P0.5,ibm_fez,6,1,0.5,True,1,0.142752,1.0,3,3,3,3,infeasible
+test,Visibility test (new),random-6|P0.5,ibm_kingston,6,1,0.5,True,1,0.142752,1.0,3,3,3,3,infeasible
+test,Visibility test (new),random-6|P0.75,ibm_fez,6,1,0.75,True,1,0.061233,1.0,3,3,0,3,clique
+test,Visibility test (new),random-6|P0.75,ibm_kingston,6,1,0.75,True,1,0.061233,1.0,3,3,0,3,clique
+test,Visibility test (new),random-6|P0.9,ibm_fez,6,1,0.9,True,1,0.043962,1.0,3,3,0,3,clique
+test,Visibility test (new),random-6|P0.9,ibm_kingston,6,1,0.9,True,1,0.043962,1.0,3,3,0,3,clique
+test,Visibility test (new),random-7|P0.5,ibm_fez,7,1,0.5,True,1,0.101783,1.0,3,3,3,3,infeasible
+test,Visibility test (new),random-7|P0.5,ibm_kingston,7,1,0.5,True,1,0.101783,1.0,3,3,3,3,infeasible
+test,Visibility test (new),random-7|P0.75,ibm_fez,7,1,0.75,True,1,0.03935,1.0,3,3,0,3,clique
+test,Visibility test (new),random-7|P0.75,ibm_kingston,7,1,0.75,True,1,0.03935,1.0,3,3,0,3,clique
+test,Visibility test (new),random-7|P0.9,ibm_fez,7,1,0.9,True,1,0.02678,1.0,3,3,0,3,clique
+test,Visibility test (new),random-7|P0.9,ibm_kingston,7,1,0.9,True,1,0.02678,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-7|P0.5,ibm_fez,7,1,0.5,True,1,0.0684,1.0,3,3,3,3,infeasible
+test,Visibility test (new),grouped-7|P0.5,ibm_kingston,7,1,0.5,True,1,0.0684,1.0,3,3,3,3,infeasible
+test,Visibility test (new),grouped-7|P0.75,ibm_fez,7,1,0.75,True,1,0.035208,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-7|P0.75,ibm_kingston,7,1,0.75,True,1,0.035208,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-7|P0.9,ibm_fez,7,1,0.9,True,1,0.022996,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-7|P0.9,ibm_kingston,7,1,0.9,True,1,0.022996,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-8|P0.5,ibm_fez,8,1,0.5,True,1,0.115338,1.0,3,3,3,3,infeasible
+test,Visibility test (new),grouped-8|P0.5,ibm_kingston,8,1,0.5,True,1,0.115338,1.0,3,3,3,3,infeasible
+test,Visibility test (new),grouped-8|P0.75,ibm_fez,8,1,0.75,True,1,0.032548,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-8|P0.75,ibm_kingston,8,1,0.75,True,1,0.032548,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-8|P0.9,ibm_fez,8,1,0.9,True,1,0.025048,1.0,3,3,0,3,clique
+test,Visibility test (new),grouped-8|P0.9,ibm_kingston,8,1,0.9,True,1,0.025048,1.0,3,3,0,3,clique
+test,Visibility test (swap),2BM2 P38+P75+P79|P0.5,ibm_fez,5,1,0.5,True,4,0.5722,1.0,2,2,2,2,infeasible
+test,Visibility test (swap),2BM2 P38+P75+P79|P1.1,ibm_fez,5,1,1.1,False,0,0.0,0.0,2,0,0,0,clique
+test,Visibility test (swap),2BM2 P38+P75+P76+P79|P0.5,ibm_fez,8,1,0.5,True,2,0.09619,1.0,2,2,2,2,infeasible
+test,Visibility test (swap),2BM2 P38+P75+P76+P79|P1.1,ibm_fez,8,1,1.1,False,0,0.0,0.0,2,0,0,0,clique
+test,Visibility test (swap),2BM2 P75+P76+P79+P85|P0.5,ibm_fez,10,1,0.5,True,3,0.027597,1.0,2,2,1,2,clique
+test,Visibility test (swap),2BM2 P75+P76+P79+P85|P1.1,ibm_fez,10,1,1.1,False,0,0.0,0.0,2,0,0,0,empty
+test,Visibility test (swap),1HSG P136+P147+P51|P0.5,ibm_kingston,5,1,0.5,False,0,0.0,0.0,2,0,2,0,infeasible
+test,Visibility test (swap),1HSG P136+P147+P51|P1.1,ibm_kingston,5,1,1.1,False,0,0.0,0.0,2,0,0,0,clique
+test,Visibility test (swap),1HSG P136+P139+P147+P52|P0.5,ibm_kingston,8,1,0.5,True,1,0.023512,1.0,2,2,2,2,infeasible
+test,Visibility test (swap),1HSG P136+P139+P147+P52|P1.1,ibm_kingston,8,1,1.1,False,0,0.0,0.0,2,0,0,0,empty
+test,Visibility test (swap),1HSG P136+P139+P51+P52|P0.5,ibm_kingston,10,1,0.5,False,0,0.0,0.0,2,0,2,0,clique
+test,Visibility test (swap),1HSG P136+P139+P51+P52|P1.1,ibm_kingston,10,1,1.1,False,0,0.0,0.0,2,0,0,0,empty

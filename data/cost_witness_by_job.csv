@@ -1,0 +1,435 @@
+source,experiment,circuit,backend,job_id,n,depth_p,penalty_factor,ground_state_infeasible,witness_strings,noiseless_mass_on_witness,fidelity,predicted_detection,shots,witness_shots,witness,lowest_cost_class,mode_class,noiseless_mode_class
+record,July originals,July 2bm2 monolithic p=1,ibm_marrakesh,d95ti2otcv6s73dj4f7g,11,1,0.5,True,3,0.017705,0.5857,1.0,4096,27,True,infeasible,clique,clique
+record,July originals,July 2bm2 monolithic p=1,ibm_marrakesh,d95ti32f47jc73a4ujo0,11,1,0.5,True,3,0.017705,0.5857,1.0,4096,18,True,infeasible,clique,clique
+record,July originals,July 2bm2 monolithic p=1,ibm_marrakesh,d95ti3af47jc73a4ujog,11,1,0.5,True,3,0.017705,0.5857,1.0,4096,30,True,infeasible,infeasible,clique
+record,July originals,July 2bm2 monolithic p=1,ibm_marrakesh,d95ti3af47jc73a4ujp0,11,1,0.5,True,3,0.017705,0.5857,1.0,4096,28,True,infeasible,clique,clique
+record,July originals,July 2bm2 monolithic p=1,ibm_marrakesh,d95ti3gtcv6s73dj4f9g,11,1,0.5,True,3,0.017705,0.5857,1.0,4096,28,True,infeasible,infeasible,clique
+record,July originals,July 1hsg monolithic p=1,ibm_fez,d96imekqp3as739qlehg,11,1,0.5,False,0,0.0,0.5873,0.0,4096,0,False,clique,infeasible,clique
+record,July originals,July 1hsg monolithic p=1,ibm_fez,d96imeotcv6s73djr08g,11,1,0.5,False,0,0.0,0.5873,0.0,4096,0,False,clique,infeasible,clique
+record,July originals,July 1hsg monolithic p=1,ibm_fez,d96imfcqp3as739qlej0,11,1,0.5,False,0,0.0,0.5873,0.0,4096,0,False,clique,clique,clique
+record,July originals,July 1hsg monolithic p=1,ibm_fez,d96imfsqp3as739qlek0,11,1,0.5,False,0,0.0,0.5873,0.0,4096,0,False,clique,infeasible,clique
+record,July originals,July 1hsg monolithic p=1,ibm_fez,d96img52su3c739h0jl0,11,1,0.5,False,0,0.0,0.5873,0.0,4096,0,False,clique,infeasible,clique
+record,July originals,July 2bm2 subproblem P76 p=3,ibm_marrakesh,d95u74d2su3c739gap90,3,3,0.5,True,2,0.105509,0.8838,1.0,4096,468,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P76 p=3,ibm_marrakesh,d95u74kqp3as739pvdp0,3,3,0.5,True,2,0.105509,0.8838,1.0,4096,492,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P76 p=3,ibm_marrakesh,d95u74l2su3c739gap9g,3,3,0.5,True,2,0.105509,0.8838,1.0,4096,463,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P76 p=3,ibm_marrakesh,d95u74otcv6s73dj5380,3,3,0.5,True,2,0.105509,0.8838,1.0,4096,463,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P76 p=3,ibm_marrakesh,d95u752f47jc73a4v7qg,3,3,0.5,True,2,0.105509,0.8838,1.0,4096,493,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P79 p=3,ibm_marrakesh,d95u75af47jc73a4v7r0,3,3,0.5,True,4,0.802273,0.8838,1.0,4096,3088,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P79 p=3,ibm_marrakesh,d95u75kqp3as739pvdr0,3,3,0.5,True,4,0.802273,0.8838,1.0,4096,3023,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P79 p=3,ibm_marrakesh,d95u75kqp3as739pvds0,3,3,0.5,True,4,0.802273,0.8838,1.0,4096,3178,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P79 p=3,ibm_marrakesh,d95u75sqp3as739pvdsg,3,3,0.5,True,4,0.802273,0.8838,1.0,4096,3124,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P79 p=3,ibm_marrakesh,d95u7652su3c739gapbg,3,3,0.5,True,4,0.802273,0.8838,1.0,4096,3192,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P85 p=3,ibm_marrakesh,d95u76af47jc73a4v7t0,3,3,0.5,True,4,0.797376,0.8838,1.0,4096,3279,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P85 p=3,ibm_marrakesh,d95u76kqp3as739pvdtg,3,3,0.5,True,4,0.797376,0.8838,1.0,4096,3314,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P85 p=3,ibm_marrakesh,d95u76kqp3as739pvdu0,3,3,0.5,True,4,0.797376,0.8838,1.0,4096,3352,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P85 p=3,ibm_marrakesh,d95u76sqp3as739pvdv0,3,3,0.5,True,4,0.797376,0.8838,1.0,4096,3336,True,infeasible,infeasible,infeasible
+record,July originals,July 2bm2 subproblem P85 p=3,ibm_marrakesh,d95u774qp3as739pve0g,3,3,0.5,True,4,0.797376,0.8838,1.0,4096,3337,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P139 p=3,ibm_fez,d96imm52su3c739h0ju0,3,3,0.5,True,1,0.02108,0.8941,1.0,4096,127,True,infeasible,clique,clique
+record,July originals,July 1hsg subproblem P139 p=3,ibm_fez,d96immcqp3as739qles0,3,3,0.5,True,1,0.02108,0.8941,1.0,4096,120,True,infeasible,clique,clique
+record,July originals,July 1hsg subproblem P139 p=3,ibm_fez,d96immsqp3as739qlesg,3,3,0.5,True,1,0.02108,0.8941,1.0,4096,161,True,infeasible,clique,clique
+record,July originals,July 1hsg subproblem P139 p=3,ibm_fez,d96imn4qp3as739qletg,3,3,0.5,True,1,0.02108,0.8941,1.0,4096,143,True,infeasible,clique,clique
+record,July originals,July 1hsg subproblem P139 p=3,ibm_fez,d96imnl2su3c739h0k10,3,3,0.5,True,1,0.02108,0.8941,1.0,4096,134,True,infeasible,clique,clique
+record,July originals,July 1hsg subproblem P51 p=3,ibm_fez,d96impif47jc73a5l9p0,3,3,0.5,True,4,0.912957,0.8941,1.0,4096,3520,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P51 p=3,ibm_fez,d96impotcv6s73djr0qg,3,3,0.5,True,4,0.912957,0.8941,1.0,4096,3485,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P51 p=3,ibm_fez,d96imqaf47jc73a5l9q0,3,3,0.5,True,4,0.912957,0.8941,1.0,4096,3507,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P51 p=3,ibm_fez,d96imqkqp3as739qlf1g,3,3,0.5,True,4,0.912957,0.8941,1.0,4096,3510,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P51 p=3,ibm_fez,d96imqqf47jc73a5l9qg,3,3,0.5,True,4,0.912957,0.8941,1.0,4096,3511,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P52 p=3,ibm_fez,d96imrd2su3c739h0k60,3,3,0.5,True,4,0.971114,0.8941,1.0,4096,3778,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P52 p=3,ibm_fez,d96imrif47jc73a5l9sg,3,3,0.5,True,4,0.971114,0.8941,1.0,4096,3777,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P52 p=3,ibm_fez,d96imrqf47jc73a5l9u0,3,3,0.5,True,4,0.971114,0.8941,1.0,4096,3763,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P52 p=3,ibm_fez,d96ims8tcv6s73djr0tg,3,3,0.5,True,4,0.971114,0.8941,1.0,4096,3750,True,infeasible,infeasible,infeasible
+record,July originals,July 1hsg subproblem P52 p=3,ibm_fez,d96imskqp3as739qlf5g,3,3,0.5,True,4,0.971114,0.8941,1.0,4096,3763,True,infeasible,infeasible,infeasible
+record,Corrected arm,corrected 2bm2 monolithic_p1,ibm_marrakesh,dae331bdd5gc73d82bm0,11,1,1.1,False,0,0.0,0.5631,0.0,4096,0,False,clique,empty,empty
+record,Corrected arm,corrected 2bm2 monolithic_p1,ibm_marrakesh,dae331lnj4cs73aejuj0,11,1,1.1,False,0,0.0,0.5631,0.0,4096,0,False,clique,empty,empty
+record,Corrected arm,corrected 2bm2 monolithic_p1,ibm_marrakesh,dae331t1ierc738ljdl0,11,1,1.1,False,0,0.0,0.5631,0.0,4096,0,False,clique,empty,empty
+record,Corrected arm,corrected 2bm2 monolithic_p1,ibm_marrakesh,dae331tnj4cs73aejul0,11,1,1.1,False,0,0.0,0.5631,0.0,4096,0,False,clique,clique,empty
+record,Corrected arm,corrected 2bm2 monolithic_p1,ibm_marrakesh,dae3325nj4cs73aejum0,11,1,1.1,False,0,0.0,0.5631,0.0,4096,0,False,clique,infeasible,empty
+record,Corrected arm,corrected 1hsg monolithic_p1,ibm_fez,dae335tnj4cs73aejv20,11,1,1.1,False,0,0.0,0.5628,0.0,4096,0,False,clique,empty,empty
+record,Corrected arm,corrected 1hsg monolithic_p1,ibm_fez,dae33651ierc738lje1g,11,1,1.1,False,0,0.0,0.5628,0.0,4096,0,False,clique,empty,empty
+record,Corrected arm,corrected 1hsg monolithic_p1,ibm_fez,dae336d1ierc738lje2g,11,1,1.1,False,0,0.0,0.5628,0.0,4096,0,False,clique,empty,empty
+record,Corrected arm,corrected 1hsg monolithic_p1,ibm_fez,dae336l1ierc738lje40,11,1,1.1,False,0,0.0,0.5628,0.0,4096,0,False,clique,empty,empty
+record,Corrected arm,corrected 1hsg monolithic_p1,ibm_fez,dae336l1ierc738lje50,11,1,1.1,False,0,0.0,0.5628,0.0,4096,0,False,clique,empty,empty
+record,Corrected arm,corrected 2bm2 sub_p3_P76,ibm_marrakesh,dae332jdd5gc73d82bog,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P76,ibm_marrakesh,dae332tnj4cs73aejung,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P76,ibm_marrakesh,dae3333dd5gc73d82bq0,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P76,ibm_marrakesh,dae3335nj4cs73aejuo0,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P76,ibm_marrakesh,dae333e42tqs73au5q8g,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P79,ibm_marrakesh,dae333m42tqs73au5q90,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P79,ibm_marrakesh,dae333tnj4cs73aejuq0,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P79,ibm_marrakesh,dae3345nj4cs73aejur0,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P79,ibm_marrakesh,dae334e42tqs73au5qb0,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P79,ibm_marrakesh,dae334dnj4cs73aejut0,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P85,ibm_marrakesh,dae334tnj4cs73aejutg,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P85,ibm_marrakesh,dae334rdd5gc73d82c00,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P85,ibm_marrakesh,dae33551ierc738ljdug,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P85,ibm_marrakesh,dae335bdd5gc73d82c2g,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,Corrected arm,corrected 2bm2 sub_p3_P85,ibm_marrakesh,dae335l1ierc738lje00,3,3,1.1,False,0,0.0,0.8711,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P139,ibm_fez,daeb1ulnj4cs73aetvg0,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P139,ibm_fez,daeb1ul1ierc738ltfig,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P139,ibm_fez,daeb1uu42tqs73aufq20,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P139,ibm_fez,daeb1v51ierc738ltfj0,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P139,ibm_fez,daeb1vdnj4cs73aetvh0,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P51,ibm_fez,daeb1vrdd5gc73d8cc8g,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P51,ibm_fez,daeb2051ierc738ltfkg,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P51,ibm_fez,daeb20d1ierc738ltflg,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P51,ibm_fez,daeb20l1ierc738ltfm0,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P51,ibm_fez,daeb20l1ierc738ltfmg,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P52,ibm_fez,daeb215nj4cs73aetvj0,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P52,ibm_fez,daeb21bdd5gc73d8ccag,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P52,ibm_fez,daeb21m42tqs73aufq4g,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P52,ibm_fez,daeb21l1ierc738ltfng,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,1HSG corrected p=3,corrected 1hsg sub_p3_P52,ibm_fez,daeb21u42tqs73aufq5g,3,3,1.1,False,0,0.0,0.8907,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=0.5 p=1,ibm_marrakesh,dae5vc51ierc738lmvg0,3,1,0.5,True,2,0.534587,0.9352,1.0,4096,2269,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=1,ibm_marrakesh,dae5vc642tqs73au9c40,3,1,0.5,True,2,0.534587,0.9352,1.0,4096,2296,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=1,ibm_marrakesh,dae5vcdnj4cs73aengvg,3,1,0.5,True,2,0.534587,0.9352,1.0,4096,2188,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=1,ibm_marrakesh,dae5vcjdd5gc73d85tjg,3,1,0.5,True,2,0.534587,0.9352,1.0,4096,2274,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=1,ibm_marrakesh,dae5vcrdd5gc73d85tkg,3,1,0.5,True,2,0.534587,0.9352,1.0,4096,2299,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=2,ibm_marrakesh,dae5vcu42tqs73au9c60,3,2,0.5,True,2,0.593173,0.9069,1.0,4096,2240,True,infeasible,infeasible,clique
+record,Depth sweep,sweep P76 P=0.5 p=2,ibm_marrakesh,dae5vd642tqs73au9c6g,3,2,0.5,True,2,0.593173,0.9069,1.0,4096,2167,True,infeasible,infeasible,clique
+record,Depth sweep,sweep P76 P=0.5 p=2,ibm_marrakesh,dae5vde42tqs73au9c7g,3,2,0.5,True,2,0.593173,0.9069,1.0,4096,2180,True,infeasible,infeasible,clique
+record,Depth sweep,sweep P76 P=0.5 p=2,ibm_marrakesh,dae5vdd1ierc738lmvj0,3,2,0.5,True,2,0.593173,0.9069,1.0,4096,2207,True,infeasible,infeasible,clique
+record,Depth sweep,sweep P76 P=0.5 p=2,ibm_marrakesh,dae5vdl1ierc738lmvjg,3,2,0.5,True,2,0.593173,0.9069,1.0,4096,2171,True,infeasible,infeasible,clique
+record,Depth sweep,sweep P76 P=0.5 p=3,ibm_marrakesh,dae5vdt1ierc738lmvk0,3,3,0.5,True,2,0.878639,0.8705,1.0,4096,2670,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=3,ibm_marrakesh,dae5vdrdd5gc73d85tng,3,3,0.5,True,2,0.878639,0.8705,1.0,4096,2642,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=3,ibm_marrakesh,dae5ve5nj4cs73aenh40,3,3,0.5,True,2,0.878639,0.8705,1.0,4096,2669,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=3,ibm_marrakesh,dae5ve5nj4cs73aenh50,3,3,0.5,True,2,0.878639,0.8705,1.0,4096,2725,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=0.5 p=3,ibm_marrakesh,dae5vebdd5gc73d85tog,3,3,0.5,True,2,0.878639,0.8705,1.0,4096,2685,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P76 P=1.1 p=1,ibm_marrakesh,dae5vem42tqs73au9cag,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=1,ibm_marrakesh,dae5velnj4cs73aenh6g,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=1,ibm_marrakesh,dae5vetnj4cs73aenh7g,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=1,ibm_marrakesh,dae5vetnj4cs73aenh80,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=1,ibm_marrakesh,dae5vf51ierc738lmvn0,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=2,ibm_marrakesh,dae5vfbdd5gc73d85tqg,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=2,ibm_marrakesh,dae5vfe42tqs73au9cdg,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=2,ibm_marrakesh,dae5vflnj4cs73aenh9g,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=2,ibm_marrakesh,dae5vfrdd5gc73d85ts0,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=2,ibm_marrakesh,dae5vfu42tqs73au9cfg,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=3,ibm_marrakesh,dae5vg642tqs73au9cg0,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=3,ibm_marrakesh,dae5vgdnj4cs73aenhag,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=3,ibm_marrakesh,dae5vgbdd5gc73d85tug,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=3,ibm_marrakesh,dae5vgjdd5gc73d85tv0,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P76 P=1.1 p=3,ibm_marrakesh,dae5vgm42tqs73au9ch0,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=0.5 p=1,ibm_marrakesh,dae5vgt1ierc738lmvq0,3,1,0.5,True,4,0.886684,0.9352,1.0,4096,3546,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=1,ibm_marrakesh,dae5vh3dd5gc73d85u0g,3,1,0.5,True,4,0.886684,0.9352,1.0,4096,3539,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=1,ibm_marrakesh,dae5vh3dd5gc73d85u1g,3,1,0.5,True,4,0.886684,0.9352,1.0,4096,3510,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=1,ibm_marrakesh,dae5vhbdd5gc73d85u20,3,1,0.5,True,4,0.886684,0.9352,1.0,4096,3520,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=1,ibm_marrakesh,dae5vhbdd5gc73d85u2g,3,1,0.5,True,4,0.886684,0.9352,1.0,4096,3566,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=2,ibm_marrakesh,dae5vhjdd5gc73d85u3g,3,2,0.5,True,4,0.973671,0.9069,1.0,4096,3704,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=2,ibm_marrakesh,dae5vhjdd5gc73d85u40,3,2,0.5,True,4,0.973671,0.9069,1.0,4096,3738,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=2,ibm_marrakesh,dae5vhtnj4cs73aenhdg,3,2,0.5,True,4,0.973671,0.9069,1.0,4096,3688,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=2,ibm_marrakesh,dae5vht1ierc738lmvt0,3,2,0.5,True,4,0.973671,0.9069,1.0,4096,3727,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=2,ibm_marrakesh,dae5vi51ierc738lmvu0,3,2,0.5,True,4,0.973671,0.9069,1.0,4096,3731,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=3,ibm_marrakesh,dae5vie42tqs73au9ckg,3,3,0.5,True,4,0.964905,0.8705,1.0,4096,3625,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=3,ibm_marrakesh,dae5vie42tqs73au9cl0,3,3,0.5,True,4,0.964905,0.8705,1.0,4096,3614,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=3,ibm_marrakesh,dae5vijdd5gc73d85u60,3,3,0.5,True,4,0.964905,0.8705,1.0,4096,3648,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=3,ibm_marrakesh,dae5vil1ierc738lmvv0,3,3,0.5,True,4,0.964905,0.8705,1.0,4096,3620,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=0.5 p=3,ibm_marrakesh,dae5vit1ierc738ln000,3,3,0.5,True,4,0.964905,0.8705,1.0,4096,3642,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P79 P=1.1 p=1,ibm_marrakesh,dae5vj51ierc738ln010,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=1,ibm_marrakesh,dae5vj642tqs73au9cn0,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=1,ibm_marrakesh,dae5vjd1ierc738ln01g,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=1,ibm_marrakesh,dae5vjd1ierc738ln020,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=1,ibm_marrakesh,dae5vjlnj4cs73aenhi0,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=2,ibm_marrakesh,dae5vjl1ierc738ln03g,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=2,ibm_marrakesh,dae5vjtnj4cs73aenhjg,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=2,ibm_marrakesh,dae5vk642tqs73au9cog,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=2,ibm_marrakesh,dae5vkdnj4cs73aenhkg,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=2,ibm_marrakesh,dae5vkdnj4cs73aenhlg,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=3,ibm_marrakesh,dae5vkl1ierc738ln060,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=3,ibm_marrakesh,dae5vkl1ierc738ln070,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=3,ibm_marrakesh,dae5vkrdd5gc73d85uag,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=3,ibm_marrakesh,dae5vl642tqs73au9cqg,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P79 P=1.1 p=3,ibm_marrakesh,dae5vl642tqs73au9cr0,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=0.5 p=1,ibm_marrakesh,dae5vle42tqs73au9crg,3,1,0.5,True,4,0.893469,0.9352,1.0,4096,3564,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=1,ibm_marrakesh,dae5vljdd5gc73d85ucg,3,1,0.5,True,4,0.893469,0.9352,1.0,4096,3614,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=1,ibm_marrakesh,dae5vljdd5gc73d85ud0,3,1,0.5,True,4,0.893469,0.9352,1.0,4096,3600,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=1,ibm_marrakesh,dae5vlu42tqs73au9ctg,3,1,0.5,True,4,0.893469,0.9352,1.0,4096,3565,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=1,ibm_marrakesh,dae5vm3dd5gc73d85ue0,3,1,0.5,True,4,0.893469,0.9352,1.0,4096,3560,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=2,ibm_marrakesh,dae5vm642tqs73au9cug,3,2,0.5,True,4,0.963171,0.9069,1.0,4096,3675,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=2,ibm_marrakesh,dae5vmd1ierc738ln0a0,3,2,0.5,True,4,0.963171,0.9069,1.0,4096,3664,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=2,ibm_marrakesh,dae5vmdnj4cs73aenhpg,3,2,0.5,True,4,0.963171,0.9069,1.0,4096,3687,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=2,ibm_marrakesh,dae5vmlnj4cs73aenhq0,3,2,0.5,True,4,0.963171,0.9069,1.0,4096,3726,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=2,ibm_marrakesh,dae5vmt1ierc738ln0bg,3,2,0.5,True,4,0.963171,0.9069,1.0,4096,3663,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=3,ibm_marrakesh,dae5vmt1ierc738ln0c0,3,3,0.5,True,4,0.96834,0.8705,1.0,4096,3610,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=3,ibm_marrakesh,dae5vn3dd5gc73d85ugg,3,3,0.5,True,4,0.96834,0.8705,1.0,4096,3605,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=3,ibm_marrakesh,dae5vndnj4cs73aenhrg,3,3,0.5,True,4,0.96834,0.8705,1.0,4096,3628,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=3,ibm_marrakesh,dae5vnbdd5gc73d85ui0,3,3,0.5,True,4,0.96834,0.8705,1.0,4096,3643,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=0.5 p=3,ibm_marrakesh,dae5vnlnj4cs73aenht0,3,3,0.5,True,4,0.96834,0.8705,1.0,4096,3638,True,infeasible,infeasible,infeasible
+record,Depth sweep,sweep P85 P=1.1 p=1,ibm_marrakesh,dae5vnjdd5gc73d85uj0,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=1,ibm_marrakesh,dae5vntnj4cs73aenhu0,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=1,ibm_marrakesh,dae5vnt1ierc738ln0e0,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=1,ibm_marrakesh,dae5vo5nj4cs73aenhug,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=1,ibm_marrakesh,dae5vod1ierc738ln0fg,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=2,ibm_marrakesh,dae5vodnj4cs73aenhvg,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=2,ibm_marrakesh,dae5vom42tqs73au9d3g,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=2,ibm_marrakesh,dae5vom42tqs73au9d4g,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=2,ibm_marrakesh,dae5vordd5gc73d85um0,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=2,ibm_marrakesh,dae5votnj4cs73aeni10,3,2,1.1,False,0,0.0,0.9069,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=3,ibm_marrakesh,dae5vp642tqs73au9d60,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=3,ibm_marrakesh,dae5vpd1ierc738ln0hg,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=3,ibm_marrakesh,dae5vpe42tqs73au9d70,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=3,ibm_marrakesh,dae5vpm42tqs73au9d7g,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Depth sweep,sweep P85 P=1.1 p=3,ibm_marrakesh,dae5vpm42tqs73au9d8g,3,3,1.1,False,0,0.0,0.8705,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,dae614642tqs73au9ehg,3,1,0.5,True,4,0.893964,0.9352,1.0,4096,3284,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,dae614dnj4cs73aenjd0,3,1,0.5,True,4,0.893964,0.9352,1.0,4096,3280,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,dae614m42tqs73au9eig,3,1,0.5,True,4,0.893964,0.9352,1.0,4096,3299,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,dae614t1ierc738ln230,3,1,0.5,True,4,0.893964,0.9352,1.0,4096,3308,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61551ierc738ln23g,3,1,0.5,True,4,0.893964,0.9352,1.0,4096,3293,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,dae615e42tqs73au9el0,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,dae615lnj4cs73aenjeg,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,dae615jdd5gc73d8601g,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,dae615rdd5gc73d86020,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,dae616642tqs73au9en0,3,1,1.1,False,0,0.0,0.9352,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae616bdd5gc73d86030,4,1,0.5,True,4,0.850321,0.9239,1.0,4096,3390,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae616e42tqs73au9eog,4,1,0.5,True,4,0.850321,0.9239,1.0,4096,3331,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae616jdd5gc73d8604g,4,1,0.5,True,4,0.850321,0.9239,1.0,4096,3355,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae616tnj4cs73aenjig,4,1,0.5,True,4,0.850321,0.9239,1.0,4096,3318,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae6173dd5gc73d86070,4,1,0.5,True,4,0.850321,0.9239,1.0,4096,3363,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae617642tqs73au9eq0,4,1,1.1,False,0,0.0,0.9239,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae617dnj4cs73aenjj0,4,1,1.1,False,0,0.0,0.9239,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae617lnj4cs73aenjk0,4,1,1.1,False,0,0.0,0.9239,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae617tnj4cs73aenjkg,4,1,1.1,False,0,0.0,0.9239,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae617t1ierc738ln280,4,1,1.1,False,0,0.0,0.9239,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae6185nj4cs73aenjl0,5,1,0.5,True,4,0.5722,0.8943,1.0,4096,2012,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae618d1ierc738ln290,5,1,0.5,True,4,0.5722,0.8943,1.0,4096,2017,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae618d1ierc738ln2a0,5,1,0.5,True,4,0.5722,0.8943,1.0,4096,2100,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae618lnj4cs73aenjm0,5,1,0.5,True,4,0.5722,0.8943,1.0,4096,2080,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae618jdd5gc73d860ag,5,1,0.5,True,4,0.5722,0.8943,1.0,4096,2153,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae618u42tqs73au9eu0,5,1,1.1,False,0,0.0,0.8943,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae619642tqs73au9eug,5,1,1.1,False,0,0.0,0.8943,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61951ierc738ln2cg,5,1,1.1,False,0,0.0,0.8943,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae619dnj4cs73aenjp0,5,1,1.1,False,0,0.0,0.8943,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae619m42tqs73au9f0g,5,1,1.1,False,0,0.0,0.8943,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae619lnj4cs73aenjpg,7,1,0.5,True,2,0.169614,0.8125,1.0,4096,625,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae619u42tqs73au9f10,7,1,0.5,True,2,0.169614,0.8125,1.0,4096,691,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61a3dd5gc73d860d0,7,1,0.5,True,2,0.169614,0.8125,1.0,4096,654,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61a51ierc738ln2g0,7,1,0.5,True,2,0.169614,0.8125,1.0,4096,648,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61adnj4cs73aenjr0,7,1,0.5,True,2,0.169614,0.8125,1.0,4096,621,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61ajdd5gc73d860dg,7,1,1.1,False,0,0.0,0.8125,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61am42tqs73au9f2g,7,1,1.1,False,0,0.0,0.8125,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61ardd5gc73d860eg,7,1,1.1,False,0,0.0,0.8125,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61b5nj4cs73aenjsg,7,1,1.1,False,0,0.0,0.8125,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61b51ierc738ln2hg,7,1,1.1,False,0,0.0,0.8125,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61bdnj4cs73aenju0,8,1,0.5,True,2,0.09619,0.7785,1.0,4096,324,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61bl1ierc738ln2ig,8,1,0.5,True,2,0.09619,0.7785,1.0,4096,339,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61bjdd5gc73d860g0,8,1,0.5,True,2,0.09619,0.7785,1.0,4096,360,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61bu42tqs73au9f50,8,1,0.5,True,2,0.09619,0.7785,1.0,4096,346,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,dae61c5nj4cs73aenjvg,8,1,0.5,True,2,0.09619,0.7785,1.0,4096,347,True,infeasible,infeasible,infeasible
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61cbdd5gc73d860i0,8,1,1.1,False,0,0.0,0.7785,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61cd1ierc738ln2lg,8,1,1.1,False,0,0.0,0.7785,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61cl1ierc738ln2mg,8,1,1.1,False,0,0.0,0.7785,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61ctnj4cs73aenk10,8,1,1.1,False,0,0.0,0.7785,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,dae61crdd5gc73d860ig,8,1,1.1,False,0,0.0,0.7785,0.0,4096,0,False,clique,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61d51ierc738ln2n0,10,1,0.5,True,3,0.027597,0.5902,1.0,4096,29,True,infeasible,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61ddnj4cs73aenk1g,10,1,0.5,True,3,0.027597,0.5902,1.0,4096,43,True,infeasible,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61dd1ierc738ln2og,10,1,0.5,True,3,0.027597,0.5902,1.0,4096,35,True,infeasible,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61dl1ierc738ln2pg,10,1,0.5,True,3,0.027597,0.5902,1.0,4096,49,True,infeasible,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61dtnj4cs73aenk2g,10,1,0.5,True,3,0.027597,0.5902,1.0,4096,43,True,infeasible,clique,clique
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61dtnj4cs73aenk3g,10,1,1.1,False,0,0.0,0.5902,0.0,4096,0,False,clique,clique,empty
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61e3dd5gc73d860mg,10,1,1.1,False,0,0.0,0.5902,0.0,4096,0,False,clique,empty,empty
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61ed1ierc738ln2rg,10,1,1.1,False,0,0.0,0.5902,0.0,4096,0,False,clique,empty,empty
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61ebdd5gc73d860o0,10,1,1.1,False,0,0.0,0.5902,0.0,4096,0,False,clique,empty,empty
+record,Size chain 2BM2,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61el1ierc738ln2sg,10,1,1.1,False,0,0.0,0.5902,0.0,4096,0,False,clique,empty,empty
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61et1ierc738ln2tg,11,1,0.5,True,3,0.017085,0.5616,1.0,4096,39,True,infeasible,tie,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61erdd5gc73d860pg,11,1,0.5,True,3,0.017085,0.5616,1.0,4096,48,True,infeasible,infeasible,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61f642tqs73au9fbg,11,1,0.5,True,3,0.017085,0.5616,1.0,4096,43,True,infeasible,tie,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61fbdd5gc73d860qg,11,1,0.5,True,3,0.017085,0.5616,1.0,4096,50,True,infeasible,infeasible,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,dae61fjdd5gc73d860r0,11,1,0.5,True,3,0.017085,0.5616,1.0,4096,66,True,infeasible,infeasible,clique
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61fl1ierc738ln2ug,11,1,1.1,False,0,0.0,0.5616,0.0,4096,0,False,clique,empty,empty
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61frdd5gc73d860rg,11,1,1.1,False,0,0.0,0.5616,0.0,4096,0,False,clique,empty,empty
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61g51ierc738ln2v0,11,1,1.1,False,0,0.0,0.5616,0.0,4096,0,False,clique,empty,empty
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61g3dd5gc73d860tg,11,1,1.1,False,0,0.0,0.5616,0.0,4096,0,False,clique,empty,empty
+record,Size chain 2BM2,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,dae61gdnj4cs73aenk7g,11,1,1.1,False,0,0.0,0.5616,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3qjdd5gc73d8cerg,3,1,0.5,True,1,0.38594,0.9463,1.0,4096,1704,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3qu42tqs73aufshg,3,1,0.5,True,1,0.38594,0.9463,1.0,4096,1664,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3r642tqs73aufsi0,3,1,0.5,True,1,0.38594,0.9463,1.0,4096,1570,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3rdnj4cs73aeu24g,3,1,0.5,True,1,0.38594,0.9463,1.0,4096,1670,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3rdnj4cs73aeu260,3,1,0.5,True,1,0.38594,0.9463,1.0,4096,1632,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3rl1ierc738ltifg,3,1,1.1,False,0,0.0,0.9463,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3rrdd5gc73d8cetg,3,1,1.1,False,0,0.0,0.9463,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3rt1ierc738ltihg,3,1,1.1,False,0,0.0,0.9463,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3s51ierc738ltiig,3,1,1.1,False,0,0.0,0.9463,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3se42tqs73aufskg,3,1,1.1,False,0,0.0,0.9463,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3slnj4cs73aeu290,6,1,0.5,True,2,0.161743,0.8598,1.0,4096,578,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3sl1ierc738ltijg,6,1,0.5,True,2,0.161743,0.8598,1.0,4096,592,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3st1ierc738ltik0,6,1,0.5,True,2,0.161743,0.8598,1.0,4096,632,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3t5nj4cs73aeu2a0,6,1,0.5,True,2,0.161743,0.8598,1.0,4096,596,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3td1ierc738ltil0,6,1,0.5,True,2,0.161743,0.8598,1.0,4096,590,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3td1ierc738ltimg,6,1,1.1,False,0,0.0,0.8598,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3tjdd5gc73d8cf40,6,1,1.1,False,0,0.0,0.8598,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3trdd5gc73d8cf4g,6,1,1.1,False,0,0.0,0.8598,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3tt1ierc738ltiog,6,1,1.1,False,0,0.0,0.8598,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3u5nj4cs73aeu2dg,6,1,1.1,False,0,0.0,0.8598,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3udnj4cs73aeu2eg,5,1,0.5,False,0,0.0,0.9047,0.0,4096,0,False,clique,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3ue42tqs73aufsr0,5,1,0.5,False,0,0.0,0.9047,0.0,4096,0,False,clique,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3ul1ierc738ltisg,5,1,0.5,False,0,0.0,0.9047,0.0,4096,0,False,clique,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3urdd5gc73d8cf70,5,1,0.5,False,0,0.0,0.9047,0.0,4096,0,False,clique,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb3v642tqs73aufssg,5,1,0.5,False,0,0.0,0.9047,0.0,4096,0,False,clique,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3v642tqs73aufsu0,5,1,1.1,False,0,0.0,0.9047,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3vbdd5gc73d8cf90,5,1,1.1,False,0,0.0,0.9047,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3vlnj4cs73aeu2hg,5,1,1.1,False,0,0.0,0.9047,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3vjdd5gc73d8cfag,5,1,1.1,False,0,0.0,0.9047,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb3vrdd5gc73d8cfb0,5,1,1.1,False,0,0.0,0.9047,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb403dd5gc73d8cfbg,7,1,0.5,True,6,0.208476,0.8215,1.0,4096,687,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb4051ierc738ltj1g,7,1,0.5,True,6,0.208476,0.8215,1.0,4096,682,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb40dnj4cs73aeu2l0,7,1,0.5,True,6,0.208476,0.8215,1.0,4096,651,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb40lnj4cs73aeu2m0,7,1,0.5,True,6,0.208476,0.8215,1.0,4096,681,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb40lnj4cs73aeu2n0,7,1,0.5,True,6,0.208476,0.8215,1.0,4096,693,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb40t1ierc738ltj40,7,1,1.1,False,0,0.0,0.8215,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb4151ierc738ltj4g,7,1,1.1,False,0,0.0,0.8215,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb4151ierc738ltj50,7,1,1.1,False,0,0.0,0.8215,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb41dnj4cs73aeu2p0,7,1,1.1,False,0,0.0,0.8215,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,daeb41lnj4cs73aeu2pg,7,1,1.1,False,0,0.0,0.8215,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb41t1ierc738ltj6g,9,1,0.5,False,0,0.0,0.6894,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb41rdd5gc73d8cfg0,9,1,0.5,False,0,0.0,0.6894,0.0,4096,0,False,clique,infeasible,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,daeb4251ierc738ltj70,9,1,0.5,False,0,0.0,0.6894,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb42bdd5gc73d8cfi0,9,1,0.5,False,0,0.0,0.689,0.0,4096,0,False,clique,infeasible,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb42lnj4cs73aeu2rg,9,1,0.5,False,0,0.0,0.689,0.0,4096,0,False,clique,infeasible,clique
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb42jdd5gc73d8cfig,9,1,1.1,False,0,0.0,0.689,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb42tnj4cs73aeu2s0,9,1,1.1,False,0,0.0,0.689,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb433dd5gc73d8cfjg,9,1,1.1,False,0,0.0,0.689,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb435nj4cs73aeu2u0,9,1,1.1,False,0,0.0,0.689,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb43d1ierc738ltj9g,9,1,1.1,False,0,0.0,0.689,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb43bdd5gc73d8cfl0,8,1,0.5,True,1,0.023512,0.7719,1.0,4096,94,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb43m42tqs73auft50,8,1,0.5,True,1,0.023512,0.7719,1.0,4096,72,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb43t1ierc738ltjag,8,1,0.5,True,1,0.023512,0.7719,1.0,4096,83,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb445nj4cs73aeu310,8,1,0.5,True,1,0.023512,0.7719,1.0,4096,84,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb443dd5gc73d8cfo0,8,1,0.5,True,1,0.023512,0.7719,1.0,4096,86,True,infeasible,infeasible,infeasible
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb44bdd5gc73d8cfpg,8,1,1.1,False,0,0.0,0.7719,0.0,4096,0,False,clique,clique,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb44jdd5gc73d8cfq0,8,1,1.1,False,0,0.0,0.7719,0.0,4096,0,False,clique,clique,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb44rdd5gc73d8cfqg,8,1,1.1,False,0,0.0,0.7719,0.0,4096,0,False,clique,clique,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb44rdd5gc73d8cfrg,8,1,1.1,False,0,0.0,0.7719,0.0,4096,0,False,clique,clique,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb4551ierc738ltjfg,8,1,1.1,False,0,0.0,0.7719,0.0,4096,0,False,clique,clique,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb45e42tqs73auft8g,10,1,0.5,False,0,0.0,0.6355,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb45bdd5gc73d8cftg,10,1,0.5,False,0,0.0,0.6355,0.0,4096,0,False,clique,infeasible,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb45m42tqs73auft9g,10,1,0.5,False,0,0.0,0.6355,0.0,4096,0,False,clique,infeasible,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb45t1ierc738ltjj0,10,1,0.5,False,0,0.0,0.6355,0.0,4096,0,False,clique,infeasible,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb45t1ierc738ltjjg,10,1,0.5,False,0,0.0,0.6355,0.0,4096,0,False,clique,tie,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb4651ierc738ltjl0,10,1,1.1,False,0,0.0,0.6355,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb46d1ierc738ltjlg,10,1,1.1,False,0,0.0,0.6355,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb46l1ierc738ltjmg,10,1,1.1,False,0,0.0,0.6355,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb46jdd5gc73d8cg40,10,1,1.1,False,0,0.0,0.6355,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb46u42tqs73auftd0,10,1,1.1,False,0,0.0,0.6355,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb47642tqs73aufte0,11,1,0.5,False,0,0.0,0.5719,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb4751ierc738ltjpg,11,1,0.5,False,0,0.0,0.5719,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb47bdd5gc73d8cg60,11,1,0.5,False,0,0.0,0.5719,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb47m42tqs73auftfg,11,1,0.5,False,0,0.0,0.5719,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,daeb47tnj4cs73aeu3dg,11,1,0.5,False,0,0.0,0.5719,0.0,4096,0,False,clique,clique,clique
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb483dd5gc73d8cg80,11,1,1.1,False,0,0.0,0.5719,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb485nj4cs73aeu3eg,11,1,1.1,False,0,0.0,0.5719,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb48bdd5gc73d8cg8g,11,1,1.1,False,0,0.0,0.5719,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb48jdd5gc73d8cg9g,11,1,1.1,False,0,0.0,0.5719,0.0,4096,0,False,clique,empty,empty
+record,Size chain 1HSG,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,daeb48t1ierc738ltju0,11,1,1.1,False,0,0.0,0.5719,0.0,4096,0,False,clique,empty,empty
+test,Visibility test (new),grouped-6|P0.5,ibm_fez,dcljomm3bgfs73ds02g0,6,1,0.5,True,4,0.233945,0.8448,1.0,4096,932,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-6|P0.5,ibm_fez,dcljomss3rfc73bdrm50,6,1,0.5,True,4,0.233945,0.8448,1.0,4096,1027,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-6|P0.5,ibm_fez,dcljompkg2os73enuvn0,6,1,0.5,True,4,0.233945,0.8448,1.0,4096,911,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-6|P0.5,ibm_kingston,dcljoncs3rfc73bdrm6g,6,1,0.5,True,4,0.233945,0.8693,1.0,4096,857,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-6|P0.5,ibm_kingston,dcljone3bgfs73ds02hg,6,1,0.5,True,4,0.233945,0.8693,1.0,4096,904,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-6|P0.5,ibm_kingston,dcljonm3bgfs73ds02i0,6,1,0.5,True,4,0.233945,0.8693,1.0,4096,889,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-6|P0.75,ibm_fez,dcljonss3rfc73bdrm7g,6,1,0.75,True,3,0.13989,0.8448,1.0,4096,525,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.75,ibm_fez,dcljonu3bgfs73ds02j0,6,1,0.75,True,3,0.13989,0.8448,1.0,4096,497,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.75,ibm_fez,dcljoo4s3rfc73bdrm8g,6,1,0.75,True,3,0.13989,0.8448,1.0,4096,522,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.75,ibm_kingston,dcljoo1kg2os73enuvp0,6,1,0.75,True,3,0.13989,0.8693,1.0,4096,519,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.75,ibm_kingston,dcljoocs3rfc73bdrm90,6,1,0.75,True,3,0.13989,0.8693,1.0,4096,547,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.75,ibm_kingston,dcljoo9kg2os73enuvq0,6,1,0.75,True,3,0.13989,0.8693,1.0,4096,515,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.9,ibm_fez,dcljookf4m3s73chqj80,6,1,0.9,True,2,0.067604,0.8448,1.0,4096,241,True,infeasible,empty,clique
+test,Visibility test (new),grouped-6|P0.9,ibm_fez,dcljoom3bgfs73ds02lg,6,1,0.9,True,2,0.067604,0.8448,1.0,4096,303,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.9,ibm_fez,dcljoou3bgfs73ds02m0,6,1,0.9,True,2,0.067604,0.8448,1.0,4096,362,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.9,ibm_kingston,dcljooss3rfc73bdrmag,6,1,0.9,True,2,0.067604,0.8693,1.0,4096,240,True,infeasible,empty,clique
+test,Visibility test (new),grouped-6|P0.9,ibm_kingston,dcljop1kg2os73enuvsg,6,1,0.9,True,2,0.067604,0.8693,1.0,4096,264,True,infeasible,clique,clique
+test,Visibility test (new),grouped-6|P0.9,ibm_kingston,dcljop63bgfs73ds02mg,6,1,0.9,True,2,0.067604,0.8693,1.0,4096,278,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.5,ibm_fez,dcljope3bgfs73ds02o0,6,1,0.5,True,1,0.142752,0.8515,1.0,4096,492,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-6|P0.5,ibm_fez,dcljopcf4m3s73chqja0,6,1,0.5,True,1,0.142752,0.8515,1.0,4096,477,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-6|P0.5,ibm_fez,dcljopm3bgfs73ds02p0,6,1,0.5,True,1,0.142752,0.8515,1.0,4096,498,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-6|P0.5,ibm_kingston,dcljopu3bgfs73ds02pg,6,1,0.5,True,1,0.142752,0.8749,1.0,4096,391,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-6|P0.5,ibm_kingston,dcljopss3rfc73bdrmc0,6,1,0.5,True,1,0.142752,0.8749,1.0,4096,413,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-6|P0.5,ibm_kingston,dcljoq63bgfs73ds02qg,6,1,0.5,True,1,0.142752,0.8749,1.0,4096,389,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-6|P0.75,ibm_fez,dcljoq4f4m3s73chqjb0,6,1,0.75,True,1,0.061233,0.8515,1.0,4096,209,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.75,ibm_fez,dcljoqcs3rfc73bdrmd0,6,1,0.75,True,1,0.061233,0.8515,1.0,4096,248,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.75,ibm_fez,dcljoqcf4m3s73chqjc0,6,1,0.75,True,1,0.061233,0.8515,1.0,4096,272,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.75,ibm_kingston,dcljoqkf4m3s73chqjcg,6,1,0.75,True,1,0.061233,0.8749,1.0,4096,300,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.75,ibm_kingston,dcljoqu3bgfs73ds02u0,6,1,0.75,True,1,0.061233,0.8749,1.0,4096,312,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.75,ibm_kingston,dcljoqss3rfc73bdrme0,6,1,0.75,True,1,0.061233,0.8749,1.0,4096,282,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.9,ibm_fez,dcljor4f4m3s73chqje0,6,1,0.9,True,1,0.043962,0.8515,1.0,4096,133,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.9,ibm_fez,dcljor63bgfs73ds02v0,6,1,0.9,True,1,0.043962,0.8515,1.0,4096,154,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.9,ibm_fez,dcljore3bgfs73ds02vg,6,1,0.9,True,1,0.043962,0.8515,1.0,4096,167,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.9,ibm_kingston,dcljorm3bgfs73ds030g,6,1,0.9,True,1,0.043962,0.8749,1.0,4096,150,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.9,ibm_kingston,dcljorhkg2os73env010,6,1,0.9,True,1,0.043962,0.8749,1.0,4096,138,True,infeasible,clique,clique
+test,Visibility test (new),random-6|P0.9,ibm_kingston,dcljoru3bgfs73ds0320,6,1,0.9,True,1,0.043962,0.8749,1.0,4096,122,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.5,ibm_fez,dcljorsf4m3s73chqjf0,7,1,0.5,True,1,0.101783,0.82,1.0,4096,347,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-7|P0.5,ibm_fez,dcljos63bgfs73ds033g,7,1,0.5,True,1,0.101783,0.82,1.0,4096,336,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-7|P0.5,ibm_fez,dcljoscs3rfc73bdrmi0,7,1,0.5,True,1,0.101783,0.82,1.0,4096,335,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-7|P0.5,ibm_kingston,dcljose3bgfs73ds034g,7,1,0.5,True,1,0.101783,0.8481,1.0,4096,317,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-7|P0.5,ibm_kingston,dcljoskf4m3s73chqjg0,7,1,0.5,True,1,0.101783,0.8481,1.0,4096,312,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-7|P0.5,ibm_kingston,dcljosm3bgfs73ds0350,7,1,0.5,True,1,0.101783,0.8481,1.0,4096,306,True,infeasible,infeasible,infeasible
+test,Visibility test (new),random-7|P0.75,ibm_fez,dcljospkg2os73env02g,7,1,0.75,True,1,0.03935,0.82,1.0,4096,182,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.75,ibm_fez,dcljot4s3rfc73bdrmk0,7,1,0.75,True,1,0.03935,0.82,1.0,4096,170,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.75,ibm_fez,dcljot63bgfs73ds0370,7,1,0.75,True,1,0.03935,0.82,1.0,4096,166,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.75,ibm_kingston,dcljot9kg2os73env04g,7,1,0.75,True,1,0.03935,0.8481,1.0,4096,114,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.75,ibm_kingston,dcljot9kg2os73env050,7,1,0.75,True,1,0.03935,0.8481,1.0,4096,95,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.75,ibm_kingston,dcljothkg2os73env05g,7,1,0.75,True,1,0.03935,0.8481,1.0,4096,103,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.9,ibm_fez,dcljotsf4m3s73chqjkg,7,1,0.9,True,1,0.02678,0.82,1.0,4096,121,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.9,ibm_fez,dcljotu3bgfs73ds038g,7,1,0.9,True,1,0.02678,0.82,1.0,4096,109,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.9,ibm_fez,dcljou1kg2os73env070,7,1,0.9,True,1,0.02678,0.82,1.0,4096,116,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.9,ibm_kingston,dcljou63bgfs73ds039g,7,1,0.9,True,1,0.02678,0.8481,1.0,4096,106,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.9,ibm_kingston,dcljoue3bgfs73ds03a0,7,1,0.9,True,1,0.02678,0.8481,1.0,4096,82,True,infeasible,clique,clique
+test,Visibility test (new),random-7|P0.9,ibm_kingston,dcljoue3bgfs73ds03ag,7,1,0.9,True,1,0.02678,0.8481,1.0,4096,95,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.5,ibm_fez,dcljouks3rfc73bdrmn0,7,1,0.5,True,1,0.0684,0.8114,1.0,4096,217,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-7|P0.5,ibm_fez,dcljouss3rfc73bdrmo0,7,1,0.5,True,1,0.0684,0.8114,1.0,4096,233,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-7|P0.5,ibm_fez,dcljousf4m3s73chqjmg,7,1,0.5,True,1,0.0684,0.8114,1.0,4096,194,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-7|P0.5,ibm_kingston,dcljov4f4m3s73chqjng,7,1,0.5,True,1,0.0684,0.8409,1.0,4096,234,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-7|P0.5,ibm_kingston,dcljov4f4m3s73chqjo0,7,1,0.5,True,1,0.0684,0.8409,1.0,4096,220,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-7|P0.5,ibm_kingston,dcljov9kg2os73env0b0,7,1,0.5,True,1,0.0684,0.8409,1.0,4096,221,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-7|P0.75,ibm_fez,dcljovks3rfc73bdrmqg,7,1,0.75,True,1,0.035208,0.8114,1.0,4096,177,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.75,ibm_fez,dcljovks3rfc73bdrmr0,7,1,0.75,True,1,0.035208,0.8114,1.0,4096,161,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.75,ibm_fez,dcljovu3bgfs73ds03e0,7,1,0.75,True,1,0.035208,0.8114,1.0,4096,147,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.75,ibm_kingston,dcljovsf4m3s73chqjq0,7,1,0.75,True,1,0.035208,0.8409,1.0,4096,126,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.75,ibm_kingston,dcljp04f4m3s73chqjrg,7,1,0.75,True,1,0.035208,0.8409,1.0,4096,132,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.75,ibm_kingston,dcljp04s3rfc73bdrmt0,7,1,0.75,True,1,0.035208,0.8409,1.0,4096,121,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.9,ibm_fez,dcljp0cf4m3s73chqjsg,7,1,0.9,True,1,0.022996,0.8114,1.0,4096,94,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.9,ibm_fez,dcljp0ks3rfc73bdrmu0,7,1,0.9,True,1,0.022996,0.8114,1.0,4096,122,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.9,ibm_fez,dcljp0hkg2os73env0cg,7,1,0.9,True,1,0.022996,0.8114,1.0,4096,97,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.9,ibm_kingston,dcljp0sf4m3s73chqju0,7,1,0.9,True,1,0.022996,0.8409,1.0,4096,80,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.9,ibm_kingston,dcljp0u3bgfs73ds03hg,7,1,0.9,True,1,0.022996,0.8409,1.0,4096,92,True,infeasible,clique,clique
+test,Visibility test (new),grouped-7|P0.9,ibm_kingston,dcljp163bgfs73ds03i0,7,1,0.9,True,1,0.022996,0.8409,1.0,4096,101,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.5,ibm_fez,dcljp163bgfs73ds03ig,8,1,0.5,True,1,0.115338,0.7876,1.0,4096,377,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-8|P0.5,ibm_fez,dcljp19kg2os73env0e0,8,1,0.5,True,1,0.115338,0.7876,1.0,4096,373,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-8|P0.5,ibm_fez,dcljp1ks3rfc73bdrn0g,8,1,0.5,True,1,0.115338,0.7876,1.0,4096,418,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-8|P0.5,ibm_kingston,dcljp1ks3rfc73bdrn1g,8,1,0.5,True,1,0.115338,0.8204,1.0,4096,341,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-8|P0.5,ibm_kingston,dcljp1u3bgfs73ds03jg,8,1,0.5,True,1,0.115338,0.8204,1.0,4096,307,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-8|P0.5,ibm_kingston,dcljp1u3bgfs73ds03kg,8,1,0.5,True,1,0.115338,0.8204,1.0,4096,316,True,infeasible,infeasible,infeasible
+test,Visibility test (new),grouped-8|P0.75,ibm_fez,dcljp24f4m3s73chqk2g,8,1,0.75,True,1,0.032548,0.7876,1.0,4096,151,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.75,ibm_fez,dcljp24f4m3s73chqk40,8,1,0.75,True,1,0.032548,0.7876,1.0,4096,144,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.75,ibm_fez,dcljp2cf4m3s73chqk50,8,1,0.75,True,1,0.032548,0.7876,1.0,4096,141,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.75,ibm_kingston,dcljp2m3bgfs73ds03lg,8,1,0.75,True,1,0.032548,0.8204,1.0,4096,91,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.75,ibm_kingston,dcljp2kf4m3s73chqk5g,8,1,0.75,True,1,0.032548,0.8204,1.0,4096,91,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.75,ibm_kingston,dcljp2sf4m3s73chqk6g,8,1,0.75,True,1,0.032548,0.8204,1.0,4096,77,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.9,ibm_fez,dcljp2pkg2os73env0j0,8,1,0.9,True,1,0.025048,0.7876,1.0,4096,120,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.9,ibm_fez,dcljp34f4m3s73chqk80,8,1,0.9,True,1,0.025048,0.7876,1.0,4096,106,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.9,ibm_fez,dcljp39kg2os73env0kg,8,1,0.9,True,1,0.025048,0.7876,1.0,4096,104,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.9,ibm_kingston,dcljp3cf4m3s73chqk90,8,1,0.9,True,1,0.025048,0.8204,1.0,4096,75,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.9,ibm_kingston,dcljp3m3bgfs73ds03o0,8,1,0.9,True,1,0.025048,0.8204,1.0,4096,93,True,infeasible,clique,clique
+test,Visibility test (new),grouped-8|P0.9,ibm_kingston,dcljp3hkg2os73env0l0,8,1,0.9,True,1,0.025048,0.8204,1.0,4096,86,True,infeasible,clique,clique
+test,Visibility test (swap),2BM2 P38+P75+P79|P0.5,ibm_fez,dcljp3u3bgfs73ds03p0,5,1,0.5,True,4,0.5722,0.9078,1.0,4096,2148,True,infeasible,infeasible,infeasible
+test,Visibility test (swap),2BM2 P38+P75+P79|P0.5,ibm_fez,dcljp3ss3rfc73bdrn70,5,1,0.5,True,4,0.5722,0.9078,1.0,4096,2221,True,infeasible,infeasible,infeasible
+test,Visibility test (swap),2BM2 P38+P75+P79|P1.1,ibm_fez,dcljp41kg2os73env0mg,5,1,1.1,False,0,0.0,0.9078,0.0,4096,0,False,clique,clique,clique
+test,Visibility test (swap),2BM2 P38+P75+P79|P1.1,ibm_fez,dcljp44s3rfc73bdrn80,5,1,1.1,False,0,0.0,0.9078,0.0,4096,0,False,clique,clique,clique
+test,Visibility test (swap),2BM2 P38+P75+P76+P79|P0.5,ibm_fez,dcljp49kg2os73env0n0,8,1,0.5,True,2,0.09619,0.8106,1.0,4096,252,True,infeasible,infeasible,infeasible
+test,Visibility test (swap),2BM2 P38+P75+P76+P79|P0.5,ibm_fez,dcljp4hkg2os73env0ng,8,1,0.5,True,2,0.09619,0.8106,1.0,4096,249,True,infeasible,infeasible,infeasible
+test,Visibility test (swap),2BM2 P38+P75+P76+P79|P1.1,ibm_fez,dcljp4ks3rfc73bdrn90,8,1,1.1,False,0,0.0,0.8106,0.0,4096,0,False,clique,clique,clique
+test,Visibility test (swap),2BM2 P38+P75+P76+P79|P1.1,ibm_fez,dcljp4pkg2os73env0p0,8,1,1.1,False,0,0.0,0.8106,0.0,4096,0,False,clique,clique,clique
+test,Visibility test (swap),2BM2 P75+P76+P79+P85|P0.5,ibm_fez,dcljp4ss3rfc73bdrna0,10,1,0.5,True,3,0.027597,0.6524,1.0,4096,50,True,infeasible,infeasible,clique
+test,Visibility test (swap),2BM2 P75+P76+P79+P85|P0.5,ibm_fez,dcljp563bgfs73ds03s0,10,1,0.5,True,3,0.027597,0.6524,1.0,4096,53,True,infeasible,clique,clique
+test,Visibility test (swap),2BM2 P75+P76+P79+P85|P1.1,ibm_fez,dcljp563bgfs73ds03t0,10,1,1.1,False,0,0.0,0.6524,0.0,4096,0,False,clique,clique,empty
+test,Visibility test (swap),2BM2 P75+P76+P79+P85|P1.1,ibm_fez,dcljp5cf4m3s73chqkeg,10,1,1.1,False,0,0.0,0.6524,0.0,4096,0,False,clique,clique,empty
+test,Visibility test (swap),1HSG P136+P147+P51|P0.5,ibm_kingston,dcljp5m3bgfs73ds03u0,5,1,0.5,False,0,0.0,0.916,0.0,4096,0,False,clique,infeasible,infeasible
+test,Visibility test (swap),1HSG P136+P147+P51|P0.5,ibm_kingston,dcljp5m3bgfs73ds03ug,5,1,0.5,False,0,0.0,0.916,0.0,4096,0,False,clique,infeasible,infeasible
+test,Visibility test (swap),1HSG P136+P147+P51|P1.1,ibm_kingston,dcljp5u3bgfs73ds0400,5,1,1.1,False,0,0.0,0.916,0.0,4096,0,False,clique,clique,clique
+test,Visibility test (swap),1HSG P136+P147+P51|P1.1,ibm_kingston,dcljp5pkg2os73env0s0,5,1,1.1,False,0,0.0,0.916,0.0,4096,0,False,clique,clique,clique
+test,Visibility test (swap),1HSG P136+P139+P147+P52|P0.5,ibm_kingston,dcljp61kg2os73env0tg,8,1,0.5,True,1,0.023512,0.8049,1.0,4096,53,True,infeasible,infeasible,infeasible
+test,Visibility test (swap),1HSG P136+P139+P147+P52|P0.5,ibm_kingston,dcljp69kg2os73env0u0,8,1,0.5,True,1,0.023512,0.8049,1.0,4096,55,True,infeasible,infeasible,infeasible
+test,Visibility test (swap),1HSG P136+P139+P147+P52|P1.1,ibm_kingston,dcljp6cf4m3s73chqkh0,8,1,1.1,False,0,0.0,0.8049,0.0,4096,0,False,clique,clique,empty
+test,Visibility test (swap),1HSG P136+P139+P147+P52|P1.1,ibm_kingston,dcljp6ks3rfc73bdrne0,8,1,1.1,False,0,0.0,0.8049,0.0,4096,0,False,clique,empty,empty
+test,Visibility test (swap),1HSG P136+P139+P51+P52|P0.5,ibm_kingston,dcljp6hkg2os73env0ug,10,1,0.5,False,0,0.0,0.6891,0.0,4096,0,False,clique,infeasible,clique
+test,Visibility test (swap),1HSG P136+P139+P51+P52|P0.5,ibm_kingston,dcljp6u3bgfs73ds0430,10,1,0.5,False,0,0.0,0.6891,0.0,4096,0,False,clique,infeasible,clique
+test,Visibility test (swap),1HSG P136+P139+P51+P52|P1.1,ibm_kingston,dcljp74f4m3s73chqkk0,10,1,1.1,False,0,0.0,0.6891,0.0,4096,0,False,clique,clique,empty
+test,Visibility test (swap),1HSG P136+P139+P51+P52|P1.1,ibm_kingston,dcljp74f4m3s73chqkkg,10,1,1.1,False,0,0.0,0.6891,0.0,4096,0,False,clique,clique,empty

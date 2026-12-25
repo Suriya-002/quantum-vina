@@ -1,0 +1,11 @@
+row,k,m,share
+Mode shows a too-small penalty,4782,6196,0.7717882504841833
+Mode flags a sufficient penalty,1156,4204,0.27497621313035203
+"  at k = floor(n/4), r = 0.75",692,998,0.6933867735470942
+  when the penalty dominates the local fields (share above 0.9),813,953,0.8530954879328436
+"Witness, 4 to 11 variables",3892,3892,1.0
+"Witness, 12 variables",436,440,0.990909090909091
+"Witness, 13 variables",440,462,0.9523809523809523
+"Witness, 14 variables",390,456,0.8552631578947368
+"Witness, 15 variables",397,501,0.7924151696606786
+"Witness, 16 variables",315,445,0.7078651685393258

@@ -1,0 +1,322 @@
+source,circuit,backend,n,predictor,verdict,p_show,runs,runs_infeasible,majority,majority_correct,all_runs_correct
+record,July 2bm2 monolithic p=1,ibm_marrakesh,11,noiseless,hides,,5,2,feasible,True,False
+record,July 2bm2 monolithic p=1,ibm_marrakesh,11,margin,cannot tell,,5,2,feasible,,
+record,July 2bm2 monolithic p=1,ibm_marrakesh,11,check,cannot tell,0.6255,5,2,feasible,,
+record,July 1hsg monolithic p=1,ibm_fez,11,noiseless,hides,,5,4,infeasible,False,False
+record,July 1hsg monolithic p=1,ibm_fez,11,margin,cannot tell,,5,4,infeasible,,
+record,July 1hsg monolithic p=1,ibm_fez,11,check,cannot tell,0.108,5,4,infeasible,,
+record,July 2bm2 subproblem P76 p=3,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,July 2bm2 subproblem P76 p=3,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,July 2bm2 subproblem P76 p=3,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,July 2bm2 subproblem P79 p=3,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,July 2bm2 subproblem P79 p=3,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,July 2bm2 subproblem P79 p=3,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,July 2bm2 subproblem P85 p=3,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,July 2bm2 subproblem P85 p=3,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,July 2bm2 subproblem P85 p=3,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,July 1hsg subproblem P139 p=3,ibm_fez,3,noiseless,hides,,5,0,feasible,True,True
+record,July 1hsg subproblem P139 p=3,ibm_fez,3,margin,cannot tell,,5,0,feasible,,
+record,July 1hsg subproblem P139 p=3,ibm_fez,3,check,hides,0.0,5,0,feasible,True,True
+record,July 1hsg subproblem P51 p=3,ibm_fez,3,noiseless,shows,,5,5,infeasible,True,True
+record,July 1hsg subproblem P51 p=3,ibm_fez,3,margin,shows,,5,5,infeasible,True,True
+record,July 1hsg subproblem P51 p=3,ibm_fez,3,check,shows,1.0,5,5,infeasible,True,True
+record,July 1hsg subproblem P52 p=3,ibm_fez,3,noiseless,shows,,5,5,infeasible,True,True
+record,July 1hsg subproblem P52 p=3,ibm_fez,3,margin,shows,,5,5,infeasible,True,True
+record,July 1hsg subproblem P52 p=3,ibm_fez,3,check,shows,1.0,5,5,infeasible,True,True
+record,corrected 2bm2 monolithic_p1,ibm_marrakesh,11,noiseless,hides,,5,1,feasible,True,False
+record,corrected 2bm2 monolithic_p1,ibm_marrakesh,11,margin,hides,,5,1,feasible,True,False
+record,corrected 2bm2 monolithic_p1,ibm_marrakesh,11,check,hides,0.0,5,1,feasible,True,False
+record,corrected 1hsg monolithic_p1,ibm_fez,11,noiseless,hides,,5,0,feasible,True,True
+record,corrected 1hsg monolithic_p1,ibm_fez,11,margin,hides,,5,0,feasible,True,True
+record,corrected 1hsg monolithic_p1,ibm_fez,11,check,hides,0.0,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P76,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P76,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P76,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P79,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P79,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P79,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P85,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P85,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,corrected 2bm2 sub_p3_P85,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P139,ibm_fez,3,noiseless,hides,,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P139,ibm_fez,3,margin,hides,,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P139,ibm_fez,3,check,hides,0.0,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P51,ibm_fez,3,noiseless,hides,,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P51,ibm_fez,3,margin,hides,,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P51,ibm_fez,3,check,hides,0.0,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P52,ibm_fez,3,noiseless,hides,,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P52,ibm_fez,3,margin,hides,,5,0,feasible,True,True
+record,corrected 1hsg sub_p3_P52,ibm_fez,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P76 P=0.5 p=1,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,sweep P76 P=0.5 p=1,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,sweep P76 P=0.5 p=1,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,sweep P76 P=0.5 p=2,ibm_marrakesh,3,noiseless,hides,,5,5,infeasible,False,False
+record,sweep P76 P=0.5 p=2,ibm_marrakesh,3,margin,cannot tell,,5,5,infeasible,,
+record,sweep P76 P=0.5 p=2,ibm_marrakesh,3,check,cannot tell,0.4565,5,5,infeasible,,
+record,sweep P76 P=0.5 p=3,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,sweep P76 P=0.5 p=3,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,sweep P76 P=0.5 p=3,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,sweep P76 P=1.1 p=1,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P76 P=1.1 p=1,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P76 P=1.1 p=1,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P76 P=1.1 p=2,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P76 P=1.1 p=2,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P76 P=1.1 p=2,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P76 P=1.1 p=3,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P76 P=1.1 p=3,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P76 P=1.1 p=3,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P79 P=0.5 p=1,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,sweep P79 P=0.5 p=1,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,sweep P79 P=0.5 p=1,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,sweep P79 P=0.5 p=2,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,sweep P79 P=0.5 p=2,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,sweep P79 P=0.5 p=2,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,sweep P79 P=0.5 p=3,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,sweep P79 P=0.5 p=3,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,sweep P79 P=0.5 p=3,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,sweep P79 P=1.1 p=1,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P79 P=1.1 p=1,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P79 P=1.1 p=1,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P79 P=1.1 p=2,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P79 P=1.1 p=2,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P79 P=1.1 p=2,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P79 P=1.1 p=3,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P79 P=1.1 p=3,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P79 P=1.1 p=3,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P85 P=0.5 p=1,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,sweep P85 P=0.5 p=1,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,sweep P85 P=0.5 p=1,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,sweep P85 P=0.5 p=2,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,sweep P85 P=0.5 p=2,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,sweep P85 P=0.5 p=2,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,sweep P85 P=0.5 p=3,ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,sweep P85 P=0.5 p=3,ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,sweep P85 P=0.5 p=3,ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,sweep P85 P=1.1 p=1,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P85 P=1.1 p=1,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P85 P=1.1 p=1,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P85 P=1.1 p=2,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P85 P=1.1 p=2,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P85 P=1.1 p=2,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,sweep P85 P=1.1 p=3,ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,sweep P85 P=1.1 p=3,ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,sweep P85 P=1.1 p=3,ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,3,noiseless,shows,,5,5,infeasible,True,True
+record,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,3,margin,shows,,5,5,infeasible,True,True
+record,size 2bm2 P79 P=0.5 [sweep + size test],ibm_marrakesh,3,check,shows,1.0,5,5,infeasible,True,True
+record,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,3,noiseless,hides,,5,0,feasible,True,True
+record,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,3,margin,hides,,5,0,feasible,True,True
+record,size 2bm2 P79 P=1.1 [sweep + size test],ibm_marrakesh,3,check,hides,0.0,5,0,feasible,True,True
+record,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,4,noiseless,shows,,5,5,infeasible,True,True
+record,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,4,margin,shows,,5,5,infeasible,True,True
+record,size 2bm2 P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,4,check,shows,1.0,5,5,infeasible,True,True
+record,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,4,noiseless,hides,,5,0,feasible,True,True
+record,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,4,margin,hides,,5,0,feasible,True,True
+record,size 2bm2 P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,4,check,hides,0.0,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,5,noiseless,shows,,5,5,infeasible,True,True
+record,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,5,margin,shows,,5,5,infeasible,True,True
+record,size 2bm2 P38+P75+P79 P=0.5 [sweep + size test],ibm_marrakesh,5,check,shows,1.0,5,5,infeasible,True,True
+record,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,5,noiseless,hides,,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,5,margin,hides,,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P79 P=1.1 [sweep + size test],ibm_marrakesh,5,check,hides,0.0,5,0,feasible,True,True
+record,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,7,noiseless,shows,,5,5,infeasible,True,True
+record,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,7,margin,shows,,5,5,infeasible,True,True
+record,size 2bm2 P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,7,check,shows,1.0,5,5,infeasible,True,True
+record,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,7,noiseless,hides,,5,0,feasible,True,True
+record,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,7,margin,hides,,5,0,feasible,True,True
+record,size 2bm2 P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,7,check,hides,0.0,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,8,noiseless,shows,,5,5,infeasible,True,True
+record,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,8,margin,shows,,5,5,infeasible,True,True
+record,size 2bm2 P38+P75+P76+P79 P=0.5 [sweep + size test],ibm_marrakesh,8,check,shows,1.0,5,5,infeasible,True,True
+record,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,8,noiseless,hides,,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,8,margin,hides,,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P76+P79 P=1.1 [sweep + size test],ibm_marrakesh,8,check,hides,0.0,5,0,feasible,True,True
+record,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,10,noiseless,hides,,5,0,feasible,True,True
+record,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,10,margin,cannot tell,,5,0,feasible,,
+record,size 2bm2 P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,10,check,cannot tell,0.389,5,0,feasible,,
+record,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,10,noiseless,hides,,5,0,feasible,True,True
+record,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,10,margin,hides,,5,0,feasible,True,True
+record,size 2bm2 P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,10,check,hides,0.0,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,11,noiseless,hides,,3,3,infeasible,False,False
+record,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,11,margin,cannot tell,,3,3,infeasible,,
+record,size 2bm2 P38+P75+P76+P79+P85 P=0.5 [sweep + size test],ibm_marrakesh,11,check,cannot tell,0.1935,3,3,infeasible,,
+record,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,11,noiseless,hides,,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,11,margin,hides,,5,0,feasible,True,True
+record,size 2bm2 P38+P75+P76+P79+P85 P=1.1 [sweep + size test],ibm_marrakesh,11,check,hides,0.0,5,0,feasible,True,True
+record,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,3,noiseless,shows,,5,5,infeasible,True,True
+record,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,3,margin,shows,,5,5,infeasible,True,True
+record,size 1hsg P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,3,check,shows,1.0,5,5,infeasible,True,True
+record,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,3,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,3,margin,hides,,5,0,feasible,True,True
+record,size 1hsg P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,3,check,hides,0.0,5,0,feasible,True,True
+record,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,6,noiseless,shows,,5,5,infeasible,True,True
+record,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,6,margin,shows,,5,5,infeasible,True,True
+record,size 1hsg P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,6,check,shows,1.0,5,5,infeasible,True,True
+record,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,6,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,6,margin,hides,,5,0,feasible,True,True
+record,size 1hsg P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,6,check,hides,0.0,5,0,feasible,True,True
+record,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,5,noiseless,shows,,5,5,infeasible,True,True
+record,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,5,margin,cannot tell,,5,5,infeasible,,
+record,size 1hsg P136+P147+P51 P=0.5 [1HSG size test (cal. 1)],ibm_fez,5,check,shows,0.9985,5,5,infeasible,True,True
+record,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,5,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,5,margin,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P147+P51 P=1.1 [1HSG size test (cal. 1)],ibm_fez,5,check,hides,0.0,5,0,feasible,True,True
+record,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,7,noiseless,shows,,5,5,infeasible,True,True
+record,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,7,margin,shows,,5,5,infeasible,True,True
+record,size 1hsg P136+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,7,check,shows,1.0,5,5,infeasible,True,True
+record,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,7,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,7,margin,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P51+P52 P=1.1 [1HSG size test (cal. 1)],ibm_fez,7,check,hides,0.0,5,0,feasible,True,True
+record,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,9,noiseless,hides,,3,1,feasible,True,False
+record,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,9,margin,cannot tell,,3,1,feasible,,
+record,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 1)],ibm_fez,9,check,cannot tell,0.1045,3,1,feasible,,
+record,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,9,noiseless,hides,,2,2,infeasible,False,False
+record,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,9,margin,cannot tell,,2,2,infeasible,,
+record,size 1hsg P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,9,check,cannot tell,0.1115,2,2,infeasible,,
+record,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,9,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,9,margin,hides,,5,0,feasible,True,True
+record,size 1hsg P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,9,check,hides,0.0,5,0,feasible,True,True
+record,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,8,noiseless,shows,,5,5,infeasible,True,True
+record,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,8,margin,cannot tell,,5,5,infeasible,,
+record,size 1hsg P136+P139+P147+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,8,check,shows,0.9835,5,5,infeasible,True,True
+record,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,8,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,8,margin,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P139+P147+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,8,check,hides,0.0,5,0,feasible,True,True
+record,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,10,noiseless,hides,,4,3,infeasible,False,False
+record,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,10,margin,cannot tell,,4,3,infeasible,,
+record,size 1hsg P136+P139+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,10,check,cannot tell,0.2115,4,3,infeasible,,
+record,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,10,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,10,margin,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P139+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,10,check,hides,0.0,5,0,feasible,True,True
+record,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,11,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,11,margin,cannot tell,,5,0,feasible,,
+record,size 1hsg P136+P139+P147+P51+P52 P=0.5 [1HSG size test (cal. 2)],ibm_fez,11,check,cannot tell,0.078,5,0,feasible,,
+record,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,11,noiseless,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,11,margin,hides,,5,0,feasible,True,True
+record,size 1hsg P136+P139+P147+P51+P52 P=1.1 [1HSG size test (cal. 2)],ibm_fez,11,check,hides,0.0,5,0,feasible,True,True
+test,grouped-6|P0.5,ibm_fez,6,noiseless,shows,,3,3,infeasible,True,True
+test,grouped-6|P0.5,ibm_fez,6,margin,shows,,3,3,infeasible,True,True
+test,grouped-6|P0.5,ibm_fez,6,check,shows,1.0,3,3,infeasible,True,True
+test,grouped-6|P0.5,ibm_kingston,6,noiseless,shows,,3,3,infeasible,True,True
+test,grouped-6|P0.5,ibm_kingston,6,margin,shows,,3,3,infeasible,True,True
+test,grouped-6|P0.5,ibm_kingston,6,check,shows,1.0,3,3,infeasible,True,True
+test,grouped-6|P0.75,ibm_fez,6,noiseless,hides,,3,0,feasible,True,True
+test,grouped-6|P0.75,ibm_fez,6,margin,hides,,3,0,feasible,True,True
+test,grouped-6|P0.75,ibm_fez,6,check,hides,0.0,3,0,feasible,True,True
+test,grouped-6|P0.75,ibm_kingston,6,noiseless,hides,,3,0,feasible,True,True
+test,grouped-6|P0.75,ibm_kingston,6,margin,hides,,3,0,feasible,True,True
+test,grouped-6|P0.75,ibm_kingston,6,check,hides,0.0,3,0,feasible,True,True
+test,grouped-6|P0.9,ibm_fez,6,noiseless,hides,,3,0,feasible,True,True
+test,grouped-6|P0.9,ibm_fez,6,margin,hides,,3,0,feasible,True,True
+test,grouped-6|P0.9,ibm_fez,6,check,hides,0.0,3,0,feasible,True,True
+test,grouped-6|P0.9,ibm_kingston,6,noiseless,hides,,3,0,feasible,True,True
+test,grouped-6|P0.9,ibm_kingston,6,margin,hides,,3,0,feasible,True,True
+test,grouped-6|P0.9,ibm_kingston,6,check,hides,0.0,3,0,feasible,True,True
+test,random-6|P0.5,ibm_fez,6,noiseless,shows,,3,3,infeasible,True,True
+test,random-6|P0.5,ibm_fez,6,margin,shows,,3,3,infeasible,True,True
+test,random-6|P0.5,ibm_fez,6,check,shows,1.0,3,3,infeasible,True,True
+test,random-6|P0.5,ibm_kingston,6,noiseless,shows,,3,3,infeasible,True,True
+test,random-6|P0.5,ibm_kingston,6,margin,shows,,3,3,infeasible,True,True
+test,random-6|P0.5,ibm_kingston,6,check,shows,1.0,3,3,infeasible,True,True
+test,random-6|P0.75,ibm_fez,6,noiseless,hides,,3,0,feasible,True,True
+test,random-6|P0.75,ibm_fez,6,margin,hides,,3,0,feasible,True,True
+test,random-6|P0.75,ibm_fez,6,check,hides,0.0,3,0,feasible,True,True
+test,random-6|P0.75,ibm_kingston,6,noiseless,hides,,3,0,feasible,True,True
+test,random-6|P0.75,ibm_kingston,6,margin,hides,,3,0,feasible,True,True
+test,random-6|P0.75,ibm_kingston,6,check,hides,0.0,3,0,feasible,True,True
+test,random-6|P0.9,ibm_fez,6,noiseless,hides,,3,0,feasible,True,True
+test,random-6|P0.9,ibm_fez,6,margin,hides,,3,0,feasible,True,True
+test,random-6|P0.9,ibm_fez,6,check,hides,0.0,3,0,feasible,True,True
+test,random-6|P0.9,ibm_kingston,6,noiseless,hides,,3,0,feasible,True,True
+test,random-6|P0.9,ibm_kingston,6,margin,hides,,3,0,feasible,True,True
+test,random-6|P0.9,ibm_kingston,6,check,hides,0.0,3,0,feasible,True,True
+test,random-7|P0.5,ibm_fez,7,noiseless,shows,,3,3,infeasible,True,True
+test,random-7|P0.5,ibm_fez,7,margin,shows,,3,3,infeasible,True,True
+test,random-7|P0.5,ibm_fez,7,check,shows,1.0,3,3,infeasible,True,True
+test,random-7|P0.5,ibm_kingston,7,noiseless,shows,,3,3,infeasible,True,True
+test,random-7|P0.5,ibm_kingston,7,margin,shows,,3,3,infeasible,True,True
+test,random-7|P0.5,ibm_kingston,7,check,shows,1.0,3,3,infeasible,True,True
+test,random-7|P0.75,ibm_fez,7,noiseless,hides,,3,0,feasible,True,True
+test,random-7|P0.75,ibm_fez,7,margin,hides,,3,0,feasible,True,True
+test,random-7|P0.75,ibm_fez,7,check,hides,0.0,3,0,feasible,True,True
+test,random-7|P0.75,ibm_kingston,7,noiseless,hides,,3,0,feasible,True,True
+test,random-7|P0.75,ibm_kingston,7,margin,hides,,3,0,feasible,True,True
+test,random-7|P0.75,ibm_kingston,7,check,hides,0.0,3,0,feasible,True,True
+test,random-7|P0.9,ibm_fez,7,noiseless,hides,,3,0,feasible,True,True
+test,random-7|P0.9,ibm_fez,7,margin,hides,,3,0,feasible,True,True
+test,random-7|P0.9,ibm_fez,7,check,hides,0.0,3,0,feasible,True,True
+test,random-7|P0.9,ibm_kingston,7,noiseless,hides,,3,0,feasible,True,True
+test,random-7|P0.9,ibm_kingston,7,margin,hides,,3,0,feasible,True,True
+test,random-7|P0.9,ibm_kingston,7,check,hides,0.0,3,0,feasible,True,True
+test,grouped-7|P0.5,ibm_fez,7,noiseless,shows,,3,3,infeasible,True,True
+test,grouped-7|P0.5,ibm_fez,7,margin,shows,,3,3,infeasible,True,True
+test,grouped-7|P0.5,ibm_fez,7,check,shows,1.0,3,3,infeasible,True,True
+test,grouped-7|P0.5,ibm_kingston,7,noiseless,shows,,3,3,infeasible,True,True
+test,grouped-7|P0.5,ibm_kingston,7,margin,shows,,3,3,infeasible,True,True
+test,grouped-7|P0.5,ibm_kingston,7,check,shows,1.0,3,3,infeasible,True,True
+test,grouped-7|P0.75,ibm_fez,7,noiseless,hides,,3,0,feasible,True,True
+test,grouped-7|P0.75,ibm_fez,7,margin,hides,,3,0,feasible,True,True
+test,grouped-7|P0.75,ibm_fez,7,check,hides,0.0,3,0,feasible,True,True
+test,grouped-7|P0.75,ibm_kingston,7,noiseless,hides,,3,0,feasible,True,True
+test,grouped-7|P0.75,ibm_kingston,7,margin,hides,,3,0,feasible,True,True
+test,grouped-7|P0.75,ibm_kingston,7,check,hides,0.0,3,0,feasible,True,True
+test,grouped-7|P0.9,ibm_fez,7,noiseless,hides,,3,0,feasible,True,True
+test,grouped-7|P0.9,ibm_fez,7,margin,hides,,3,0,feasible,True,True
+test,grouped-7|P0.9,ibm_fez,7,check,hides,0.0,3,0,feasible,True,True
+test,grouped-7|P0.9,ibm_kingston,7,noiseless,hides,,3,0,feasible,True,True
+test,grouped-7|P0.9,ibm_kingston,7,margin,hides,,3,0,feasible,True,True
+test,grouped-7|P0.9,ibm_kingston,7,check,hides,0.0,3,0,feasible,True,True
+test,grouped-8|P0.5,ibm_fez,8,noiseless,shows,,3,3,infeasible,True,True
+test,grouped-8|P0.5,ibm_fez,8,margin,cannot tell,,3,3,infeasible,,
+test,grouped-8|P0.5,ibm_fez,8,check,shows,1.0,3,3,infeasible,True,True
+test,grouped-8|P0.5,ibm_kingston,8,noiseless,shows,,3,3,infeasible,True,True
+test,grouped-8|P0.5,ibm_kingston,8,margin,cannot tell,,3,3,infeasible,,
+test,grouped-8|P0.5,ibm_kingston,8,check,shows,1.0,3,3,infeasible,True,True
+test,grouped-8|P0.75,ibm_fez,8,noiseless,hides,,3,0,feasible,True,True
+test,grouped-8|P0.75,ibm_fez,8,margin,cannot tell,,3,0,feasible,,
+test,grouped-8|P0.75,ibm_fez,8,check,hides,0.0005,3,0,feasible,True,True
+test,grouped-8|P0.75,ibm_kingston,8,noiseless,hides,,3,0,feasible,True,True
+test,grouped-8|P0.75,ibm_kingston,8,margin,cannot tell,,3,0,feasible,,
+test,grouped-8|P0.75,ibm_kingston,8,check,hides,0.0,3,0,feasible,True,True
+test,grouped-8|P0.9,ibm_fez,8,noiseless,hides,,3,0,feasible,True,True
+test,grouped-8|P0.9,ibm_fez,8,margin,hides,,3,0,feasible,True,True
+test,grouped-8|P0.9,ibm_fez,8,check,hides,0.0,3,0,feasible,True,True
+test,grouped-8|P0.9,ibm_kingston,8,noiseless,hides,,3,0,feasible,True,True
+test,grouped-8|P0.9,ibm_kingston,8,margin,hides,,3,0,feasible,True,True
+test,grouped-8|P0.9,ibm_kingston,8,check,hides,0.0,3,0,feasible,True,True
+test,2BM2 P38+P75+P79|P0.5,ibm_fez,5,noiseless,shows,,2,2,infeasible,True,True
+test,2BM2 P38+P75+P79|P0.5,ibm_fez,5,margin,shows,,2,2,infeasible,True,True
+test,2BM2 P38+P75+P79|P0.5,ibm_fez,5,check,shows,1.0,2,2,infeasible,True,True
+test,2BM2 P38+P75+P79|P1.1,ibm_fez,5,noiseless,hides,,2,0,feasible,True,True
+test,2BM2 P38+P75+P79|P1.1,ibm_fez,5,margin,hides,,2,0,feasible,True,True
+test,2BM2 P38+P75+P79|P1.1,ibm_fez,5,check,hides,0.0,2,0,feasible,True,True
+test,2BM2 P38+P75+P76+P79|P0.5,ibm_fez,8,noiseless,shows,,2,2,infeasible,True,True
+test,2BM2 P38+P75+P76+P79|P0.5,ibm_fez,8,margin,shows,,2,2,infeasible,True,True
+test,2BM2 P38+P75+P76+P79|P0.5,ibm_fez,8,check,shows,1.0,2,2,infeasible,True,True
+test,2BM2 P38+P75+P76+P79|P1.1,ibm_fez,8,noiseless,hides,,2,0,feasible,True,True
+test,2BM2 P38+P75+P76+P79|P1.1,ibm_fez,8,margin,hides,,2,0,feasible,True,True
+test,2BM2 P38+P75+P76+P79|P1.1,ibm_fez,8,check,hides,0.0,2,0,feasible,True,True
+test,2BM2 P75+P76+P79+P85|P0.5,ibm_fez,10,noiseless,hides,,2,1,,,False
+test,2BM2 P75+P76+P79+P85|P0.5,ibm_fez,10,margin,cannot tell,,2,1,,,
+test,2BM2 P75+P76+P79+P85|P0.5,ibm_fez,10,check,cannot tell,0.3645,2,1,,,
+test,2BM2 P75+P76+P79+P85|P1.1,ibm_fez,10,noiseless,hides,,2,0,feasible,True,True
+test,2BM2 P75+P76+P79+P85|P1.1,ibm_fez,10,margin,hides,,2,0,feasible,True,True
+test,2BM2 P75+P76+P79+P85|P1.1,ibm_fez,10,check,hides,0.0,2,0,feasible,True,True
+test,1HSG P136+P147+P51|P0.5,ibm_kingston,5,noiseless,shows,,2,2,infeasible,True,True
+test,1HSG P136+P147+P51|P0.5,ibm_kingston,5,margin,cannot tell,,2,2,infeasible,,
+test,1HSG P136+P147+P51|P0.5,ibm_kingston,5,check,shows,0.9965,2,2,infeasible,True,True
+test,1HSG P136+P147+P51|P1.1,ibm_kingston,5,noiseless,hides,,2,0,feasible,True,True
+test,1HSG P136+P147+P51|P1.1,ibm_kingston,5,margin,hides,,2,0,feasible,True,True
+test,1HSG P136+P147+P51|P1.1,ibm_kingston,5,check,hides,0.0,2,0,feasible,True,True
+test,1HSG P136+P139+P147+P52|P0.5,ibm_kingston,8,noiseless,shows,,2,2,infeasible,True,True
+test,1HSG P136+P139+P147+P52|P0.5,ibm_kingston,8,margin,cannot tell,,2,2,infeasible,,
+test,1HSG P136+P139+P147+P52|P0.5,ibm_kingston,8,check,shows,0.9785,2,2,infeasible,True,True
+test,1HSG P136+P139+P147+P52|P1.1,ibm_kingston,8,noiseless,hides,,2,0,feasible,True,True
+test,1HSG P136+P139+P147+P52|P1.1,ibm_kingston,8,margin,hides,,2,0,feasible,True,True
+test,1HSG P136+P139+P147+P52|P1.1,ibm_kingston,8,check,hides,0.0,2,0,feasible,True,True
+test,1HSG P136+P139+P51+P52|P0.5,ibm_kingston,10,noiseless,hides,,2,2,infeasible,False,False
+test,1HSG P136+P139+P51+P52|P0.5,ibm_kingston,10,margin,cannot tell,,2,2,infeasible,,
+test,1HSG P136+P139+P51+P52|P0.5,ibm_kingston,10,check,cannot tell,0.193,2,2,infeasible,,
+test,1HSG P136+P139+P51+P52|P1.1,ibm_kingston,10,noiseless,hides,,2,0,feasible,True,True
+test,1HSG P136+P139+P51+P52|P1.1,ibm_kingston,10,margin,hides,,2,0,feasible,True,True
+test,1HSG P136+P139+P51+P52|P1.1,ibm_kingston,10,check,hides,0.0,2,0,feasible,True,True
