@@ -1,0 +1,1257 @@
+{
+ "created_utc": "2026-12-24T22:34:00+00:00",
+ "purpose": "Third hardware test: does the cost witness appear in IBM Heron hardware samples on paths larger than those of the December test, where uniformly random strings essentially never land below the best feasible cost?",
+ "hardware": {
+  "backends": [
+   "ibm_fez",
+   "ibm_kingston"
+  ],
+  "runs_per_device": 1,
+  "total_jobs": 12,
+  "shots": 16384,
+  "seconds_budgeted_per_job": 16
+ },
+ "design": {
+  "seed": 20261228,
+  "shots": 16384,
+  "family": "path",
+  "per_cell": 2,
+  "max_jobs": 16,
+  "alpha_uniform": 0.001,
+  "max_uniform_detection": 0.5,
+  "go_rule": "A cell (size n, ratio r) of the map passes when the median over its draws of the predicted chance of at least one witness shot in 16,384 shots is at least 0.9, with q = F p(L) + (1 - F) u, F = 0.67 (1 - 0.0024)^(2(n - 1)) (1 - 0.0107)^n, p(L) the map's sampled estimate and u the upper end of its uniform bracket. Cells that repeat the December test (r = 0.5 at 14 to 22 nodes) are left out. In each passing cell, draws are taken in order and the first 2 with an infeasible ground state, a predicted chance of at least 0.9 of their own and a uniform-sampling detection chance below 0.5 are kept; a cell with fewer such draws is dropped. At most 16 jobs (2 graphs per cell, 2 devices); if more cells pass, the largest sizes go first, then the lower ratio. The rule uses the simulated map only, never hardware output.",
+  "go_cells": [
+   {
+    "n": 20,
+    "r": 0.25,
+    "draws": 20,
+    "median_p_detect": 1.0,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 20,
+    "r": 0.5,
+    "draws": 20,
+    "median_p_detect": 1.0,
+    "passes": false,
+    "december": true
+   },
+   {
+    "n": 20,
+    "r": 0.75,
+    "draws": 20,
+    "median_p_detect": 0.9999850915533111,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 30,
+    "r": 0.25,
+    "draws": 20,
+    "median_p_detect": 1.0,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 30,
+    "r": 0.5,
+    "draws": 20,
+    "median_p_detect": 1.0,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 30,
+    "r": 0.75,
+    "draws": 20,
+    "median_p_detect": 0.3664470725167817,
+    "passes": false,
+    "december": false
+   },
+   {
+    "n": 40,
+    "r": 0.25,
+    "draws": 20,
+    "median_p_detect": 1.0,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 40,
+    "r": 0.5,
+    "draws": 20,
+    "median_p_detect": 0.9999999999968663,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 40,
+    "r": 0.75,
+    "draws": 20,
+    "median_p_detect": 0.034888492514746294,
+    "passes": false,
+    "december": false
+   },
+   {
+    "n": 60,
+    "r": 0.25,
+    "draws": 20,
+    "median_p_detect": 1.0,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 60,
+    "r": 0.5,
+    "draws": 20,
+    "median_p_detect": 0.663150612864023,
+    "passes": false,
+    "december": false
+   },
+   {
+    "n": 60,
+    "r": 0.75,
+    "draws": 20,
+    "median_p_detect": 0.0,
+    "passes": false,
+    "december": false
+   },
+   {
+    "n": 80,
+    "r": 0.25,
+    "draws": 20,
+    "median_p_detect": 1.0,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 80,
+    "r": 0.5,
+    "draws": 20,
+    "median_p_detect": 0.09801017126880024,
+    "passes": false,
+    "december": false
+   },
+   {
+    "n": 80,
+    "r": 0.75,
+    "draws": 20,
+    "median_p_detect": 0.0,
+    "passes": false,
+    "december": false
+   },
+   {
+    "n": 100,
+    "r": 0.25,
+    "draws": 20,
+    "median_p_detect": 1.0,
+    "passes": true,
+    "december": false
+   },
+   {
+    "n": 100,
+    "r": 0.5,
+    "draws": 20,
+    "median_p_detect": 0.01729015757752511,
+    "passes": false,
+    "december": false
+   },
+   {
+    "n": 100,
+    "r": 0.75,
+    "draws": 20,
+    "median_p_detect": 0.0,
+    "passes": false,
+    "december": false
+   }
+  ],
+  "map_file": "data/path_scale.csv",
+  "map_sha256_with_lf_line_ends": "5fab5496972aad77472b548d523bfda2edb789b20f2d42c9d617cb01d1275f35",
+  "map_script": "scripts/path_scale.py (20 draws per size and ratio, 10^6 exact samples per case)",
+  "pool": "relative node weights of the two executed docking graphs (2BM2 job d95ti2otcv6s73dj4f7g, 1HSG job d96imekqp3as739qlehg), 22 values, drawn with replacement",
+  "angles": "grid rule of the paper (first minimum of the closed-form depth-one expected cost on a 32 x 32 grid)",
+  "why_paths": "A path fits the heavy-hex lattice of the Heron processors without swap gates at any length, and on a path C* follows from dynamic programming and the depth-one output is exactly a bond-2 tensor chain, so the witness and its prediction stay exact where enumeration is impossible.",
+  "depends_on": {
+   "file": "scripts/witness_test.py",
+   "version": "1.1",
+   "sha256_with_lf_line_ends": "13332dba2e5fd48b7d4a70833df9504f7a380f499820292c8d0b942c09cf3952"
+  }
+ },
+ "rule": {
+  "unit": "one job: one graph on one device, 16,384 shots, SamplerV2 defaults (no dynamical decoupling, no twirling), circuit transpiled at submission with optimization level 3 and seed_transpiler 2026; the circuit is that of witness_test.qaoa_circuit with the plan's conflict order, which applies the cost layer as two layers of commuting RZZ gates, first the conflicts (0,1), (2,3), ... and then (1,2), (3,4), ..., so that the circuit depth does not grow with n (the December test applied them one conflict after another)",
+  "witness": "a shot is a witness when the cost of its string, C(x) = -sum_i w_i x_i + P sum_i x_i x_{i+1} with the plan's weights and penalty, lies below the plan's best feasible cost C* (relative tolerance 1e-9)",
+  "primary_A": "detection: at least one of the run's shots is a witness",
+  "primary_B": "beats uniform: the run's number of witness shots K is at least k*, the smallest count that 16,384 uniformly random strings reach with probability at most 0.001, computed with the upper end of the exact bracket of the uniform probability (uniform_kstar in the plan)",
+  "test_1": "Against uniform sampling, detection: the number of runs with A is compared with the number expected if every shot were a uniformly random string (per-run probability uniform_p_detect, from the upper end of the bracket); one-sided Poisson-binomial p-value; the hardware beats uniform sampling at p <= 0.001.",
+  "test_2": "Against uniform sampling, per run: under uniform sampling each run meets B with probability at most 0.001, so the number of runs with B is compared with a binomial(runs, 0.001); one-sided p-value; reported with the count of runs meeting B.",
+  "calibration": "Secondary: the pre-run check's per-run probabilities of A and B from the calibration in force (F = (1 - e_cz)^n_cz (1 - e_ro)^n with the transpiled CZ count; q = F p(L) + (1 - F) u), and the same with F scaled by 0.67, written to scale_test_predictions.json and pushed before any job runs; the prediction agrees when the observed count lies in the central 95% interval of its Poisson-binomial distribution. Also reported: K against 16,384 q per run, and their ratio.",
+  "order_and_quota": "Jobs run in plan order (largest graphs first; for each graph the first device, then the second). If IBM reports less QPU time left than 16 s per remaining job, only the leading jobs that fit are submitted, and the rest later, with no change to graphs, angles, C*, rules or the predictions file written before the first job. Every analysis counts complete runs only and states how many ran.",
+  "exclusions": "A job that IBM reports as failed or cancelled is resubmitted once, in its place in the order; no finished run is ever dropped or repeated. Every result is reported whatever it shows."
+ },
+ "graphs": [
+  {
+   "id": "path40-d0-r0.5",
+   "n": 40,
+   "draw": 0,
+   "family": "path",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     38,
+     39
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     31,
+     32
+    ],
+    [
+     33,
+     34
+    ],
+    [
+     35,
+     36
+    ],
+    [
+     37,
+     38
+    ]
+   ],
+   "weights": [
+    0.6105108033067821,
+    0.8176206950415917,
+    0.9350851610570823,
+    0.6383314060920916,
+    0.9817620439512926,
+    0.9350851610570823,
+    0.9350851610570823,
+    0.9227203563934254,
+    0.530395762168669,
+    0.9528867400294212,
+    0.6105108033067821,
+    0.9273571307380887,
+    0.9802432192944867,
+    0.9802432192944867,
+    0.9459042193820457,
+    1.0,
+    0.9802432192944867,
+    0.2583590098476993,
+    0.530395762168669,
+    1.0,
+    0.9273571307380887,
+    0.2982998943750439,
+    0.5987840790391894,
+    0.4868628514563436,
+    0.9459042193820457,
+    0.9817620439512926,
+    0.9559262365221263,
+    0.5714292752807058,
+    0.9802432192944867,
+    0.5379949244220308,
+    0.5379949244220308,
+    0.2583590098476993,
+    0.9273571307380887,
+    0.9459042193820457,
+    0.9273571307380887,
+    1.0,
+    0.530395762168669,
+    0.5714292752807058,
+    0.6383314060920916,
+    0.9227203476587159
+   ],
+   "r": 0.5,
+   "P": 0.5,
+   "load": 1.2573687874415336,
+   "gamma": 1.9254922715550347,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -14.450313702963552,
+   "best_feasible_cost": -16.426399806706808,
+   "best_feasible_string": "1010101001010101010101010101010101010101",
+   "ground_state": "1010101101010101010101011010101010110101",
+   "ground_state_cost": -17.56991037974834,
+   "noiseless_pL": 0.006806,
+   "noiseless_pL_samples": 1000000,
+   "uniform_reach_hi": 2.675424184417352e-07,
+   "uniform_reach_lo": 2.6432553568156436e-07,
+   "uniform_p_detect": 0.00437382242612494,
+   "uniform_kstar": 2,
+   "uniform_p_kstar": 9.578553513837018e-06,
+   "design_prediction": {
+    "F_scaled": 0.3612414047971065,
+    "p_detect_scaled": 1.0
+   }
+  },
+  {
+   "id": "path40-d1-r0.5",
+   "n": 40,
+   "draw": 1,
+   "family": "path",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     32,
+     33
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     38,
+     39
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     31,
+     32
+    ],
+    [
+     33,
+     34
+    ],
+    [
+     35,
+     36
+    ],
+    [
+     37,
+     38
+    ]
+   ],
+   "weights": [
+    0.9459042193820457,
+    0.9459042193820457,
+    0.9459042193820457,
+    0.6105108033067821,
+    0.4868628514563436,
+    0.4868628514563436,
+    0.5379949244220308,
+    0.9227203476587159,
+    0.8176206950415917,
+    0.9459042193820457,
+    0.8176206950415917,
+    0.9741636259999217,
+    0.9459042193820457,
+    0.9227203563934254,
+    0.9817620439512926,
+    0.2982998943750439,
+    0.9817620439512926,
+    0.5379949244220308,
+    0.2982998943750439,
+    0.5987840790391894,
+    0.9459042193820457,
+    0.9227203563934254,
+    0.4868628514563436,
+    0.9802432192944867,
+    0.6383314060920916,
+    0.9802432192944867,
+    0.9802432192944867,
+    0.6105108033067821,
+    0.9741636259999217,
+    0.4868628514563436,
+    0.9227203563934254,
+    0.9227203476587159,
+    0.5379949244220308,
+    0.9273571307380887,
+    0.9528867400294212,
+    1.0,
+    0.9227203476587159,
+    0.8176206950415917,
+    0.9741636259999217,
+    0.2982998943750439
+   ],
+   "r": 0.5,
+   "P": 0.5,
+   "load": 1.2465611309026092,
+   "gamma": 1.9254922715550347,
+   "beta": -0.4560376432630344,
+   "expected_cost_closed_form": -14.52225156189553,
+   "best_feasible_cost": -16.2279764065353,
+   "best_feasible_string": "0101010101010100101010010101010101010101",
+   "ground_state": "0101101011010110101101010101101010101011",
+   "ground_state_cost": -17.49289815633529,
+   "noiseless_pL": 0.014262,
+   "noiseless_pL_samples": 1000000,
+   "uniform_reach_hi": 1.014403096633032e-06,
+   "uniform_reach_lo": 1.0004960131482221e-06,
+   "uniform_p_detect": 0.016482638723067877,
+   "uniform_kstar": 2,
+   "uniform_p_kstar": 0.00013658293778884552,
+   "design_prediction": {
+    "F_scaled": 0.3612414047971065,
+    "p_detect_scaled": 1.0
+   }
+  },
+  {
+   "id": "path30-d0-r0.5",
+   "n": 30,
+   "draw": 0,
+   "family": "path",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     27,
+     28
+    ]
+   ],
+   "weights": [
+    0.9459042193820457,
+    0.5987840790391894,
+    0.9559262365221263,
+    0.9273571307380887,
+    0.9227203476587159,
+    0.9741636259999217,
+    0.9528867400294212,
+    0.2583590098476993,
+    0.9227203563934254,
+    0.9350851610570823,
+    0.4868628514563436,
+    0.6383314060920916,
+    1.0,
+    0.9273571307380887,
+    0.5379949244220308,
+    1.0,
+    0.9273571307380887,
+    0.5987840790391894,
+    0.9350851610570823,
+    0.9817620439512926,
+    0.9802432192944867,
+    0.9817620439512926,
+    0.9741636259999217,
+    0.8176206950415917,
+    0.9802432192944867,
+    0.9817620439512926,
+    0.5987840790391894,
+    0.5379949244220308,
+    0.9227203476587159,
+    0.4868628514563436
+   ],
+   "r": 0.5,
+   "P": 0.5,
+   "load": 1.1745836929489952,
+   "gamma": -1.9254922715550344,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -11.707814426496915,
+   "best_feasible_cost": -13.043612458946079,
+   "best_feasible_string": "010101010101010101010101010101",
+   "ground_state": "010101010101011010101101010101",
+   "ground_state_cost": -13.519528380954966,
+   "noiseless_pL": 0.013668,
+   "noiseless_pL_samples": 1000000,
+   "uniform_reach_hi": 5.543231964111328e-06,
+   "uniform_reach_lo": 5.451962351799011e-06,
+   "uniform_p_detect": 0.08681844635640279,
+   "uniform_kstar": 3,
+   "uniform_p_kstar": 0.00011662964705011104,
+   "design_prediction": {
+    "F_scaled": 0.4220740214991537,
+    "p_detect_scaled": 1.0
+   }
+  },
+  {
+   "id": "path30-d1-r0.5",
+   "n": 30,
+   "draw": 1,
+   "family": "path",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     25,
+     26
+    ],
+    [
+     27,
+     28
+    ]
+   ],
+   "weights": [
+    0.8176206950415917,
+    0.2583590098476993,
+    0.4868628514563436,
+    0.9817620439512926,
+    0.9459042193820457,
+    0.9741636259999217,
+    0.5714292752807058,
+    0.530395762168669,
+    0.4868628514563436,
+    0.9350851610570823,
+    0.9528867400294212,
+    0.5379949244220308,
+    0.9528867400294212,
+    0.2982998943750439,
+    0.5714292752807058,
+    1.0,
+    0.6105108033067821,
+    0.6383314060920916,
+    0.2982998943750439,
+    0.8176206950415917,
+    0.2982998943750439,
+    0.6105108033067821,
+    0.2583590098476993,
+    0.6383314060920916,
+    0.9528867400294212,
+    1.0,
+    0.9227203476587159,
+    0.6105108033067821,
+    0.2982998943750439,
+    0.2583590098476993
+   ],
+   "r": 0.5,
+   "P": 0.5,
+   "load": 1.4860376175938848,
+   "gamma": -2.1281756685608277,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -8.812211976546875,
+   "best_feasible_cost": -10.788117496362913,
+   "best_feasible_string": "101010101010101001010101010101",
+   "ground_state": "101010101010101101011010101001",
+   "ground_state_cost": -11.289894167245146,
+   "noiseless_pL": 0.003148,
+   "noiseless_pL_samples": 1000000,
+   "uniform_reach_hi": 3.948807716369629e-07,
+   "uniform_reach_lo": 3.91155481338501e-07,
+   "uniform_p_detect": 0.006448844212124882,
+   "uniform_kstar": 2,
+   "uniform_p_kstar": 2.0837370024562762e-05,
+   "design_prediction": {
+    "F_scaled": 0.4220740214991537,
+    "p_detect_scaled": 0.9999999996549942
+   }
+  },
+  {
+   "id": "path20-d0-r0.75",
+   "n": 20,
+   "draw": 0,
+   "family": "path",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   "weights": [
+    0.9459042193820457,
+    1.0,
+    0.9741636259999217,
+    0.8176206950415917,
+    0.9227203476587159,
+    0.9350851610570823,
+    0.9350851610570823,
+    0.8176206950415917,
+    0.6105108033067821,
+    0.6105108033067821,
+    0.6383314060920916,
+    0.9741636259999217,
+    0.6105108033067821,
+    0.5987840790391894,
+    0.9227203476587159,
+    0.9528867400294212,
+    1.0,
+    0.9802432192944867,
+    0.8176206950415917,
+    0.8176206950415917
+   ],
+   "r": 0.75,
+   "P": 0.75,
+   "load": 1.688178291043131,
+   "gamma": -1.9254922715550344,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -6.845075556971984,
+   "best_feasible_cost": -8.71208251680916,
+   "best_feasible_string": "10101010101001010101",
+   "ground_state": "10101010101011010101",
+   "ground_state_cost": -8.779703211850752,
+   "noiseless_pL": 0.001503,
+   "noiseless_pL_samples": 1000000,
+   "uniform_reach_hi": 3.814697265625e-06,
+   "uniform_reach_lo": 1.9073486328125e-06,
+   "uniform_p_detect": 0.060587049173566165,
+   "uniform_kstar": 3,
+   "uniform_p_kstar": 3.8822842157577814e-05,
+   "design_prediction": {
+    "F_scaled": 0.49315077745455327,
+    "p_detect_scaled": 0.9999948685241574
+   }
+  },
+  {
+   "id": "path20-d1-r0.75",
+   "n": 20,
+   "draw": 1,
+   "family": "path",
+   "conflicts": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   "weights": [
+    1.0,
+    0.9227203563934254,
+    1.0,
+    0.9817620439512926,
+    0.9741636259999217,
+    0.5987840790391894,
+    0.5714292752807058,
+    0.5714292752807058,
+    0.6383314060920916,
+    1.0,
+    0.9459042193820457,
+    0.4868628514563436,
+    0.9273571307380887,
+    0.4868628514563436,
+    1.0,
+    0.9227203476587159,
+    0.9227203563934254,
+    0.9273571307380887,
+    0.5379949244220308,
+    0.6105108033067821
+   ],
+   "r": 0.75,
+   "P": 0.75,
+   "load": 1.7782591151426466,
+   "gamma": -1.9254922715550344,
+   "beta": 0.45603764326303464,
+   "expected_cost_closed_form": -6.5135688139091865,
+   "best_feasible_cost": -8.595053591537724,
+   "best_feasible_string": "10100101010101010101",
+   "ground_state": "10110101010101010101",
+   "ground_state_cost": -8.76777394793115,
+   "noiseless_pL": 0.002222,
+   "noiseless_pL_samples": 1000000,
+   "uniform_reach_hi": 2.86102294921875e-06,
+   "uniform_reach_lo": 1.9073486328125e-06,
+   "uniform_p_detect": 0.04579339801547466,
+   "uniform_kstar": 3,
+   "uniform_p_kstar": 1.6570881491004277e-05,
+   "design_prediction": {
+    "F_scaled": 0.49315077745455327,
+    "p_detect_scaled": 0.9999999845692662
+   }
+  }
+ ],
+ "sha256_of_plan": "1f28453ede508d32b57e54bc5b7e32c7011f0666b9257b910d785788b105dbbb"
+}
